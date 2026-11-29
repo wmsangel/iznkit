@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Script from "next/script";
 import { YandexMetrika } from "./yandex-metrika";
-import { ADSENSE_CLIENT } from "@/lib/ads";
 
 const GA_ID = "G-PE4C500X45";
 
@@ -44,16 +43,9 @@ try{var _c=localStorage.getItem('iznkit:consent');if(_c==='granted'){gtag('conse
 gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
       </Script>
-      {/* Google AdSense loader. Site-wide and crawlable for review; no ad units
-          are placed yet, so nothing empty renders. Ad cookies stay denied under
-          Consent Mode until the visitor opts in. */}
-      <Script
-        id="adsbygoogle-init"
-        strategy="afterInteractive"
-        async
-        crossOrigin="anonymous"
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-      />
+      {/* The AdSense loader is NOT here any more: it lives as a plain server-rendered
+          <script async> in the layout <head>, after the Consent Mode defaults — Google's
+          reviewer looks for the tag in the HTML, and next/script only emitted a preload. */}
       {/* Yandex Metrika + Webvisor — loads only after an explicit "accept" in the
           banner (opt-in), so EEA/UK/CH visitors who don't opt in are never tracked. */}
       <YandexMetrika />

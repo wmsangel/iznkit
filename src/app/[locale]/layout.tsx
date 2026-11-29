@@ -8,6 +8,7 @@ import { ConsentBanner } from "@/components/consent-banner";
 import { SupportFab } from "@/components/support-fab";
 import { Analytics } from "@/components/analytics";
 import { GoClickTracker } from "@/components/go-click-tracker";
+import { ADSENSE_CLIENT } from "@/lib/ads";
 import { SITE_URL } from "@/lib/seo/site";
 import "../globals.css";
 
@@ -79,7 +80,34 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${sans.variable} ${mono.variable} h-full antialiased`}
     >
+      <head>
+        {/* AdSense loader as a plain server-rendered tag in <head> (Google's reviewer must
+            find it in the HTML; next/script only emitted a preload under OpenNext). async
+            => React 19 treats it as a hoistable RESOURCE, outside hydration, so the helper
+            <script> adsbygoogle.js inserts at the top of <head> cannot cause a hydration
+            mismatch (React error #418). The Consent Mode defaults run from the first child
+            of <body> (below) — inline, during parsing, i.e. before this async script's
+            network response arrives. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script
+          async
+          crossOrigin="anonymous"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
+        {/* Consent Mode v2 defaults, first thing in <body>: EEA/UK/CH everything denied until
+            the visitor opts in; ad_storage denied elsewhere. Runs before the async AdSense
+            loader executes. The GA4 block in <Analytics> repeats these harmlessly. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;" +
+              "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});" +
+              "gtag('consent','default',{region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});" +
+              "try{var _c=localStorage.getItem('iznkit:consent');if(_c==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}else if(_c==='denied'){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}}catch(e){}",
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:
