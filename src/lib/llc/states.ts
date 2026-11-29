@@ -1,0 +1,462 @@
+/**
+ * LLC cost by state — data layer (F4).
+ *
+ * RULE: every number here was read on an OFFICIAL state site (Secretary of State,
+ * Department of Revenue, …) and carries its source URL. Nothing is filled from
+ * memory or from formation-service sites. Where a figure could not be read it is
+ * `null` and the state is marked partial/pending — the calculator must show
+ * "not verified yet" instead of a guess. State fees change every year: the
+ * `LLC_DATA_CHECKED` date is shown on the page, and the check is repeated.
+ *
+ * Registered-agent cost is NOT state data (it's a market price) — it is a user
+ * input in the calculator, never stored here.
+ */
+export const LLC_DATA_CHECKED = "2026-11-29";
+
+export type Freq = "annual" | "biennial" | "none";
+
+export interface Expedite {
+  speed: string;
+  /** Extra fee on top of the filing fee, USD. */
+  fee: number;
+}
+
+export interface LlcState {
+  code: string;
+  name: string;
+  /** Official filing-office site (to link "check the official source"). */
+  homepage: string;
+  /** Standard state filing fee for a domestic LLC (online fee when it differs), USD. */
+  formation: number | null;
+  /** Paper fee, only when it differs from the online one. */
+  formationPaper?: number;
+  /** Periodic report / annual renewal fee to stay in good standing. null = not read. */
+  periodic: { amount: number | null; freq: Freq | null; due?: string };
+  /** Fixed-dollar LLC tax/fee separate from the report (null amount = exists but unverified). */
+  fixedTax: { amount: number | null; note: string } | null;
+  /** Is the periodic fee/tax payable within ~12 months of forming? null = not read. */
+  firstYear: "yes" | "no" | "partial" | null;
+  /** Newspaper publication of the formation notice. required null = not read. */
+  publication: { required: boolean | null; note?: string };
+  expedite: Expedite[];
+  sources: {
+    formation?: string;
+    periodic?: string;
+    expedite?: string;
+    publication?: string;
+  };
+  confidence: "high" | "medium" | "low";
+  note?: string;
+}
+
+const pending = (code: string, name: string, homepage: string, note?: string): LlcState => ({
+  code,
+  name,
+  homepage,
+  formation: null,
+  periodic: { amount: null, freq: null },
+  fixedTax: null,
+  firstYear: null,
+  publication: { required: null },
+  expedite: [],
+  sources: {},
+  confidence: "low",
+  note: note ?? "Fees not yet verified from the official site.",
+});
+
+export const LLC_STATES: LlcState[] = [
+  {
+    code: "AL", name: "Alabama", homepage: "https://www.sos.alabama.gov/business-entities/llcs",
+    formation: 200,
+    periodic: { amount: null, freq: null },
+    fixedTax: { amount: null, note: "Alabama business privilege tax / annual report (Dept. of Revenue) not yet verified." },
+    firstYear: null, publication: { required: null }, expedite: [],
+    sources: { formation: "https://www.sos.alabama.gov/business-entities/llcs" },
+    confidence: "medium",
+    note: "Secretary of State lists $200 (original plus one copy). A county probate-court filing fee also applies — not verified.",
+  },
+  pending("AK", "Alaska", "https://www.commerce.alaska.gov/web/cbpl/corporations"),
+  pending("AZ", "Arizona", "https://azcc.gov/corporations/home", "Fees and the county publication rule not yet verified."),
+  {
+    code: "AR", name: "Arkansas", homepage: "https://www.sos.arkansas.gov/business-commercial-services-bcs/forms-fees/llc",
+    formation: 45, formationPaper: 50,
+    periodic: { amount: 150, freq: "annual", due: "Annual LLC franchise tax report — due date not verified" },
+    fixedTax: null, firstYear: null, publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://www.sos.arkansas.gov/business-commercial-services-bcs/forms-fees/llc",
+      periodic: "https://www.sos.arkansas.gov/business-commercial-services-bcs/franchise-tax-report-forms/",
+    },
+    confidence: "medium",
+    note: "$45 online / $50 paper; $5 online card processing fee on the franchise-tax filing.",
+  },
+  {
+    code: "CA", name: "California", homepage: "https://www.sos.ca.gov/business-programs/business-entities",
+    formation: 70,
+    periodic: { amount: 20, freq: "biennial", due: "Statement of Information: within 90 days of registration, then every two years" },
+    fixedTax: { amount: null, note: "California charges an annual minimum franchise tax (Franchise Tax Board) — amount not yet verified from ftb.ca.gov, so it is NOT included." },
+    firstYear: "yes", publication: { required: null },
+    expedite: [
+      { speed: "24 hours", fee: 350 },
+      { speed: "Same day", fee: 750 },
+      { speed: "4 hours (Sacramento drop-off, precleared only)", fee: 500 },
+    ],
+    sources: {
+      formation: "https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic",
+      periodic: "https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic",
+      expedite: "https://www.sos.ca.gov/business-programs/business-entities/service-options/",
+    },
+    confidence: "medium",
+    note: "Preclearance is a separate $500 service and is not counted as expedite.",
+  },
+  {
+    code: "CO", name: "Colorado", homepage: "https://www.coloradosos.gov/pubs/info_center/fees/business.html",
+    formation: 50,
+    periodic: { amount: 25, freq: "annual" },
+    fixedTax: null, firstYear: null, publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://www.coloradosos.gov/pubs/info_center/fees/business.html",
+      periodic: "https://www.coloradosos.gov/pubs/info_center/fees/business.html",
+    },
+    confidence: "medium",
+    note: "Fee schedule shows a $150 3-business-day expedite surcharge for some filings; whether it applies to LLC formation is not clear, so it is not listed.",
+  },
+  {
+    code: "CT", name: "Connecticut", homepage: "https://business.ct.gov/",
+    formation: 120,
+    periodic: { amount: 80, freq: "annual", due: "Online, January 1 – March 31" },
+    fixedTax: null, firstYear: "partial", publication: { required: null },
+    expedite: [{ speed: "Expedited (online only)", fee: 50 }],
+    sources: {
+      formation: "https://business.ct.gov/knowledge-base/articles/domestic-limited-liability-companies-forms-and-fees",
+      periodic: "https://business.ct.gov/knowledge-base/articles/domestic-limited-liability-companies-forms-and-fees",
+      expedite: "https://business.ct.gov/knowledge-base/articles/expedited-services",
+    },
+    confidence: "medium",
+    note: "The state pages read are dated 2021 — re-check before relying.",
+  },
+  {
+    code: "DE", name: "Delaware", homepage: "https://corp.delaware.gov/",
+    formation: 110,
+    periodic: { amount: 0, freq: "none", due: "No annual report for LLCs; the annual LLC tax is under fixed tax" },
+    fixedTax: { amount: 400, note: "Annual LLC tax, due June 1 (penalty $200 plus 1.5% interest per month). An older How-to-Form page still says $300; the current tax page says $400." },
+    firstYear: "partial",
+    publication: { required: null },
+    expedite: [
+      { speed: "24 hours", fee: 50 },
+      { speed: "Same day", fee: 100 },
+      { speed: "2 hours", fee: 500 },
+      { speed: "1 hour", fee: 1000 },
+    ],
+    sources: {
+      formation: "https://corp.delaware.gov/fee/",
+      periodic: "https://corp.delaware.gov/alt-entitytaxinstructions/",
+      expedite: "https://corp.delaware.gov/expserv/",
+    },
+    confidence: "high",
+    note: "Formation and expedite fees from the Division of Corporations fee schedule, revised August 1, 2026.",
+  },
+  {
+    code: "DC", name: "District of Columbia", homepage: "https://dlcp.dc.gov/",
+    formation: 99,
+    periodic: { amount: 300, freq: "biennial", due: "Late fee $100 after April 1 of the year due" },
+    fixedTax: null, firstYear: "partial", publication: { required: null },
+    expedite: [
+      { speed: "Same day", fee: 100 },
+      { speed: "3 days", fee: 50 },
+    ],
+    sources: {
+      formation: "https://dlcp.dc.gov/node/1621921",
+      periodic: "https://dlcp.dc.gov/node/1621921",
+      expedite: "https://dlcp.dc.gov/node/1621901",
+    },
+    confidence: "medium",
+    note: "Expedite may be limited or unavailable for mailed filings.",
+  },
+  {
+    code: "FL", name: "Florida", homepage: "https://dos.fl.gov/sunbiz/",
+    formation: 125,
+    periodic: { amount: 138.75, freq: "annual", due: "Annual report, January 1 – May 1; $400 late fee after May 1" },
+    fixedTax: null, firstYear: null, publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://dos.fl.gov/sunbiz/forms/fees/llc-fees/",
+      periodic: "https://dos.fl.gov/sunbiz/forms/fees/llc-fees/",
+    },
+    confidence: "high",
+    note: "The $125 is the $100 filing fee plus the $25 registered-agent designation fee.",
+  },
+  {
+    code: "GA", name: "Georgia", homepage: "https://sos.ga.gov/",
+    formation: null,
+    periodic: { amount: null, freq: null },
+    fixedTax: null, firstYear: null, publication: { required: null },
+    expedite: [
+      { speed: "Two business days", fee: 120 },
+      { speed: "Same day", fee: 275 },
+      { speed: "One hour", fee: 1200 },
+    ],
+    sources: { expedite: "https://sos.ga.gov/how-to-guide/filing-fees-and-expedited-processing-document-filings" },
+    confidence: "low",
+    note: "Only the expedite fees were read; the base filing and annual-registration fees are in a PDF not yet read.",
+  },
+  {
+    code: "HI", name: "Hawaii", homepage: "https://cca.hawaii.gov/breg/",
+    formation: 50,
+    periodic: { amount: null, freq: null },
+    fixedTax: null, firstYear: null, publication: { required: null },
+    expedite: [{ speed: "Expedited review", fee: 25 }],
+    sources: {
+      formation: "https://cca.hawaii.gov/breg/registration/dllc/",
+      expedite: "https://cca.hawaii.gov/breg/registration/dllc/",
+    },
+    confidence: "medium",
+    note: "A further $1 State Archives fee applies. The Business Registration Division notice says expedited handling is unavailable during its July 2026 portal transition. Annual report fee not yet verified.",
+  },
+  pending("ID", "Idaho", "https://sos.idaho.gov/"),
+  pending("IL", "Illinois", "https://www.ilsos.gov/departments/business_services/", "The state site blocked automated reading; fees not yet verified."),
+  pending("IN", "Indiana", "https://www.in.gov/sos/business/"),
+  pending("IA", "Iowa", "https://sos.iowa.gov/business-services"),
+  {
+    code: "KS", name: "Kansas", homepage: "https://www.sos.ks.gov/businesses/register-a-business.html",
+    formation: 85, formationPaper: 90,
+    periodic: { amount: null, freq: null, due: "Information report due April 15; fee not yet verified" },
+    fixedTax: null, firstYear: null, publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://www.sos.ks.gov/forms/business_services/DL.pdf",
+      periodic: "https://www.sos.ks.gov/businesses/information-reports.html",
+    },
+    confidence: "medium",
+    note: "Articles of Organization: $85 online, $90 paper (form DL, rev. 2/27/26).",
+  },
+  {
+    code: "KY", name: "Kentucky", homepage: "https://www.sos.ky.gov/bus/business-filings/",
+    formation: 40,
+    periodic: { amount: 15, freq: "annual", due: "June 30 each year after the year the entity is formed" },
+    fixedTax: null, firstYear: "partial", publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://www.sos.ky.gov/bus/business-filings/Pages/Fees.aspx",
+      periodic: "https://www.sos.ky.gov/bus/business-filings/Pages/Fees.aspx",
+    },
+    confidence: "medium",
+  },
+  pending("LA", "Louisiana", "https://www.sos.la.gov/"),
+  pending("ME", "Maine", "https://www.maine.gov/sos/cec/corp/"),
+  pending("MD", "Maryland", "https://dat.maryland.gov/businesses/"),
+  pending("MA", "Massachusetts", "https://www.sec.state.ma.us/cor/"),
+  pending("MI", "Michigan", "https://www.michigan.gov/lara/bureau-list/cscl"),
+  pending("MN", "Minnesota", "https://www.sos.mn.gov/business-liens/"),
+  pending("MS", "Mississippi", "https://www.sos.ms.gov/business-services"),
+  {
+    code: "MO", name: "Missouri", homepage: "https://www.sos.mo.gov/business/corporations",
+    formation: 50, formationPaper: 105,
+    periodic: { amount: 0, freq: "none", due: "The fee schedule lists no annual report for LLCs" },
+    fixedTax: null, firstYear: "no", publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://www.sos.mo.gov/CMSImages/Business/fees.pdf",
+      periodic: "https://www.sos.mo.gov/CMSImages/Business/fees.pdf",
+    },
+    confidence: "medium",
+    note: "Certificate of LLC: $50 online, $105 paper (Chapter 347 fees, schedule rev. 01/2025). 'No annual report' is read from the absence of an LLC report fee on that schedule.",
+  },
+  pending("MT", "Montana", "https://sosmt.gov/business/"),
+  pending("NE", "Nebraska", "https://sos.nebraska.gov/business-services", "Fees and the newspaper publication rule not yet verified."),
+  pending("NV", "Nevada", "https://www.nvsos.gov/sos/businesses", "Filing fee, annual list and the state business license fee not yet verified."),
+  pending("NH", "New Hampshire", "https://www.sos.nh.gov/corporations-division"),
+  {
+    code: "NJ", name: "New Jersey", homepage: "https://www.nj.gov/treasury/revenue/",
+    formation: 100,
+    periodic: { amount: 75, freq: "annual" },
+    fixedTax: null, firstYear: null,
+    publication: { required: false, note: "No publication requirement indicated on the pages read." },
+    expedite: [
+      { speed: "Over-the-counter, per filing", fee: 25 },
+      { speed: "Same day (fax filing only)", fee: 50 },
+      { speed: "2 hours", fee: 500 },
+      { speed: "1 hour", fee: 1000 },
+    ],
+    sources: {
+      formation: "https://www.nj.gov/treasury/revenue/fees.shtml",
+      periodic: "https://www.nj.gov/treasury/revenue/fees.shtml",
+      expedite: "https://www.nj.gov/treasury/revenue/fees.shtml",
+    },
+    confidence: "medium",
+    note: "Fee schedule last updated 07/01/26. The state announced a new law reducing formation fees for certain businesses — verify before relying.",
+  },
+  pending("NM", "New Mexico", "https://www.sos.nm.gov/business-services/", "All filings are online-only; the fee schedule was not found on the pages read."),
+  {
+    code: "NY", name: "New York", homepage: "https://dos.ny.gov/",
+    formation: 200,
+    periodic: { amount: 9, freq: "biennial", due: "Biennial statement, in the month the Articles were filed, every two years" },
+    fixedTax: { amount: null, note: "New York also charges an annual LLC filing fee by gross income (Dept. of Taxation) — not yet verified, NOT included." },
+    firstYear: "no",
+    publication: {
+      required: true,
+      note: "Publish in two newspapers for six consecutive weeks and file a Certificate of Publication ($50) within 120 days, or authority to do business is suspended. Newspaper cost is not published by the state and varies by county.",
+    },
+    expedite: [
+      { speed: "24 hours", fee: 25 },
+      { speed: "Same day", fee: 75 },
+      { speed: "2 hours", fee: 150 },
+    ],
+    sources: {
+      formation: "https://dos.ny.gov/articles-organization-domestic-limited-liability-company-0",
+      periodic: "https://dos.ny.gov/articles-organization-domestic-limited-liability-company-0",
+      expedite: "https://dos.ny.gov/fee-schedules",
+      publication: "https://dos.ny.gov/articles-organization-domestic-limited-liability-company-0",
+    },
+    confidence: "high",
+    note: "The state fee schedule page read is marked Rev. 3/16 — re-check before relying.",
+  },
+  {
+    code: "NC", name: "North Carolina", homepage: "https://www.sosnc.gov/",
+    formation: 125,
+    periodic: { amount: 200, freq: "annual", due: "April 15 each year after the year of creation" },
+    fixedTax: null, firstYear: "partial",
+    publication: { required: false, note: "No publication requirement indicated on the pages read." },
+    expedite: [
+      { speed: "Within 24 hours", fee: 100 },
+      { speed: "Same business day (received by noon ET)", fee: 200 },
+    ],
+    sources: {
+      formation: "https://www.sosnc.gov/fees/by_title/_Business_Registration",
+      periodic: "https://www.sosnc.gov/divisions/business_registration/annual_report_due_dates",
+      expedite: "https://www.sosnc.gov/fees/by_title/_Business_Registration",
+    },
+    confidence: "high",
+    note: "Online card payments add a $3 electronic filing fee.",
+  },
+  {
+    code: "ND", name: "North Dakota", homepage: "https://sos.nd.gov/business",
+    formation: 135,
+    periodic: { amount: 50, freq: "annual", due: "November 15" },
+    fixedTax: null, firstYear: null,
+    publication: { required: false, note: "No publication requirement indicated on the pages read." },
+    expedite: [],
+    sources: {
+      formation: "https://sos.nd.gov/business/business-services/business-structures/limited-liability-company-llc",
+      periodic: "https://sos.nd.gov/business/business-services/business-structures/limited-liability-company-llc",
+    },
+    confidence: "high",
+  },
+  pending("OH", "Ohio", "https://www.ohiosos.gov/businesses/", "The fee schedule page was read but listed no fee amounts; not yet verified."),
+  {
+    code: "OK", name: "Oklahoma", homepage: "https://oklahoma.gov/sos/businesses.html",
+    formation: 100,
+    periodic: { amount: 25, freq: "annual", due: "On the formation anniversary; 60-day grace period" },
+    fixedTax: { amount: null, note: "The fee table also lists a $40 Annual Agent Fee (18 OS 2055); when it applies is not verified, so it is NOT included." },
+    firstYear: "partial",
+    publication: { required: false, note: "No publication requirement indicated on the pages read." },
+    expedite: [],
+    sources: {
+      formation: "https://oklahoma.gov/sos/businesses/business-services/fees.html",
+      periodic: "https://oklahoma.gov/sos/businesses/business-services/fees.html",
+    },
+    confidence: "high",
+    note: "Fee table last modified Oct 7, 2026; no expedite fee listed.",
+  },
+  {
+    code: "OR", name: "Oregon", homepage: "https://sos.oregon.gov/business/",
+    formation: 100,
+    periodic: { amount: 100, freq: "annual" },
+    fixedTax: null, firstYear: null, publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://sos.oregon.gov/business/Documents/business-registry-forms/br-fee-schedule.pdf",
+      periodic: "https://sos.oregon.gov/business/Documents/business-registry-forms/br-fee-schedule.pdf",
+    },
+    confidence: "medium",
+    note: "The fee schedule PDF is marked revision 07/13 — re-check against the current fee page before relying.",
+  },
+  {
+    code: "PA", name: "Pennsylvania", homepage: "https://www.pa.gov/en/agencies/dos/programs/business",
+    formation: 125,
+    periodic: { amount: 7, freq: "annual", due: "January 1 – September 30, starting the year after formation" },
+    fixedTax: null, firstYear: "partial",
+    publication: { required: false, note: "No publication requirement indicated on the pages read." },
+    expedite: [
+      { speed: "Same day (received before 10:00 a.m.)", fee: 100 },
+      { speed: "3 hours (received before 2:00 p.m.)", fee: 300 },
+      { speed: "1 hour (received before 4:00 p.m.)", fee: 1000 },
+    ],
+    sources: {
+      formation: "https://www.pa.gov/en/agencies/dos/programs/business/fees-and-payments.html",
+      periodic: "https://www.pa.gov/en/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html",
+      expedite: "https://www.pa.gov/en/agencies/dos/programs/business/fees-and-payments.html",
+    },
+    confidence: "high",
+    note: "Expedite applies to filings, not to annual reports.",
+  },
+  {
+    code: "RI", name: "Rhode Island", homepage: "https://www.sos.ri.gov/divisions/business-services",
+    formation: 150,
+    periodic: { amount: 50, freq: "annual", due: "February 1 – May 1; online filing adds $3" },
+    fixedTax: { amount: null, note: "The state page cites a $400 minimum tax for incorporated businesses; whether it applies to LLCs is not verified, so it is NOT included." },
+    firstYear: "partial",
+    publication: { required: false, note: "No publication requirement indicated on the pages read." },
+    expedite: [],
+    sources: {
+      formation: "https://www.sos.ri.gov/divisions/business-services/ri-business/start-your-rhode-island-business",
+      periodic: "https://www.sos.ri.gov/divisions/business-services/ri-business/file-your-annual-report",
+    },
+    confidence: "medium",
+  },
+  pending("SC", "South Carolina", "https://sos.sc.gov/business-filings"),
+  {
+    code: "SD", name: "South Dakota", homepage: "https://sdsos.gov/business-services/",
+    formation: 150, formationPaper: 165,
+    periodic: { amount: 55, freq: "annual", due: "Due date available through the state's search tool; frequency inferred from the 'Annual Report' name" },
+    fixedTax: null, firstYear: null, publication: { required: null },
+    expedite: [{ speed: "Expedited (faster than normal course of business)", fee: 50 }],
+    sources: {
+      formation: "https://sdsos.gov/general-information/filing-fees.aspx",
+      periodic: "https://sosenterprise.sd.gov/BusinessServices/Business/AnnualReportInstr.aspx",
+      expedite: "https://sdsos.gov/general-information/filing-fees.aspx",
+    },
+    confidence: "medium",
+    note: "The fee page header reads 'Effective July 1, 2016' and the late-fee amounts are stated inconsistently — re-check before relying. Paper: $165 formation, $70 annual report.",
+  },
+  pending("TN", "Tennessee", "https://sos.tn.gov/business-services", "Formation fee, annual report fee and the franchise & excise tax are not yet verified."),
+  {
+    code: "TX", name: "Texas", homepage: "https://www.sos.state.tx.us/corp/",
+    formation: 300,
+    periodic: { amount: null, freq: null, due: "No Secretary of State annual report found; the franchise tax and Public Information Report are filed with the Comptroller — not yet verified" },
+    fixedTax: { amount: null, note: "Texas franchise tax (Comptroller), including the no-tax-due threshold, not yet verified." },
+    firstYear: null, publication: { required: null }, expedite: [],
+    sources: { formation: "https://www.sos.state.tx.us/corp/instructions/205.shtml" },
+    confidence: "medium",
+    note: "Form 205 instructions (rev. 09/26): $300 filing fee; online card payment adds $0.25 plus 2.25%. The SOS site moves to sos.texas.gov on Dec 2.",
+  },
+  pending("UT", "Utah", "https://corporations.utah.gov/"),
+  pending("VT", "Vermont", "https://sos.vermont.gov/corporations/"),
+  pending("VA", "Virginia", "https://www.scc.virginia.gov/businesses/"),
+  {
+    code: "WA", name: "Washington", homepage: "https://www.sos.wa.gov/corporations-charities",
+    formation: null,
+    periodic: { amount: null, freq: null },
+    fixedTax: null, firstYear: null, publication: { required: null },
+    expedite: [
+      { speed: "Expedited (about 3 working days)", fee: 100 },
+      { speed: "Same day", fee: 150 },
+    ],
+    sources: { expedite: "https://www.sos.wa.gov/corporations-charities/business-entities/business-entities-filings-forms-information" },
+    confidence: "low",
+    note: "Only the expedite fees were read; the filing and annual report fees are not yet verified.",
+  },
+  pending("WV", "West Virginia", "https://sos.wv.gov/business/"),
+  pending("WI", "Wisconsin", "https://dfi.wi.gov/Pages/BusinessServices/default.aspx"),
+  pending("WY", "Wyoming", "https://sos.wyo.gov/Business/Default.aspx", "Filing fee and the annual report license tax not yet verified."),
+];
+
+/** Which fields are known for a state — drives the "verified / partial / pending" badge. */
+export function stateCoverage(s: LlcState): "verified" | "partial" | "pending" {
+  const hasFormation = s.formation !== null;
+  const hasPeriodic = s.periodic.amount !== null && s.periodic.freq !== null;
+  // A known-but-unverified fixed tax (CA, NY, …) keeps the state at "partial":
+  // showing "verified" there would overstate what we actually checked.
+  const fixedOk = s.fixedTax === null || s.fixedTax.amount !== null;
+  if (hasFormation && hasPeriodic && fixedOk) return "verified";
+  if (hasFormation || s.expedite.length > 0) return "partial";
+  return "pending";
+}
+
+export function getLlcState(code: string): LlcState | undefined {
+  return LLC_STATES.find((s) => s.code === code.toUpperCase());
+}
