@@ -42,10 +42,14 @@ export interface LlcState {
   sources: {
     formation?: string;
     periodic?: string;
+    /** Page where the fixed LLC tax/fee amount was read (may differ from the SoS). */
+    fixedTax?: string;
     expedite?: string;
     publication?: string;
   };
   confidence: "high" | "medium" | "low";
+  /** ISO date the figures were last read on the official site (default: LLC_DATA_CHECKED). */
+  checked?: string;
   note?: string;
 }
 
@@ -66,14 +70,14 @@ const pending = (code: string, name: string, homepage: string, note?: string): L
 
 export const LLC_STATES: LlcState[] = [
   {
-    code: "AL", name: "Alabama", homepage: "https://www.sos.alabama.gov/business-entities/llcs",
+    code: "AL", checked: "2026-11-30", name: "Alabama", homepage: "https://www.sos.alabama.gov/business-entities/llcs",
     formation: 200,
     periodic: { amount: null, freq: null },
     fixedTax: { amount: null, note: "Alabama business privilege tax / annual report (Dept. of Revenue) not yet verified." },
     firstYear: null, publication: { required: null }, expedite: [],
     sources: { formation: "https://www.sos.alabama.gov/business-entities/llcs" },
     confidence: "medium",
-    note: "Secretary of State lists $200 (original plus one copy). A county probate-court filing fee also applies — not verified.",
+    note: "Secretary of State fee schedule (rev. 2023): domestic LLC Certificate of Formation $200; it lists no annual report for LLCs (the $10 business annual report is for corporations). A county probate-court fee and the Department of Revenue business privilege tax apply — not verified.",
   },
   pending("AK", "Alaska", "https://www.commerce.alaska.gov/web/cbpl/corporations"),
   pending("AZ", "Arizona", "https://azcc.gov/corporations/home", "Fees and the county publication rule not yet verified."),
@@ -90,10 +94,10 @@ export const LLC_STATES: LlcState[] = [
     note: "$45 online / $50 paper; $5 online card processing fee on the franchise-tax filing.",
   },
   {
-    code: "CA", name: "California", homepage: "https://www.sos.ca.gov/business-programs/business-entities",
+    code: "CA", checked: "2026-11-30", name: "California", homepage: "https://www.sos.ca.gov/business-programs/business-entities",
     formation: 70,
     periodic: { amount: 20, freq: "biennial", due: "Statement of Information: within 90 days of registration, then every two years" },
-    fixedTax: { amount: null, note: "California charges an annual minimum franchise tax (Franchise Tax Board) — amount not yet verified from ftb.ca.gov, so it is NOT included." },
+    fixedTax: { amount: 800, note: "Annual LLC tax $800 (Franchise Tax Board), due with form FTB 3522. The first-year exemption applied only to tax years beginning 2021–2023, so it is due from year one: by the 15th day of the 4th month after the Secretary of State filing date. LLCs with more than $250,000 of California income also owe a fee ($900 – $11,790 by income band) — not included." },
     firstYear: "yes", publication: { required: null },
     expedite: [
       { speed: "24 hours", fee: 350 },
@@ -103,6 +107,7 @@ export const LLC_STATES: LlcState[] = [
     sources: {
       formation: "https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic",
       periodic: "https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic",
+      fixedTax: "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html",
       expedite: "https://www.sos.ca.gov/business-programs/business-entities/service-options/",
     },
     confidence: "medium",
@@ -150,6 +155,7 @@ export const LLC_STATES: LlcState[] = [
     sources: {
       formation: "https://corp.delaware.gov/fee/",
       periodic: "https://corp.delaware.gov/alt-entitytaxinstructions/",
+      fixedTax: "https://corp.delaware.gov/alt-entitytaxinstructions/",
       expedite: "https://corp.delaware.gov/expserv/",
     },
     confidence: "high",
@@ -241,9 +247,31 @@ export const LLC_STATES: LlcState[] = [
   pending("LA", "Louisiana", "https://www.sos.la.gov/"),
   pending("ME", "Maine", "https://www.maine.gov/sos/cec/corp/"),
   pending("MD", "Maryland", "https://dat.maryland.gov/businesses/"),
-  pending("MA", "Massachusetts", "https://www.sec.state.ma.us/cor/"),
+    {
+    code: "MA", checked: "2026-11-30", name: "Massachusetts", homepage: "https://www.sec.state.ma.us/cor/",
+    formation: 500,
+    periodic: { amount: 500, freq: "annual" },
+    fixedTax: null, firstYear: null, publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://www.sec.state.ma.us/divisions/corporations/general-information/corporations-filing-fees.htm",
+      periodic: "https://www.sec.state.ma.us/divisions/corporations/general-information/corporations-filing-fees.htm",
+    },
+    confidence: "medium",
+    note: "Limited Liability Companies: Certificate of Registration $500, Annual Report $500. The same page shows another annual-report row as '$500; $450 if filed electronically' without naming the entity — confirm the electronic discount for LLCs before relying.",
+  },
   pending("MI", "Michigan", "https://www.michigan.gov/lara/bureau-list/cscl"),
-  pending("MN", "Minnesota", "https://www.sos.mn.gov/business-liens/"),
+    {
+    code: "MN", checked: "2026-11-30", name: "Minnesota", homepage: "https://www.sos.mn.gov/business-liens/",
+    formation: 155, formationPaper: 135,
+    periodic: { amount: 0, freq: "annual", due: "Annual renewal is required but carries no fee" },
+    fixedTax: null, firstYear: null, publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://sos.mn.gov/business-liens/business-filing-and-certification-fee-schedule/",
+      periodic: "https://sos.mn.gov/business-liens/business-filing-and-certification-fee-schedule/",
+    },
+    confidence: "high",
+    note: "Articles of Organization: $135 by mail, $155 online or in person (Chapter 322C).",
+  },
   pending("MS", "Mississippi", "https://www.sos.ms.gov/business-services"),
   {
     code: "MO", name: "Missouri", homepage: "https://www.sos.mo.gov/business/corporations",
@@ -413,14 +441,27 @@ export const LLC_STATES: LlcState[] = [
     confidence: "medium",
     note: "The fee page header reads 'Effective July 1, 2016' and the late-fee amounts are stated inconsistently — re-check before relying. Paper: $165 formation, $70 annual report.",
   },
-  pending("TN", "Tennessee", "https://sos.tn.gov/business-services", "Formation fee, annual report fee and the franchise & excise tax are not yet verified."),
-  {
-    code: "TX", name: "Texas", homepage: "https://www.sos.state.tx.us/corp/",
+    {
+    code: "TN", checked: "2026-11-30", name: "Tennessee", homepage: "https://sos.tn.gov/businesses",
     formation: 300,
-    periodic: { amount: null, freq: null, due: "No Secretary of State annual report found; the franchise tax and Public Information Report are filed with the Comptroller — not yet verified" },
-    fixedTax: { amount: null, note: "Texas franchise tax (Comptroller), including the no-tax-due threshold, not yet verified." },
+    periodic: { amount: null, freq: null },
+    fixedTax: { amount: null, note: "Tennessee annual report fee and the franchise & excise tax are not yet verified." },
     firstYear: null, publication: { required: null }, expedite: [],
-    sources: { formation: "https://www.sos.state.tx.us/corp/instructions/205.shtml" },
+    sources: { formation: "https://sos.tn.gov/businesses/services/business-forms-fees" },
+    confidence: "low",
+    note: "The forms-and-fees page lists the LLC Articles of Organization (SS-4270) as '$300*'. The meaning of the asterisk (the fee may scale with the number of members) was not read, so treat $300 as a minimum.",
+  },
+  {
+    code: "TX", checked: "2026-11-30", name: "Texas", homepage: "https://www.sos.state.tx.us/corp/",
+    formation: 300,
+    periodic: { amount: 0, freq: "none", due: "No Secretary of State annual report found; the annual franchise tax report is filed with the Comptroller" },
+    fixedTax: { amount: 0, note: "Texas franchise tax is $0 below the no-tax-due threshold of $2,650,000 annualized total revenue (Comptroller, report years 2024 and later); above it a revenue-based tax applies, which this calculator does not model. A franchise-tax report / Public Information Report is still filed — its details are not verified here." },
+    firstYear: null, publication: { required: null }, expedite: [],
+    sources: {
+      formation: "https://www.sos.state.tx.us/corp/instructions/205.shtml",
+      periodic: "https://comptroller.texas.gov/taxes/franchise/",
+      fixedTax: "https://comptroller.texas.gov/taxes/franchise/",
+    },
     confidence: "medium",
     note: "Form 205 instructions (rev. 09/26): $300 filing fee; online card payment adds $0.25 plus 2.25%. The SOS site moves to sos.texas.gov on Dec 2.",
   },
@@ -455,6 +496,10 @@ export function stateCoverage(s: LlcState): "verified" | "partial" | "pending" {
   if (hasFormation && hasPeriodic && fixedOk) return "verified";
   if (hasFormation || s.expedite.length > 0) return "partial";
   return "pending";
+}
+
+export function checkedOn(s: LlcState): string {
+  return s.checked ?? LLC_DATA_CHECKED;
 }
 
 export function getLlcState(code: string): LlcState | undefined {
