@@ -8,6 +8,7 @@ import { ConsentBanner } from "@/components/consent-banner";
 import { SupportFab } from "@/components/support-fab";
 import { Analytics } from "@/components/analytics";
 import { GoClickTracker } from "@/components/go-click-tracker";
+import { HolidayDecor } from "@/components/holiday-decor";
 import { ADSENSE_CLIENT } from "@/lib/ads";
 import { SITE_URL } from "@/lib/seo/site";
 import "../globals.css";
@@ -122,6 +123,7 @@ export default async function LocaleLayout({
               "window.iznTrack=window.iznTrack||function(){(window.iznTrackQ=window.iznTrackQ||[]).push(arguments)};",
           }}
         />
+        <HolidayDecor />
         <SiteHeader locale={locale} />
         <main className="flex-1">{children}</main>
         <SiteFooter locale={locale} />

@@ -71,6 +71,7 @@ export default async function HomePage({
         url: SITE_URL,
         logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.svg` },
         description: dict.home.heroSubtitle,
+        founder: { "@type": "Person", name: "Igor Zagorodnyi", url: "https://izagorodnyi.dev" },
         contactPoint: {
           "@type": "ContactPoint",
           email: CONTACT_EMAIL,

@@ -41,7 +41,8 @@ gtag('consent', 'default', {
 });
 try{var _c=localStorage.getItem('iznkit:consent');if(_c==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}else if(_c==='denied'){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}}catch(e){}
 gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
+var _u=new URL(location.href);['q','s','query','search'].forEach(function(k){_u.searchParams.delete(k)});
+gtag('config', '${GA_ID}', {page_location:_u.toString()});`}
       </Script>
       {/* The AdSense loader is NOT here any more: it lives as a plain server-rendered
           <script async> in the layout <head>, after the Consent Mode defaults — Google's

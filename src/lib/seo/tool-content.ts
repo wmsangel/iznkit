@@ -1556,6 +1556,73 @@ const pctCalc: Content = {
   },
 };
 
+const llcCost: Content = {
+  en: {
+    intro:
+      "Pick a US state and see what an LLC costs there: the state filing fee, the annual or biennial report, fixed taxes such as Delaware's annual LLC tax or California's $800 tax, optional expedited processing and newspaper publication where a state requires it. Add your own registered agent price and get a first-year total and a yearly cost after that, then compare every state side by side and export the table. Every number comes from the state's own website, with the source link and the date it was checked; where a figure is not verified yet, the page says so instead of guessing.",
+    benefits: [
+      "First-year cost and yearly cost for any state, with a line-by-line breakdown",
+      "Every figure linked to the official state page and dated",
+      "Compare all states in one table, sort it, export it as CSV or print it",
+      "Honest about gaps: unverified states and fees are flagged, never guessed",
+      "Runs in your browser — nothing you enter is sent anywhere",
+    ],
+    steps: [
+      "Choose the state where you want to form the LLC.",
+      "Set online or paper filing, an expedite option if you need one, and your registered agent price.",
+      "Read the first-year and yearly totals, the breakdown, and the state's notes and sources.",
+      "Compare all states in the table, then export or print it.",
+    ],
+    faq: [
+      { q: "How much does it cost to form an LLC?", a: "The state filing fee alone runs from tens of dollars to a few hundred — among the states checked so far, from $40 in Kentucky to $500 in Massachusetts. On top of that come the annual or biennial report, any fixed state tax, a registered agent if you use one, and publication where required. The calculator adds these up for the state you pick." },
+      { q: "Do I pay every year, or only once?", a: "Most states charge a recurring fee to keep the LLC in good standing — an annual report, a biennial report, or a fixed tax. Delaware has no annual report but a $400 annual LLC tax; California charges an $800 annual tax; Missouri's fee schedule lists no LLC annual report. The table shows the recurring cost per state." },
+      { q: "What is a registered agent and do I need one?", a: "Every state requires an LLC to name a registered agent with a physical address in that state who can receive legal papers. You can be your own agent if you have such an address, or pay a commercial agent. That price is a market price, not a state fee, so you enter it yourself." },
+      { q: "Which states require newspaper publication for an LLC?", a: "New York requires publishing in two newspapers for six consecutive weeks and filing a Certificate of Publication ($50 fee), and the newspaper cost is not published by the state and varies by county. Each state's page in the calculator lists the publication rule where it has been verified." },
+      { q: "Where do these numbers come from, and are they current?", a: "From each state's own website (Secretary of State, Department of Revenue or the tax authority), with the link and the check date shown for every state. State fees change every year, so check the date and the source link before you file. States we have not verified yet are marked as such." },
+      { q: "Is this legal or tax advice?", a: "No. It is a cost estimate from public fee schedules. Tax treatment, banking, and whether an LLC fits your situation are separate questions — ask a qualified professional before you file." },
+    ],
+    useCases: [
+      "Freelancers and consultants choosing where to form an LLC",
+      "Online sellers and software founders comparing state costs",
+      "Non-US founders estimating the real cost of a US company",
+      "Anyone budgeting year-one and ongoing LLC costs",
+    ],
+    metaExtra: "LLC cost by state: filing fees, annual report fees and taxes from official state sites, with a first-year and yearly total you can compare and export.",
+  },
+  ru: {
+    intro:
+      "Выберите штат США и посмотрите, сколько там стоит LLC: сбор за регистрацию, ежегодный или двухгодичный отчёт, фиксированные налоги (например, ежегодный налог LLC в Делавэре или $800 в Калифорнии), срочная обработка и публикация в газете там, где штат её требует. Добавьте цену своего регистрируемого агента — получите стоимость первого года и ежегодную стоимость дальше, сравните все штаты в одной таблице и выгрузите её. Каждая цифра взята с официального сайта штата, рядом ссылка на источник и дата проверки; если сумма ещё не проверена, страница так и пишет, а не угадывает.",
+    benefits: [
+      "Стоимость первого года и ежегодная стоимость для любого штата с разбивкой по строкам",
+      "У каждой цифры ссылка на официальную страницу штата и дата проверки",
+      "Все штаты в одной таблице: сортировка, выгрузка в CSV и печать",
+      "Честно о пробелах: непроверенные штаты и сборы помечены, а не угаданы",
+      "Работает в браузере — введённое никуда не отправляется",
+    ],
+    steps: [
+      "Выберите штат, где хотите зарегистрировать LLC.",
+      "Укажите онлайн или бумажную подачу, срочность (если нужна) и цену регистрируемого агента.",
+      "Посмотрите итоги первого года и ежегодные, разбивку, заметки и источники по штату.",
+      "Сравните штаты в таблице, затем выгрузите или распечатайте её.",
+    ],
+    faq: [
+      { q: "Сколько стоит открыть LLC в США?", a: "Один только сбор штата — от десятков до нескольких сотен долларов: среди проверенных пока штатов от $40 в Кентукки до $500 в Массачусетсе. Сверху — ежегодный или двухгодичный отчёт, фиксированный налог штата, регистрируемый агент, если он вам нужен, и публикация там, где она обязательна. Калькулятор складывает всё для выбранного штата." },
+      { q: "Платить нужно каждый год или один раз?", a: "В большинстве штатов есть регулярный платёж за поддержание LLC в good standing: ежегодный отчёт, двухгодичный отчёт или фиксированный налог. В Делавэре нет годового отчёта, но есть налог LLC $400 в год; в Калифорнии — $800 в год; в тарифе Миссури годового отчёта LLC нет. В таблице видна регулярная стоимость по каждому штату." },
+      { q: "Что такое регистрируемый агент и нужен ли он?", a: "Любой штат требует указать регистрируемого агента с физическим адресом в этом штате, который принимает юридические документы. Агентом можно быть самому, если у вас есть такой адрес, или нанять коммерческого. Эта цена — рыночная, а не сбор штата, поэтому вы вводите её сами." },
+      { q: "В каких штатах LLC обязана публиковаться в газете?", a: "Нью-Йорк требует публикацию в двух газетах шесть недель подряд и подачу Certificate of Publication (сбор $50); стоимость газет штат не публикует, она зависит от округа. На странице каждого штата в калькуляторе правило публикации указано там, где оно проверено." },
+      { q: "Откуда эти цифры и актуальны ли они?", a: "С официальных сайтов штатов (Secretary of State, налоговая служба), у каждого штата показаны ссылка и дата проверки. Сборы штатов меняются каждый год, поэтому перед подачей сверьте дату и источник. Штаты, которые ещё не проверены, помечены." },
+      { q: "Это юридическая или налоговая консультация?", a: "Нет. Это оценка стоимости по публичным тарифам. Налогообложение, банковские вопросы и то, подходит ли вам LLC, — отдельные темы: перед подачей спросите квалифицированного специалиста." },
+    ],
+    useCases: [
+      "Фрилансеры и консультанты, выбирающие штат для LLC",
+      "Онлайн-продавцы и основатели софтверных проектов, сравнивающие стоимость по штатам",
+      "Основатели не из США, оценивающие реальную цену американской компании",
+      "Все, кто планирует бюджет первого года и дальнейших лет",
+    ],
+    metaExtra: "Стоимость LLC по штатам США: сборы за регистрацию, ежегодные отчёты и налоги с официальных сайтов, итог первого года и ежегодный — для сравнения и выгрузки.",
+  },
+};
+
 const passwordGen: Content = {
   en: {
     intro:
@@ -3933,6 +4000,7 @@ const content: Record<string, Content> = {
   "date-difference": dateDiffCalc,
   "age-calculator": ageCalc,
   "word-counter": wordCounterContent,
+  "llc-cost": llcCost,
   "case-converter": caseConverterContent,
   "lorem-ipsum": loremContent,
   "image-size-checker": imageSizeContent,

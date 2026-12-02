@@ -71,7 +71,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <div className="mt-10 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between text-xs text-[var(--muted)]">
           <span>
             © {new Date().getFullYear()} iznkit ·{" "}
-            {locale === "ru" ? "Сделано студией" : "Made by"}{" "}
+            {locale === "ru" ? "Сделано:" : "Made by"}{" "}
             <TrackedLink
               href="https://izagorodnyi.dev"
               external
@@ -80,7 +80,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               params={{ host: "izagorodnyi.dev" }}
               className="hover:text-[var(--foreground)] transition-colors"
             >
-              izagorodnyi.dev
+              {locale === "ru" ? "Игорь Загородный" : "Igor Zagorodnyi"}
             </TrackedLink>
           </span>
           <nav className="flex flex-wrap gap-x-4 gap-y-2">

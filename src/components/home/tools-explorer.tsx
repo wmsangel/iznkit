@@ -65,7 +65,9 @@ export function ToolsExplorer({
     if (!term) return;
     const id = setTimeout(() => {
       const results = filtered.reduce((n, s) => n + s.tools.length, 0);
-      track("site_search", { term: term.slice(0, 80), results });
+      // Network standard: never the query text — only its length, the number of
+      // results and a coarse kind (owner rule 2026-12-01).
+      track("site_search", { len: term.length, results, kind: results > 0 ? "tool" : "empty" });
     }, 800);
     return () => clearTimeout(id);
   }, [q, filtered]);

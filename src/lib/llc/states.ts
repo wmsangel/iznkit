@@ -13,6 +13,13 @@
  */
 export const LLC_DATA_CHECKED = "2026-11-29";
 
+/**
+ * Publication gate for the public calculator page (owner decision 2026-11-30):
+ * publish only when >=22 states are verified AND the key states (CA, TX, FL, NY, DE,
+ * WY, NV, AZ, IL, GA, WA) are covered. While false the page is built but noindex.
+ */
+export const LLC_PUBLISHED = false;
+
 export type Freq = "annual" | "biennial" | "none";
 
 export interface Expedite {

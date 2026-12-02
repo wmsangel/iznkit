@@ -54,8 +54,10 @@ function normalize(event: string, p: Params): { event: string; params: Params } 
       out.platform = "amazon";
       return { event: "affiliate_click", params: out };
     case "site_search":
-      set("item", p.term);
-      if (p.results != null) out.value = p.results;
+      // No query text (network standard): length, results, kind only.
+      if (p.len != null) out.len = p.len;
+      if (p.results != null) out.results = p.results;
+      set("kind", p.kind);
       return { event: "search", params: out };
     case "outbound_click":
       set("item", p.to);
