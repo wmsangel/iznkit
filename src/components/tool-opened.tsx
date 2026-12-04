@@ -32,7 +32,23 @@ export function ToolOpened({ tool }: { tool: string }) {
     };
     document.addEventListener("input", onUse, true);
     document.addEventListener("change", onUse, true);
+
+    // tool_error{tool, reason}: uncaught errors / rejected promises while a tool page is
+    // open (PDF build, file parse, etc.). reason = error class name only, never the
+    // message (it may echo user input). One per page view.
+    let errored = false;
+    const onErr = (ev: ErrorEvent | PromiseRejectionEvent) => {
+      if (errored) return;
+      errored = true;
+      const err = "reason" in ev ? ev.reason : ev.error;
+      const reason = err instanceof Error ? err.name : "unknown";
+      track("tool_error", { tool, reason });
+    };
+    window.addEventListener("error", onErr);
+    window.addEventListener("unhandledrejection", onErr);
     return () => {
+      window.removeEventListener("error", onErr);
+      window.removeEventListener("unhandledrejection", onErr);
       document.removeEventListener("input", onUse, true);
       document.removeEventListener("change", onUse, true);
     };
