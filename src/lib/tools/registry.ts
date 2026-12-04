@@ -125,6 +125,17 @@ export const sections: SectionDef[] = [
         },
       },
       {
+        slug: "change-order",
+        status: "live",
+        priceCents: 300,
+        affiliate: "pdf-tools",
+        title: { en: "Change order", ru: "Изменение к договору" },
+        blurb: {
+          en: "Amend a signed contract with a clear change order PDF.",
+          ru: "Оформите изменение к подписанному договору в PDF.",
+        },
+      },
+      {
         slug: "delivery-note",
         status: "live",
         priceCents: 300,
