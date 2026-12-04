@@ -346,7 +346,7 @@ export const sections: SectionDef[] = [
         priceCents: 0,
         title: {
           en: "Marketplace commission tables",
-          ru: "Таблицы комиссий маркетплейсов",
+          ru: "Комиссии Ozon, Wildberries и Яндекс Маркета 2026: таблица по категориям",
         },
         blurb: {
           en: "Ozon, Wildberries & Yandex Market commissions by category.",
