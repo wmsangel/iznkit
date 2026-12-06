@@ -1139,6 +1139,111 @@ const po: Content = {
   },
 };
 
+const changeOrder: Content = {
+  en: {
+    intro:
+      "A change order form (also called a change order template) is how contractors document a change to a signed construction or service contract — extra work, a credit, or a schedule shift — before anyone starts the new scope. This free change order generator builds a numbered PDF with project details, both parties, line-item changes (what, why, and cost ±), a revised contract price, a schedule adjustment, and signature blocks for contractor and owner. Fill the form, watch the live preview, and download when ready. The file is assembled in your browser and does not leave your device until you choose to save it. This is a practical document template, not legal advice — check your contract and local rules before you rely on it.",
+    benefits: [
+      "Change order form aimed at «change order template» searches",
+      "Line items with positive or negative cost, summed in minor units",
+      "Revised contract price = original + prior COs + this change",
+      "Schedule days and a new completion date on the PDF",
+      "Draft stays in your browser; PDF is built on-device",
+    ],
+    steps: [
+      "Enter the project, contractor, owner and original contract number.",
+      "Set the original price, any prior approved change orders, and current completion date.",
+      "Add each change line: what changes, why, and the cost (use a minus for a credit).",
+      "Preview free, then download the clean PDF and collect both signatures.",
+    ],
+    faq: [
+      {
+        q: "What is a change order?",
+        a: "A change order is a written amendment to a signed contract that records a change in scope, price, and/or schedule. Both parties usually sign it so the new terms are clear. This is general information, not legal advice.",
+      },
+      {
+        q: "Who signs a change order?",
+        a: "Typically the contractor (or design professional who proposed the change) and the owner or client's authorized representative. Your contract may name extra approvers — follow that wording.",
+      },
+      {
+        q: "Change order vs amendment — what's the difference?",
+        a: "In everyday contractor language they often mean the same thing: a written update to a signed deal. Some industries reserve «amendment» for broader contract edits and «change order» for project scope/price/schedule. Use the term your contract uses.",
+      },
+      {
+        q: "Does a change order need to be notarized?",
+        a: "Usually no — most construction change orders are binding when signed by the parties named in the contract. Notarization is uncommon unless your contract or local practice requires it. This is not legal advice.",
+      },
+      {
+        q: "Can a change order reduce the contract price?",
+        a: "Yes. Enter a negative cost on a line (for deleted work or a credit). The tool sums lines in whole cents so 0.1+0.2 style rounding errors do not appear on the total.",
+      },
+      {
+        q: "Is my data uploaded?",
+        a: "No. The change order PDF is generated in your browser. Your draft is saved in localStorage on this device; nothing is sent to our servers to build the file.",
+      },
+    ],
+    useCases: [
+      "General contractors documenting owner-directed extras",
+      "Remodelers adjusting finish allowances mid-job",
+      "Trade subcontractors formalizing site condition changes",
+      "Owners keeping a paper trail of approved CO totals",
+    ],
+    metaExtra:
+      "Free change order form & template — numbered PDF with cost ±, revised price, schedule and dual signatures.",
+  },
+  ru: {
+    intro:
+      "Форма изменения к договору (change order / change order template) нужна подрядчику, когда уже подписанный договор меняется — добавляется работа, делается кредит или сдвигается срок. Этот генератор собирает пронумерованный PDF: проект и адрес, стороны, номер исходного договора, строки изменений (что, причина, стоимость ±), итог этого CO, новая цена договора, сдвиг срока и новая дата завершения, блоки подписей подрядчика и заказчика. Заполните форму, посмотрите превью и скачайте файл. Документ собирается в браузере и не покидает устройство, пока вы сами его не сохраните. Это практический шаблон, а не юридическая консультация — сверяйтесь с договором и местными правилами.",
+    benefits: [
+      "Посадочная под запросы «change order form / template»",
+      "Строки с плюсом и минусом, сумма в минорных единицах",
+      "Новая цена = исходная + прежние CO + это изменение",
+      "Сдвиг срока в днях и новая дата на PDF",
+      "Черновик в браузере; PDF собирается на устройстве",
+    ],
+    steps: [
+      "Укажите проект, подрядчика, заказчика и номер договора.",
+      "Введите исходную цену, сумму прежних CO и текущую дату завершения.",
+      "Добавьте строки: что меняется, причина и стоимость (минус — кредит).",
+      "Посмотрите превью и скачайте PDF, затем соберите обе подписи.",
+    ],
+    faq: [
+      {
+        q: "Что такое change order?",
+        a: "Это письменное изменение к уже подписанному договору: объём, цена и/или срок. Обычно его подписывают обе стороны. Это общая информация, не юридическая консультация.",
+      },
+      {
+        q: "Кто подписывает change order?",
+        a: "Обычно подрядчик и уполномоченный представитель заказчика. В договоре могут быть указаны дополнительные согласующие — следуйте его тексту.",
+      },
+      {
+        q: "Change order и amendment — в чём разница?",
+        a: "В быту подрядчики часто имеют в виду одно и то же. Иногда «amendment» — более широкая правка договора, а «change order» — именно объём/цена/срок по проекту. Используйте термин из вашего договора.",
+      },
+      {
+        q: "Нужно ли нотариально заверять change order?",
+        a: "Обычно нет — достаточно подписей сторон, если договор не требует иного. Это не юридическая консультация.",
+      },
+      {
+        q: "Можно ли уменьшить цену договора?",
+        a: "Да. Укажите отрицательную стоимость в строке. Итоги считаются в целых центах, без ошибок вида 0.1+0.2.",
+      },
+      {
+        q: "Загружаются ли мои данные на сервер?",
+        a: "Нет. PDF собирается в браузере. Черновик хранится в localStorage на этом устройстве; для сборки файла на сервер ничего не отправляется.",
+      },
+    ],
+    useCases: [
+      "Генподряд — доп. работы по указанию заказчика",
+      "Ремонт — смена отделки и допусков по ходу",
+      "Субподряд — фиксация изменений условий на площадке",
+      "Заказчик — учёт суммы всех утверждённых CO",
+    ],
+    metaExtra:
+      "Бесплатная форма change order — PDF с стоимостью ±, новой ценой, сроком и подписями сторон.",
+  },
+};
+
 const qr: Content = {
   en: {
     intro:
@@ -3974,6 +4079,7 @@ const content: Record<string, Content> = {
   "ad-roi": adroi,
   "unit-economics": unitEcon,
   "purchase-order": po,
+  "change-order": changeOrder,
   "qr-code": qr,
   "delivery-note": delivery,
   timesheet,
