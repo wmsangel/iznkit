@@ -258,6 +258,10 @@ const nda: Content = {
         q: "Can I create an NDA online without registering?",
         a: "Yes. This online NDA maker builds a signature-ready agreement from your details — fill the form, preview for free and download. Nothing to install and no registration needed.",
       },
+      {
+        q: "How do I write an NDA for pitching a game to a publisher?",
+        a: "Pick the \"Game pitch to a publisher\" preset: it fills in the purpose (evaluating your game project — concept, pitch deck, design document, prototype and build) and a 36-month term, with you as the disclosing developer. Add your details and the publisher's, set the jurisdiction and download. Tell the publisher up front that you share materials under an NDA only, and hold back source code until it is signed. This is a template, not legal advice.",
+      },
     ],
     useCases: [
       "Freelancers and contractors before sharing work or code",
@@ -308,6 +312,10 @@ const nda: Content = {
       {
         q: "Можно ли создать NDA онлайн без регистрации?",
         a: "Да. Этот онлайн-конструктор NDA собирает готовый к подписи документ по вашим данным — заполните форму, посмотрите превью бесплатно и скачайте. Ничего ставить не нужно, регистрация не требуется.",
+      },
+      {
+        q: "Как оформить NDA для питча игры издателю?",
+        a: "Выберите пресет «Питч игры издателю»: он подставит цель (оценка игрового проекта — концепт, питч-презентация, диздок, прототип, сборка) и срок 36 месяцев, а раскрывающей стороной будете вы как разработчик. Впишите себя и издателя, проверьте юрисдикцию и скачайте. Заранее скажите издателю, что будете присылать материалы только под NDA, и не отправляйте исходный код, пока соглашение не подписано. Это шаблон, а не юридическая консультация.",
       },
     ],
     useCases: [

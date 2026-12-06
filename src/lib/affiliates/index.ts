@@ -46,16 +46,6 @@ export const AFFILIATES: Record<string, Offer[]> = {
       },
     },
     {
-      id: "1password",
-      name: "1Password",
-      url: "https://1password.com/", // TODO: replace with affiliate link
-      net: "none",
-      blurb: {
-        en: "Trusted password manager for families and teams.",
-        ru: "Проверенный менеджер паролей для семьи и команд.",
-      },
-    },
-    {
       id: "proton-pass",
       name: "Proton Pass",
       url: "https://proton.me/pass", // TODO: replace with affiliate link

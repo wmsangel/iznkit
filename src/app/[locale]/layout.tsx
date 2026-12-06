@@ -52,6 +52,7 @@ export const metadata: Metadata = {
     google: "ute90jV2NyS9ys9AOKhz_TDwujA-z4uYBt1EfPkb5NQ",
     yandex: "d36ff35a574e84e1",
     other: {
+      "google-adsense-account": ADSENSE_CLIENT,
       "mitgo-verification": "f217f62a-78d6-4b9d-8872-9e89a536ee3c",
     },
   },

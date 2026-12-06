@@ -104,6 +104,24 @@ export function NdaTool({ locale }: { locale: Locale }) {
       {/* Form */}
       <div className="space-y-6">
         <DesignPicker value={data.theme} onChange={(id) => set("theme", id)} locale={locale} label={tt.design} />
+        <div>
+          <div className={labelCls}>{t.presetsTitle}</div>
+          <div className="flex flex-wrap gap-2">
+            {t.presets.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => {
+                  setData((d) => ({ ...d, purpose: p.purpose, termMonths: p.termMonths, mutual: p.mutual }));
+                  track("tool_use", { tool: "nda", action: "preset" });
+                }}
+                className="rounded-full border border-[var(--border)] px-3 py-1 text-sm hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <label className="flex items-center gap-2 font-medium cursor-pointer">
           <input
             type="checkbox"
