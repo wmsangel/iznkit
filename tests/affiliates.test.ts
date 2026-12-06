@@ -6,16 +6,9 @@ function allOffers(): Offer[] {
 }
 
 describe("affiliates", () => {
-  // Known bug: `wps-office` is listed under both creative-assets and pdf-tools;
-  // OFFER_BY_ID keeps the last write. See docs/lib-tests-FINDINGS.md.
-  it.fails("every offer id is unique across categories", () => {
+  it("every offer id is unique across categories", () => {
     const ids = allOffers().map((o) => o.id);
     expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it("documents the wps-office id collision", () => {
-    const ids = allOffers().map((o) => o.id);
-    expect(ids.filter((id) => id === "wps-office").length).toBe(2);
   });
 
   it("offersFor / PublicOffer never expose url", () => {

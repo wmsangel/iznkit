@@ -167,7 +167,7 @@ export const AFFILIATES: Record<string, Offer[]> = {
       },
     },
     {
-      id: "wps-office",
+      id: "wps-office-pdf",
       name: "WPS Office",
       // LIVE affiliate link (Indoleads, CPS 30% + CPI, source=iznkit). First-time
       // subscriptions only; traffic from IN/JP/CN is prohibited by the offer.
