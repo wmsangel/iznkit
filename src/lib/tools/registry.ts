@@ -225,10 +225,8 @@ export const sections: SectionDef[] = [
     tools: [
       {
         slug: "llc-cost",
-        // "soon" until the publication gate is passed (>=22 states verified + key
-        // states, owner decision 2026-11-30): not in the sitemap, card not clickable.
-        // To publish: status "live" here + LLC_PUBLISHED = true in src/lib/llc/states.ts.
-        status: "soon",
+        // Published 2026-12-07; unread states show "not verified yet" with the check date.
+        status: "live",
         priceCents: 0,
         title: { en: "LLC cost by state", ru: "Стоимость LLC по штатам" },
         blurb: {

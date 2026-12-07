@@ -14,11 +14,11 @@
 export const LLC_DATA_CHECKED = "2026-11-29";
 
 /**
- * Publication gate for the public calculator page (owner decision 2026-11-30):
- * publish only when >=22 states are verified AND the key states (CA, TX, FL, NY, DE,
- * WY, NV, AZ, IL, GA, WA) are covered. While false the page is built but noindex.
+ * Publication switch for the public calculator page. Published 2026-12-07: states
+ * whose official pages could not be read stay "not verified yet" with the check date
+ * (decision relayed 2026-12-04); no figure is ever guessed.
  */
-export const LLC_PUBLISHED = false;
+export const LLC_PUBLISHED = true;
 
 export type Freq = "annual" | "biennial" | "none";
 
@@ -198,18 +198,22 @@ export const LLC_STATES: LlcState[] = [
     note: "The $125 is the $100 filing fee plus the $25 registered-agent designation fee.",
   },
   {
-    code: "GA", name: "Georgia", homepage: "https://sos.ga.gov/",
-    formation: null,
-    periodic: { amount: null, freq: null },
+    code: "GA", checked: "2026-12-07", name: "Georgia", homepage: "https://sos.ga.gov/",
+    formation: 110,
+    periodic: { amount: 60, freq: "annual", due: "Annual registration" },
     fixedTax: null, firstYear: null, publication: { required: null },
     expedite: [
       { speed: "Two business days", fee: 120 },
       { speed: "Same day", fee: 275 },
       { speed: "One hour", fee: 1200 },
     ],
-    sources: { expedite: "https://sos.ga.gov/how-to-guide/filing-fees-and-expedited-processing-document-filings" },
-    confidence: "low",
-    note: "Only the expedite fees were read; the base filing and annual-registration fees are in a PDF not yet read.",
+    sources: {
+      formation: "https://sos.ga.gov/how-to-guide/how-guide-register-domestic-entity",
+      periodic: "https://sos.ga.gov/how-to-guide/how-file-annual-registration",
+      expedite: "https://sos.ga.gov/how-to-guide/filing-fees-and-expedited-processing-document-filings",
+    },
+    confidence: "medium",
+    note: "The $110 online filing fee is $100 plus a $10 service charge. The date the first annual registration falls due was not verified.",
   },
   {
     code: "HI", name: "Hawaii", homepage: "https://cca.hawaii.gov/breg/",
@@ -476,17 +480,21 @@ export const LLC_STATES: LlcState[] = [
   pending("VT", "Vermont", "https://sos.vermont.gov/corporations/"),
   pending("VA", "Virginia", "https://www.scc.virginia.gov/businesses/"),
   {
-    code: "WA", name: "Washington", homepage: "https://www.sos.wa.gov/corporations-charities",
-    formation: null,
-    periodic: { amount: null, freq: null },
-    fixedTax: null, firstYear: null, publication: { required: null },
+    code: "WA", checked: "2026-12-07", name: "Washington", homepage: "https://www.sos.wa.gov/corporations-charities",
+    formation: 180,
+    periodic: { amount: 70, freq: "annual", due: "Annual report by the last day of the month in which the LLC was formed" },
+    fixedTax: null, firstYear: "partial", publication: { required: null },
     expedite: [
       { speed: "Expedited (about 3 working days)", fee: 100 },
       { speed: "Same day", fee: 150 },
     ],
-    sources: { expedite: "https://www.sos.wa.gov/corporations-charities/business-entities/business-entities-filings-forms-information" },
-    confidence: "low",
-    note: "Only the expedite fees were read; the filing and annual report fees are not yet verified.",
+    sources: {
+      formation: "https://www.sos.wa.gov/corporations-charities/business-entities/business-entities-filings-forms-information",
+      periodic: "https://www.sos.wa.gov/corporations-charities/business-entities/business-entities-filings-forms-information",
+      expedite: "https://www.sos.wa.gov/corporations-charities/business-entities/business-entities-filings-forms-information",
+    },
+    confidence: "medium",
+    note: "An initial report is due within 120 days: free if filed with the formation document, $10 if filed separately later. Washington business taxes are not included.",
   },
   pending("WV", "West Virginia", "https://sos.wv.gov/business/"),
   pending("WI", "Wisconsin", "https://dfi.wi.gov/Pages/BusinessServices/default.aspx"),
