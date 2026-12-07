@@ -3108,6 +3108,172 @@ const inspectionReportGuide: Guide = {
   },
 };
 
+const changeOrderGuide: Guide = {
+  slug: "how-to-write-a-change-order",
+  toolSlug: "change-order",
+  updated: "2026-12-07",
+  content: {
+    en: {
+      title: "How to write a change order (with a worked example)",
+      description:
+        "What to put on a construction or contract change order: scope, cost, schedule and signatures. A worked example, common mistakes and a free generator.",
+      intro:
+        "A change order is a short written amendment to a signed contract: it records what changes in the work, what that does to the price and the completion date, and that both sides agreed. Writing it before the extra work starts is what keeps a \"while you're here, could you also…\" from turning into an unpaid job. Here is what belongs on one; you can fill one out in the [change order generator](tools/change-order).",
+      sections: [
+        {
+          h: "When you need a change order",
+          p: [
+            "Any time the work, the price or the schedule moves away from what the contract says. Typical triggers:",
+            [
+              "The client asks for extra work or a different material",
+              "Something is removed from the scope and the price should drop",
+              "Site conditions differ from what both sides assumed",
+              "A delay outside your control moves the completion date",
+            ],
+            "A zero-cost change is still worth writing down: a swap of materials at the same price can matter later if someone disputes what was specified.",
+          ],
+        },
+        {
+          h: "What to put on a change order",
+          p: [
+            "Keep it to one page and make every number traceable:",
+            [
+              "Change order number and date",
+              "Project name and address, and the original contract number",
+              "Both parties: contractor and client",
+              "Each change on its own line: what changes, why, and the cost (use a minus for credits)",
+              "Original contract price, previously approved changes, this change, and the revised price",
+              "Schedule impact in days and the new completion date",
+              "Signature and date lines for both sides",
+            ],
+          ],
+        },
+        {
+          h: "Worked example",
+          p: [
+            "A kitchen remodel is contracted at 18,000. One earlier change added 600. Now the client upgrades the countertop (+1,450) and drops the backsplash tiling (−700).",
+            "This change order totals +750. The revised contract price is 18,000 + 600 + 750 = 19,350. If the new countertop has a longer lead time, the same document states the added days and the new completion date.",
+          ],
+        },
+        {
+          h: "Mistakes that cause disputes",
+          p: [
+            [
+              "Starting the extra work before anyone signs",
+              "Writing \"additional work as discussed\" instead of naming it",
+              "Showing only the extra cost and not the new contract total",
+              "Forgetting the schedule: no stated extension can be read as no extension",
+              "Ignoring the contract's own change clause (notice period, who may approve)",
+            ],
+          ],
+        },
+        {
+          h: "How to use the generator",
+          p: [
+            "Enter both parties, the contract number and the original price, add one line per change, set the schedule shift and download the PDF. The revised price and date are calculated for you; the document is built in your browser. It is a template, not legal advice.",
+          ],
+        },
+      ],
+      table: {
+        title: "Change order vs related documents",
+        headers: ["Document", "What it does", "When it is used"],
+        rows: [
+          ["Change order", "Changes scope, price or schedule of a signed contract", "During the project"],
+          ["Quote or estimate", "Proposes a price before there is an agreement", "Before work starts"],
+          ["Contract amendment", "Changes any term of the contract, not only the work", "When terms themselves change"],
+          ["Invoice", "Asks for payment, including approved changes", "After work or at milestones"],
+        ],
+      },
+      faq: [
+        { q: "Does a change order have to be signed by both parties?", a: "To be useful as proof it should be. Many contracts say changes are only valid in writing and signed, so check your contract's change clause before starting the extra work." },
+        { q: "Can a change order reduce the price?", a: "Yes. A deductive change order records removed work with a negative amount and shows the lower revised contract price." },
+        { q: "Is a change order the same as a contract amendment?", a: "A change order is a kind of amendment used for changes in the work, price and schedule. Changes to other terms, such as payment conditions or liability, are usually written as a formal amendment." },
+        { q: "How should change orders be numbered?", a: "Number them in sequence per project, for example CO-001, CO-002, so the running total of approved changes can be checked at any time." },
+      ],
+      cta: "Create a change order free",
+    },
+    ru: {
+      title: "Как составить change order — изменение к договору (с примером)",
+      description:
+        "Что указать в изменении к договору подряда: объём, стоимость, сроки и подписи. Пример расчёта, частые ошибки и бесплатный генератор.",
+      intro:
+        "Change order — короткое письменное изменение к подписанному договору: что меняется в работах, как это сказывается на цене и сроке и что обе стороны согласны. Если оформить его до начала дополнительных работ, просьба «заодно сделайте ещё вот это» не превратится в неоплаченную работу. Ниже — что в нём должно быть; заполнить можно в [генераторе change order](tools/change-order).",
+      sections: [
+        {
+          h: "Когда он нужен",
+          p: [
+            "Каждый раз, когда объём, цена или срок расходятся с договором:",
+            [
+              "Заказчик просит дополнительные работы или другой материал",
+              "Часть работ исключают, и цена должна уменьшиться",
+              "Условия на объекте оказались не такими, как ожидали",
+              "Задержка не по вашей вине сдвигает срок сдачи",
+            ],
+            "Изменение без доплаты тоже стоит записать: замена материала за ту же цену может всплыть при споре о том, что было оговорено.",
+          ],
+        },
+        {
+          h: "Что указать",
+          p: [
+            "Одна страница, и каждая цифра проверяема:",
+            [
+              "Номер и дата изменения",
+              "Объект, адрес и номер исходного договора",
+              "Обе стороны: подрядчик и заказчик",
+              "Каждое изменение отдельной строкой: что, почему и сколько (уменьшение со знаком минус)",
+              "Исходная цена, ранее согласованные изменения, это изменение и новая цена",
+              "Влияние на срок в днях и новая дата завершения",
+              "Подписи и даты обеих сторон",
+            ],
+          ],
+        },
+        {
+          h: "Пример расчёта",
+          p: [
+            "Ремонт кухни по договору стоит 18 000. Раньше согласовали доплату 600. Теперь заказчик выбирает другую столешницу (+1 450) и отказывается от плитки на фартуке (−700).",
+            "Итог этого изменения +750. Новая цена договора: 18 000 + 600 + 750 = 19 350. Если столешницу ждать дольше, в том же документе указывают добавленные дни и новую дату сдачи.",
+          ],
+        },
+        {
+          h: "Ошибки, из-за которых спорят",
+          p: [
+            [
+              "Начать дополнительные работы до подписи",
+              "Написать «доп. работы по договорённости» вместо перечня",
+              "Показать только доплату без новой общей цены",
+              "Забыть про срок: отсутствие продления могут прочитать как отказ от него",
+              "Не посмотреть порядок изменений в самом договоре (срок уведомления, кто согласует)",
+            ],
+          ],
+        },
+        {
+          h: "Как пользоваться генератором",
+          p: [
+            "Впишите стороны, номер договора и исходную цену, добавьте по строке на каждое изменение, укажите сдвиг срока и скачайте PDF. Новая цена и дата считаются автоматически, документ собирается в браузере. Это шаблон, а не юридическая консультация. В российской практике такое изменение часто оформляют дополнительным соглашением к договору.",
+          ],
+        },
+      ],
+      table: {
+        title: "Чем отличается от соседних документов",
+        headers: ["Документ", "Что делает", "Когда нужен"],
+        rows: [
+          ["Change order", "Меняет объём, цену или срок по подписанному договору", "По ходу работ"],
+          ["Смета или предложение", "Предлагает цену до заключения договора", "До начала работ"],
+          ["Дополнительное соглашение", "Меняет любые условия договора", "Когда меняются сами условия"],
+          ["Счёт", "Просит оплату, включая согласованные изменения", "После работ или по этапам"],
+        ],
+      },
+      faq: [
+        { q: "Обязательно ли подписывать обеим сторонам?", a: "Чтобы документ служил доказательством — да. Во многих договорах изменения действуют только в письменной форме с подписями, проверьте это до начала дополнительных работ." },
+        { q: "Может ли изменение уменьшать цену?", a: "Да. Исключённые работы записывают отрицательной суммой и показывают новую, меньшую цену договора." },
+        { q: "Это то же самое, что дополнительное соглашение?", a: "По смыслу близко. Change order обычно касается объёма, цены и срока работ; изменения прочих условий оформляют дополнительным соглашением." },
+        { q: "Как нумеровать изменения?", a: "По порядку внутри проекта, например CO-001, CO-002, чтобы в любой момент проверить сумму согласованных изменений." },
+      ],
+      cta: "Составить change order бесплатно",
+    },
+  },
+};
+
 const purchaseOrderGuide: Guide = {
   slug: "how-to-write-a-purchase-order",
   toolSlug: "purchase-order",
@@ -3463,6 +3629,7 @@ const ndaForContractorsGuide: Guide = {
 export const GUIDES: Guide[] = [
   invoiceGuide,
   purchaseOrderGuide,
+  changeOrderGuide,
   ndaForContractorsGuide,
   inspectionReportGuide,
   ndaGuide,
@@ -3501,6 +3668,7 @@ export function getGuideForTool(toolSlug: string): Guide | undefined {
  * the current-locale title. Keep 2–3 per guide, same cluster.
  */
 const RELATED: Record<string, string[]> = {
+  "how-to-write-a-change-order": ["how-to-write-a-purchase-order", "how-to-write-a-quote", "how-to-make-an-invoice"],
   // NDA cluster
   "one-way-vs-mutual-nda": ["what-is-a-unilateral-nda", "what-is-a-mutual-nda", "nda-for-contractors"],
   "nda-for-contractors": ["one-way-vs-mutual-nda", "how-to-write-a-quote", "how-to-write-a-purchase-order"],
@@ -3512,7 +3680,7 @@ const RELATED: Record<string, string[]> = {
   "freelance-tax-explained": ["how-to-set-your-hourly-rate", "how-to-make-an-invoice", "marketplace-seller-taxes-usn-ausn-npd-2026"],
   "how-to-set-your-hourly-rate": ["freelance-tax-explained", "how-to-write-a-quote", "how-to-make-an-invoice"],
   "how-to-write-a-property-inspection-report": ["how-to-calculate-rental-yield", "how-to-make-an-invoice", "how-to-write-a-quote"],
-  "how-to-write-a-purchase-order": ["how-to-make-an-invoice", "how-to-write-a-quote", "how-to-write-a-property-inspection-report"],
+  "how-to-write-a-purchase-order": ["how-to-make-an-invoice", "how-to-write-a-quote", "how-to-write-a-change-order"],
   // Dev cluster
   "what-is-a-jwt": ["what-is-hashing", "what-is-a-cron-expression"],
   "what-is-hashing": ["what-is-a-jwt", "what-is-a-cron-expression"],
