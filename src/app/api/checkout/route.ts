@@ -11,6 +11,8 @@ const ALLOWED_SKUS = new Set([
   "tool:hourly-rate",
   "tool:self-employed-tax",
   "tool:receipt",
+  "tool:change-order",
+  "tool:statement-of-work",
   "tool:quote",
   "tool:ad-roi",
   "tool:unit-economics",
