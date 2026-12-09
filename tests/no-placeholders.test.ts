@@ -54,3 +54,17 @@ describe("data pages carry a source and a check date", () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe("free mode wording", () => {
+  it("landing copy does not mention a paid unlock while downloads are free", async () => {
+    const { FREE_MODE } = await import("@/lib/payments/mode");
+    if (!FREE_MODE) return;
+    const PAID = /one-time fee|small fee|unlock|разов(ая|ую) плат|за небольшую плату|разблокируйте/i;
+    const bad: string[] = [];
+    for (const t of allTools()) for (const loc of ["en", "ru"] as const) {
+      const c = getToolContent(t.slug, loc);
+      if (c) for (const s of strings(c)) if (PAID.test(s)) bad.push(`${t.slug}/${loc}: ${s.slice(0, 70)}`);
+    }
+    expect(bad).toEqual([]);
+  });
+});

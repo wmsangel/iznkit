@@ -3,7 +3,7 @@ import { round2 } from "@/lib/format";
 export { round2 };
 
 /** Line VAT rate. "none" = без НДС (exempt); "0" = 0% (taxed, e.g. export). */
-export type VatRate = "20" | "10" | "0" | "none";
+export type VatRate = "22" | "20" | "10" | "0" | "none";
 
 export interface SfItem {
   /** 1а — наименование товара (работ, услуг) */
@@ -114,7 +114,7 @@ export function emptySfItem(): SfItem {
     qty: 1,
     price: 0,
     excise: "без акциза",
-    vatRate: "20",
+    vatRate: "22",
     country: "—",
     countryCode: "—",
     customsDecl: "",

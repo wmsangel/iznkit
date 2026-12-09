@@ -146,7 +146,8 @@ export function Torg12Tool({ locale }: { locale: Locale }) {
               <div>
                 <label className={labelCls}>{t.vatRate}</label>
                 <select className={smallCls} value={it.vatRate} onChange={(e) => setItem(i, { vatRate: e.target.value as VatRate })}>
-                  <option value="20">20%</option>
+                  <option value="22">22%</option>
+                  <option value="20">20% (до 2026)</option>
                   <option value="10">10%</option>
                   <option value="0">0%</option>
                   <option value="none">{t.vatNone}</option>

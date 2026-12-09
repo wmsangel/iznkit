@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { FREE_MODE } from "@/lib/payments/mode";
 
 export interface FaqItem {
   q: string;
@@ -3736,9 +3737,10 @@ const schetFakturaContent: Content = {
   en: {
     intro:
       "Create a Russian счёт-фактура (VAT invoice) in the official Постановление 1137 layout — fill in the seller and buyer with their ИНН/КПП, add line items with their VAT rate, and download a ready PDF to check, sign and issue. Per-line VAT and totals are worked out for you. Everything runs in your browser; the data is only sent to generate the PDF and is not stored. Free, no sign-up.",
-    benefits: ["Official 1137 column layout (graphs 1–11)", "Per-line VAT at 20% / 10% / 0% / exempt", "Seller and buyer with ИНН/КПП, consignor/consignee", "Totals: ex-VAT, VAT and total payable", "Sole-trader mode with ОГРНИП", "Free PDF — no sign-up"],
+    benefits: ["Official 1137 column layout (graphs 1–11)", "Per-line VAT at 22% / 20% (shipments before 2026) / 10% / 0% / exempt", "Seller and buyer with ИНН/КПП, consignor/consignee", "Totals: ex-VAT, VAT and total payable", "Sole-trader mode with ОГРНИП", "Free PDF — no sign-up"],
     steps: ["Fill in the seller and buyer details.", "Add line items with quantity, price and VAT rate.", "Add the document number, date and currency.", "Download the счёт-фактура PDF."],
     faq: [
+      { q: "Which VAT rate should I choose in 2026?", a: "The standard VAT rate is 22% for goods, works and services shipped from 1 January 2026 (Federal Law of 28.11.2025 No. 425-FZ); the reduced 10% rate for listed goods stays. Shipments made before 2026 keep 20%, whatever the payment date. Source: nalog.gov.ru, Federal Tax Service explanations on the 22% rate, checked 9 December 2026. Confirm your own case with an accountant." },
       { q: "What is a счёт-фактура?", a: "It's the Russian VAT invoice — the tax document a VAT payer issues so the buyer can claim an input-VAT deduction. Its form and mandatory fields are set by Постановление 1137 and article 169 of the Tax Code." },
       { q: "Which fields does it fill?", a: "Seller and buyer (name, address, ИНН/КПП), consignor and consignee, payment document, currency, and the line-item table with unit, quantity, ex-VAT price, VAT rate and amount, country of origin and customs declaration / РНПТ." },
       { q: "What about traceability columns 12–14?", a: "Those apply only to traceable goods and are filled separately. The generator produces the standard columns 1–11 that the vast majority of invoices use, and notes this on the document." },
@@ -3751,9 +3753,10 @@ const schetFakturaContent: Content = {
   ru: {
     intro:
       "Составьте счёт-фактуру по официальной форме (Постановление 1137): заполните продавца и покупателя с ИНН/КПП, добавьте позиции со ставкой НДС — и скачайте готовый PDF, чтобы проверить, подписать и выставить. НДС по строкам и итоги считаются автоматически. Всё работает в браузере; данные отправляются только для формирования PDF и не сохраняются. Бесплатно, без регистрации.",
-    benefits: ["Официальная форма 1137 (графы 1–11)", "НДС по строке: 20% / 10% / 0% / без НДС", "Продавец и покупатель с ИНН/КПП, грузоотправитель/получатель", "Итоги: без НДС, НДС и всего к оплате", "Режим ИП с ОГРНИП", "Бесплатный PDF — без регистрации"],
+    benefits: ["Официальная форма 1137 (графы 1–11)", "НДС по строке: 22% / 20% (отгрузка до 2026) / 10% / 0% / без НДС", "Продавец и покупатель с ИНН/КПП, грузоотправитель/получатель", "Итоги: без НДС, НДС и всего к оплате", "Режим ИП с ОГРНИП", "Бесплатный PDF — без регистрации"],
     steps: ["Заполните реквизиты продавца и покупателя.", "Добавьте позиции: количество, цену и ставку НДС.", "Укажите номер, дату и валюту.", "Скачайте счёт-фактуру в PDF."],
     faq: [
+      { q: "Какую ставку НДС выбрать в 2026 году?", a: "Основная ставка НДС — 22% для товаров, работ и услуг, отгруженных с 1 января 2026 года (Федеральный закон от 28.11.2025 № 425-ФЗ); пониженная 10% на перечисленные товары сохраняется. Отгрузки до 2026 года остаются по ставке 20% независимо от даты оплаты. Источник: nalog.gov.ru, разъяснения ФНС России о ставке НДС 22%, проверено 09.12.2026. Свой случай уточните у бухгалтера." },
       { q: "Что такое счёт-фактура?", a: "Это налоговый документ по НДС: его выставляет плательщик НДС, чтобы покупатель мог принять входной налог к вычету. Форма и обязательные реквизиты закреплены Постановлением 1137 и статьёй 169 НК РФ." },
       { q: "Какие реквизиты заполняются?", a: "Продавец и покупатель (наименование, адрес, ИНН/КПП), грузоотправитель и грузополучатель, платёжный документ, валюта и таблица позиций: единица, количество, цена без НДС, ставка и сумма НДС, страна происхождения и № ГТД / РНПТ." },
       { q: "А графы прослеживаемости 12–14?", a: "Они нужны только для прослеживаемых товаров и заполняются отдельно. Генератор формирует стандартные графы 1–11, которые используются в подавляющем большинстве счетов-фактур, и указывает это в документе." },
@@ -3833,9 +3836,10 @@ const torg12Content: Content = {
   en: {
     intro:
       "Create a Russian ТОРГ-12 (goods consignment note) in the unified Goskomstat form № 132 — the standard document for releasing and handing over goods. Fill in the consignor, consignee, supplier and payer, add the goods with quantity, price and VAT, and the per-line and total sums are worked out for you. Download a ready PDF to check, sign and issue. Everything runs in your browser. Free, no sign-up.",
-    benefits: ["Unified ТОРГ-12 layout (graphs 1–15)", "Per-line VAT at 20% / 10% / 0% / exempt", "Consignor, consignee, supplier and payer blocks", "Packaging, places and mass columns", "Release and receipt signature blocks", "Free PDF — no sign-up"],
+    benefits: ["Unified ТОРГ-12 layout (graphs 1–15)", "Per-line VAT at 22% / 20% (shipments before 2026) / 10% / 0% / exempt", "Consignor, consignee, supplier and payer blocks", "Packaging, places and mass columns", "Release and receipt signature blocks", "Free PDF — no sign-up"],
     steps: ["Fill in the parties (consignor, consignee, supplier, payer).", "Add the goods with quantity, price and VAT.", "Add packaging, places and mass if needed.", "Download the ТОРГ-12 PDF."],
     faq: [
+      { q: "Which VAT rate should I choose in 2026?", a: "The standard VAT rate is 22% for goods, works and services shipped from 1 January 2026 (Federal Law of 28.11.2025 No. 425-FZ); the reduced 10% rate for listed goods stays. Shipments made before 2026 keep 20%, whatever the payment date. Source: nalog.gov.ru, Federal Tax Service explanations on the 22% rate, checked 9 December 2026. Confirm your own case with an accountant." },
       { q: "What is a ТОРГ-12?", a: "It's the Russian unified goods consignment note (form № 132), used to document the sale and handover of goods between a seller and a buyer. It confirms what was shipped and received." },
       { q: "Which fields does it fill?", a: "Consignor (with ОКПО), consignee, supplier and payer, the goods table (name, code, unit, quantity, price, VAT), packaging/places/mass, totals, and the release and receipt signature blocks including proxy details." },
       { q: "Is it the same as an invoice or счёт-фактура?", a: "No. ТОРГ-12 is the primary document for the transfer of goods; a счёт-фактура is the VAT document. A УПД combines both — use our УПД generator if you need one document instead of two." },
@@ -3848,9 +3852,10 @@ const torg12Content: Content = {
   ru: {
     intro:
       "Составьте ТОРГ-12 (товарную накладную) по унифицированной форме Госкомстата № 132 — стандартный документ для отпуска и передачи товаров. Заполните грузоотправителя, грузополучателя, поставщика и плательщика, добавьте товары с количеством, ценой и НДС — суммы по строкам и итоги посчитаются автоматически. Скачайте готовый PDF, чтобы проверить, подписать и выставить. Всё работает в браузере. Бесплатно, без регистрации.",
-    benefits: ["Унифицированная форма ТОРГ-12 (графы 1–15)", "НДС по строке: 20% / 10% / 0% / без НДС", "Блоки грузоотправителя, получателя, поставщика, плательщика", "Графы упаковки, мест и массы", "Блоки подписей: отпуск и приёмка груза", "Бесплатный PDF — без регистрации"],
+    benefits: ["Унифицированная форма ТОРГ-12 (графы 1–15)", "НДС по строке: 22% / 20% (отгрузка до 2026) / 10% / 0% / без НДС", "Блоки грузоотправителя, получателя, поставщика, плательщика", "Графы упаковки, мест и массы", "Блоки подписей: отпуск и приёмка груза", "Бесплатный PDF — без регистрации"],
     steps: ["Заполните стороны (грузоотправитель, получатель, поставщик, плательщик).", "Добавьте товары: количество, цену, НДС.", "При необходимости — упаковку, места, массу.", "Скачайте ТОРГ-12 в PDF."],
     faq: [
+      { q: "Какую ставку НДС выбрать в 2026 году?", a: "Основная ставка НДС — 22% для товаров, работ и услуг, отгруженных с 1 января 2026 года (Федеральный закон от 28.11.2025 № 425-ФЗ); пониженная 10% на перечисленные товары сохраняется. Отгрузки до 2026 года остаются по ставке 20% независимо от даты оплаты. Источник: nalog.gov.ru, разъяснения ФНС России о ставке НДС 22%, проверено 09.12.2026. Свой случай уточните у бухгалтера." },
       { q: "Что такое ТОРГ-12?", a: "Это унифицированная товарная накладная (форма № 132) для оформления продажи и передачи товаров между продавцом и покупателем. Подтверждает, что отгружено и принято." },
       { q: "Какие реквизиты заполняются?", a: "Грузоотправитель (с ОКПО), грузополучатель, поставщик и плательщик, таблица товаров (наименование, код, единица, количество, цена, НДС), упаковка/места/масса, итоги и блоки подписей отпуска и приёмки, включая данные доверенности." },
       { q: "Это то же, что счёт или счёт-фактура?", a: "Нет. ТОРГ-12 — первичный документ на передачу товара; счёт-фактура — документ по НДС. УПД объединяет оба — используйте наш генератор УПД, если нужен один документ вместо двух." },
@@ -4255,6 +4260,44 @@ const content: Record<string, Content> = {
   "color-palette": colorPaletteContent,
 };
 
+/**
+ * While FREE_MODE is on every PDF download is free, so landing copy that talks about a
+ * paid unlock would contradict the tool page ("Free" badge). These pairs swap the
+ * paywall wording for the truthful free wording; with FREE_MODE off the source copy shows.
+ */
+const FREE_WORDING: [string, string][] = [
+  ["Preview it for free, then unlock a clean PDF for a small one-time fee.", "Preview it, then download the clean PDF. It is free."],
+  ["You only pay a small one-time fee when you want to download the clean, watermark-free PDF.", "Downloading the clean, watermark-free PDF is free too."],
+  ["Preview for free, then unlock the clean PDF to sign.", "Preview it, then download the clean PDF to sign. It is free."],
+  ["A small one-time fee unlocks the clean, watermark-free PDF.", "The clean, watermark-free PDF is free to download too."],
+  ["A small one-time fee unlocks the clean PDF.", "The clean PDF is free to download too."],
+  ["a small one-time fee unlocks the clean, watermark-free file.", "the clean, watermark-free file is free to download too."],
+  ["Free to build, a small fee to download the clean PDF.", "Free to build and download."],
+  ["Free to build, a small fee to download.", "Free to build and download."],
+  ["Посмотрите превью бесплатно, затем разблокируйте чистый PDF за небольшую разовую плату.", "Посмотрите превью, затем скачайте чистый PDF. Это бесплатно."],
+  ["Небольшая разовая плата берётся только за скачивание чистого PDF без водяного знака.", "Чистый PDF без водяного знака тоже скачивается бесплатно."],
+  ["Посмотрите превью бесплатно, затем разблокируйте чистый PDF для подписи.", "Посмотрите превью, затем скачайте чистый PDF для подписи. Это бесплатно."],
+  ["Небольшая разовая плата снимает водяной знак и даёт чистый PDF.", "Чистый PDF без водяного знака тоже скачивается бесплатно."],
+  ["Небольшая разовая плата снимает водяной знак.", "PDF без водяного знака тоже скачивается бесплатно."],
+  ["небольшая разовая плата снимает водяной знак.", "PDF без водяного знака тоже скачивается бесплатно."],
+  ["Собрать бесплатно, скачать чистый PDF — за небольшую плату.", "Собрать и скачать бесплатно."],
+  ["Собрать бесплатно, скачать — за небольшую плату.", "Собрать и скачать бесплатно."],
+];
+
+function freeWording<T>(v: T): T {
+  if (typeof v === "string") {
+    let out: string = v;
+    for (const [a, b] of FREE_WORDING) out = out.split(a).join(b);
+    return out as T;
+  }
+  if (Array.isArray(v)) return v.map(freeWording) as T;
+  if (v && typeof v === "object") {
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, freeWording(x)])) as T;
+  }
+  return v;
+}
+
 export function getToolContent(slug: string, locale: Locale): ToolContent | null {
-  return content[slug]?.[locale] ?? null;
+  const c = content[slug]?.[locale] ?? null;
+  return c && FREE_MODE ? freeWording(c) : c;
 }
