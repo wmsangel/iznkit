@@ -1147,6 +1147,113 @@ const po: Content = {
   },
 };
 
+const statementOfWork: Content = {
+  en: {
+    intro:
+      "A statement of work (SOW) is the document that says exactly what a service provider will deliver, by when, for how much, and how the client confirms it is done. This free statement of work template turns your answers into a clean, signature-ready PDF: parties, project dates, background and objectives, a deliverables table, what is out of scope, acceptance criteria, assumptions, a milestone payment schedule with each milestone's share of the total, payment terms and a change-control clause. Freelancers, agencies and consultants use an SOW to agree the work before it starts, so that \"can you also add…\" has a written answer. The PDF is built in your browser; nothing you type is uploaded.",
+    benefits: [
+      "Deliverables table with a due date per item",
+      "Milestone payments add up to the total fee, with each milestone's percentage share",
+      "Explicit out-of-scope and acceptance sections, where most SOW disputes start",
+      "Optional change-control clause that points to a signed change order",
+      "Your logo, six colour themes and A4 PDF with two signature blocks",
+      "Draft saved in your browser, PDF generated on your device",
+    ],
+    steps: [
+      "Enter the service provider, the client, the project title and the start and end dates.",
+      "Describe the background and objectives, then list each deliverable with a due date.",
+      "Write what is out of scope, how the work will be accepted and what you assume from the client.",
+      "Add payment milestones with amounts, check the total and percentages, set payment terms, preview free and download the clean PDF.",
+    ],
+    faq: [
+      {
+        q: "What is a statement of work?",
+        a: "A statement of work is a document that defines the scope of a project: the work to be done, the deliverables, the timeline, the payment schedule and how completion is accepted. It usually sits under a master services agreement or is signed on its own for a single project. This is general information, not legal advice.",
+      },
+      {
+        q: "What should a statement of work include?",
+        a: "At minimum: the parties, the project description and objectives, the deliverables with dates, what is out of scope, acceptance criteria, the price and payment schedule, and how changes are handled. This template has a section for each, plus assumptions about what the client provides.",
+      },
+      {
+        q: "What is the difference between an SOW and a contract?",
+        a: "A contract sets the legal terms between the parties, such as liability, confidentiality, intellectual property and termination. An SOW describes the specific work. Many teams keep one master agreement and sign a new SOW for each project. If you only have an SOW, make sure the legal terms are covered elsewhere or by a lawyer.",
+      },
+      {
+        q: "SOW vs scope of work: are they the same?",
+        a: "The scope of work is one part of the SOW: the description of what is and is not included. The statement of work is the whole document that also covers timeline, payments and acceptance.",
+      },
+      {
+        q: "How do I handle changes after the SOW is signed?",
+        a: "Record each change in writing before the extra work starts. The optional clause in this template states that changes take effect only through a signed change order; you can create one with the free change order generator.",
+      },
+      {
+        q: "Is my data uploaded?",
+        a: "No. The PDF is generated in your browser and the draft is stored in localStorage on this device. Nothing you type is sent to our servers to build the file.",
+      },
+    ],
+    useCases: [
+      "Freelance developers and designers agreeing a project before starting",
+      "Agencies defining deliverables and milestones for a client engagement",
+      "Consultants scoping a fixed-fee project with staged payments",
+      "Small businesses hiring a contractor for a defined piece of work",
+    ],
+    metaExtra:
+      "Free statement of work (SOW) template: deliverables, milestones, payments, acceptance and signatures in a clean PDF.",
+  },
+  ru: {
+    intro:
+      "Техническое задание и объём работ (statement of work, SOW) фиксируют, что именно исполнитель сделает, к какому сроку, за какие деньги и как заказчик подтвердит результат. Этот бесплатный шаблон превращает ваши ответы в аккуратный PDF, готовый к подписанию: стороны, даты проекта, предыстория и цели, таблица результатов, что не входит в объём, критерии приёмки, допущения, график платежей по этапам с долей каждого этапа, условия оплаты и пункт об изменениях. Фрилансеры, студии и консультанты согласуют объём до начала работ, чтобы на «а можно ещё добавить…» уже был письменный ответ. PDF собирается в браузере, введённые данные никуда не отправляются.",
+    benefits: [
+      "Таблица результатов со сроком по каждому пункту",
+      "Платежи по этапам складываются в общую стоимость с долей каждого этапа в процентах",
+      "Отдельные разделы «не входит в объём» и «критерии приёмки», с них обычно начинаются споры",
+      "Необязательный пункт об изменениях, ссылающийся на подписанное изменение к договору",
+      "Ваш логотип, шесть цветовых тем и PDF формата A4 с двумя блоками подписей",
+      "Черновик хранится в браузере, PDF создаётся на вашем устройстве",
+    ],
+    steps: [
+      "Укажите исполнителя, заказчика, название проекта и даты начала и окончания.",
+      "Опишите предысторию и цели, затем перечислите результаты работ со сроками.",
+      "Напишите, что не входит в объём, как будет проходить приёмка и что вы ожидаете от заказчика.",
+      "Добавьте этапы оплаты с суммами, проверьте итог и проценты, укажите условия оплаты, посмотрите превью и скачайте чистый PDF.",
+    ],
+    faq: [
+      {
+        q: "Что такое statement of work (SOW)?",
+        a: "Это документ, который определяет объём проекта: какие работы выполняются, какие результаты передаются, сроки, график платежей и порядок приёмки. Его подписывают как приложение к основному договору или самостоятельно на один проект. Это общая информация, а не юридическая консультация.",
+      },
+      {
+        q: "Что должно быть в техническом задании на услуги?",
+        a: "Минимум: стороны, описание и цели проекта, результаты со сроками, что не входит в объём, критерии приёмки, цена и график оплаты, порядок изменений. В шаблоне есть раздел под каждый пункт и отдельный блок допущений об обязанностях заказчика.",
+      },
+      {
+        q: "Чем SOW отличается от договора?",
+        a: "Договор задаёт юридические условия: ответственность, конфиденциальность, права на результат, расторжение. SOW описывает конкретную работу. Часто заключают один рамочный договор и подписывают новый SOW на каждый проект. Если у вас только SOW, проверьте, что юридические условия закрыты отдельно или юристом.",
+      },
+      {
+        q: "Чем «объём работ» отличается от SOW?",
+        a: "Объём работ — часть документа: описание того, что входит и что не входит. Сам SOW шире: он включает ещё сроки, платежи и приёмку.",
+      },
+      {
+        q: "Как менять условия после подписания?",
+        a: "Фиксируйте каждое изменение письменно до начала дополнительных работ. Необязательный пункт шаблона говорит, что изменения действуют только после подписанного change order; составить его можно в бесплатном генераторе изменений к договору.",
+      },
+      {
+        q: "Мои данные загружаются на сервер?",
+        a: "Нет. PDF создаётся в вашем браузере, черновик хранится в localStorage на этом устройстве. Введённое не отправляется на наши серверы.",
+      },
+    ],
+    useCases: [
+      "Фриланс-разработчики и дизайнеры, согласующие проект до старта",
+      "Студии, фиксирующие результаты и этапы для клиента",
+      "Консультанты с проектами на фиксированную цену и оплатой по этапам",
+      "Небольшие компании, нанимающие подрядчика на чётко описанную работу",
+    ],
+    metaExtra:
+      "Бесплатный шаблон ТЗ и объёма работ (SOW): результаты, этапы, оплата, приёмка и подписи в аккуратном PDF.",
+  },
+};
+
 const changeOrder: Content = {
   en: {
     intro:
@@ -4088,6 +4195,7 @@ const content: Record<string, Content> = {
   "unit-economics": unitEcon,
   "purchase-order": po,
   "change-order": changeOrder,
+  "statement-of-work": statementOfWork,
   "qr-code": qr,
   "delivery-note": delivery,
   timesheet,

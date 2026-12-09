@@ -136,6 +136,17 @@ export const sections: SectionDef[] = [
         },
       },
       {
+        slug: "statement-of-work",
+        status: "live",
+        priceCents: 300,
+        affiliate: "pdf-tools",
+        title: { en: "Statement of work (SOW)", ru: "ТЗ и объём работ (SOW)" },
+        blurb: {
+          en: "Define scope, deliverables, milestones and payments in one PDF.",
+          ru: "Объём, результаты, этапы и оплата в одном PDF.",
+        },
+      },
+      {
         slug: "delivery-note",
         status: "live",
         priceCents: 300,
