@@ -21,13 +21,12 @@ describe("tool-content for live tools", () => {
     }
   });
 
-  // Known: a few RU metaExtra exceed 170 chars — see docs/lib-tests-FINDINGS.md.
-  it.fails("every live metaExtra length ≤ 170", () => {
+  it("every live metaExtra length ≤ 160", () => {
     const offenders: string[] = [];
     for (const tool of live) {
       for (const loc of ["en", "ru"] as const) {
         const c = getToolContent(tool.slug, loc)!;
-        if (c.metaExtra.length > 170) offenders.push(`${tool.slug}:${loc}:${c.metaExtra.length}`);
+        if (c.metaExtra.length > 160) offenders.push(`${tool.slug}:${loc}:${c.metaExtra.length}`);
       }
     }
     expect(offenders).toEqual([]);
