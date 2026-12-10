@@ -122,7 +122,7 @@ export function privacyDoc(locale: Locale): LegalDoc {
       {
         h: "Consent (EEA, UK, Switzerland and elsewhere)",
         p: [
-          "For visitors in the European Economic Area, the UK and Switzerland, non-essential (analytics and advertising) cookies default to off until you consent. Elsewhere they work from the start, but your decline in the banner and a Global Privacy Control signal are honoured everywhere. You can change your choice at any time: the "Cookie settings" button at the bottom of every page reopens the banner. Declining does not affect the tools. Yandex Metrika, in any region, starts only after explicit consent.",
+          "For visitors in the European Economic Area, the UK and Switzerland, non-essential (analytics and advertising) cookies default to off until you consent. Elsewhere they work from the start, but your decline in the banner and a Global Privacy Control signal are honoured everywhere. You can change your choice at any time: the “Cookie settings” button at the bottom of every page reopens the banner. Declining does not affect the tools. Yandex Metrika, in any region, starts only after explicit consent.",
         ],
       },
       {
