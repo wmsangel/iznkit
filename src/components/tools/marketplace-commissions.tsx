@@ -48,6 +48,7 @@ export function MarketplaceCommissions({ locale }: { locale: Locale }) {
             {m.structure[locale]}
           </p>
 
+          {m.rows.length > 0 ? (
           <div className="mt-4 overflow-x-auto rounded-xl border border-[var(--border)]">
             <table className="w-full text-sm">
               <thead>
@@ -66,6 +67,7 @@ export function MarketplaceCommissions({ locale }: { locale: Locale }) {
               </tbody>
             </table>
           </div>
+          ) : null}
 
           <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">{m.note[locale]}</p>
 

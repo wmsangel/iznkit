@@ -3517,31 +3517,31 @@ const mpPriceContent: Content = {
 const mpCommContent: Content = {
   en: {
     intro:
-      "A quick reference to what Ozon, Wildberries and Yandex Market charge sellers by category — as dated ranges from public seller sources, with a link to each marketplace's official page so you can confirm your exact rate. In 2026 all three raised commissions and folded logistics into the fee, so headline rates are high; use this to get a ballpark, then price it properly in a calculator.",
-    benefits: ["Ozon, Wildberries and Yandex Market side by side", "Commission ranges by category, dated and sourced", "Links to each official commission page", "Explains what makes up the fee on each platform", "One click to the payout, price and unit-economics calculators"],
-    steps: ["Find your marketplace and category.", "Read the reference commission range.", "Open the official page to confirm your exact rate.", "Drop the rate into a calculator to price it."],
+      "Where to find what Ozon, Wildberries and Yandex Market actually charge sellers. This page links the official tariff page of each marketplace and shows the Yandex Market fees we could read there: payment acceptance by payout schedule, delivery to the buyer and the special low-price tariff, each with the date we checked. Ozon and Wildberries pages refused automated reading on 10 December 2026, so no percentages are shown for them: open the official page and look up your category or item type. Then put your rate into a calculator to see the profit per order.",
+    benefits: ["Official tariff page of all three marketplaces in one place", "Yandex Market payment, delivery and special-tariff figures with a check date", "Honest about what could not be verified instead of guessing", "One click to the payout, price and unit-economics calculators"],
+    steps: ["Open the official page of your marketplace.", "Find your category (Ozon), item type (Wildberries) or placement category (Yandex Market).", "Write down the rate and the date you read it.", "Put the rate into a calculator to price the product."],
     faq: [
-      { q: "Are these the exact commission rates?", a: "No. They are dated reference ranges from public seller sources — the authoritative per-category/per-предмет rate lives in your seller dashboard and changes often. Always verify there before pricing." },
-      { q: "Why are 2026 rates so high?", a: "All three marketplaces restructured pricing in 2026 and folded much of the logistics cost into the commission line, so the headline percentage looks far higher than the historical 15–25%." },
-      { q: "What's the commission on Ozon / Wildberries / Yandex Market?", a: "It depends entirely on the category (Ozon), the предмет (Wildberries) or the placement category and model (Yandex Market). See the ranges above, then confirm your exact rate on the official page linked in each block." },
-      { q: "How do I turn a commission into profit?", a: "Put the rate into the marketplace payout, price or unit-economics calculators — they add logistics, storage and your cost of goods to show the real profit per order." },
+      { q: "Where are the commission tables by category?", a: "On the marketplaces' own pages, linked in each block. We removed the category ranges that came from seller blogs because they could not be matched to an official source and contradicted the official Yandex Market page." },
+      { q: "Why are there no Ozon and Wildberries percentages?", a: "On 10 December 2026 the official Ozon page redirected endlessly and the Wildberries page refused automated access. We publish only figures we have read on the official page, so those two blocks only link to it." },
+      { q: "Which Yandex Market fees are shown?", a: "Payment acceptance by payout schedule (1.6%, 2.3%, 2.8%, 3.3%), 0.12 ₽ per distinct SKU, delivery to the buyer at 5% of the price up to 1000 ₽, and the 42% special tariff for items up to 300 ₽ and 5 l valid until the end of 2026. Source: the official Yandex Market rates pages, read 10 December 2026." },
+      { q: "How do I turn a commission into profit?", a: "Put the rate into the marketplace payout, price or unit-economics calculators. They add logistics, storage and your cost of goods to show the real profit per order." },
     ],
-    useCases: ["Ballparking fees before listing", "Comparing marketplaces for a product", "Sanity-checking a payout report", "Setting a price that survives the commission"],
-    metaExtra: "Marketplace commission tables — Ozon, Wildberries and Yandex Market seller commissions by category, dated reference ranges with links to the official rates.",
+    useCases: ["Finding the right official tariff page quickly", "Checking Yandex Market payment and delivery fees", "Setting a price that survives the commission", "Sanity-checking a payout report"],
+    metaExtra: "Official tariff pages of Ozon, Wildberries and Yandex Market sellers, plus verified Yandex Market fees with the check date.",
   },
   ru: {
     intro:
-      "Быстрый справочник по комиссиям продавцов Ozon, Wildberries и Яндекс Маркета по категориям — датированные диапазоны из открытых источников продавцов, со ссылкой на официальную страницу каждой площадки, чтобы уточнить свою точную ставку. В 2026 все три подняли комиссии и свернули логистику в комиссию, поэтому цифры высокие; используйте для прикидки, а точную цену считайте в калькуляторе.",
-    benefits: ["Ozon, Wildberries и Яндекс Маркет рядом", "Диапазоны комиссий по категориям, с датой и источником", "Ссылки на официальные страницы комиссий", "Объясняем, из чего складывается комиссия на каждой площадке", "В один клик — к калькуляторам выплаты, цены и юнит-экономики"],
-    steps: ["Найдите площадку и категорию.", "Смотрите ориентировочный диапазон комиссии.", "Откройте официальную страницу и уточните свою точную ставку.", "Подставьте ставку в калькулятор, чтобы посчитать цену."],
+      "Где посмотреть, сколько на самом деле берут с продавцов Ozon, Wildberries и Яндекс Маркет. Здесь собраны ссылки на официальные страницы тарифов каждой площадки и комиссии Яндекс Маркета, которые удалось прочитать на ней: приём платежа по графику выплат, доставка покупателю и специальный тариф для дешёвых товаров, у каждой цифры дата проверки. Страницы Ozon и Wildberries 10.12.2026 не открылись автоматически, поэтому процентов по ним нет: откройте официальную страницу и найдите свою категорию или предмет. Затем подставьте ставку в калькулятор и узнайте прибыль с заказа.",
+    benefits: ["Официальные страницы тарифов трёх площадок в одном месте", "Приём платежа, доставка и специальный тариф Яндекс Маркета с датой проверки", "Честно сказано, что проверить не удалось, вместо догадок", "В один клик к калькуляторам выплаты, цены и юнит-экономики"],
+    steps: ["Откройте официальную страницу своей площадки.", "Найдите свою категорию (Ozon), предмет (Wildberries) или категорию размещения (Яндекс Маркет).", "Запишите ставку и дату, когда вы её прочитали.", "Подставьте ставку в калькулятор, чтобы посчитать цену товара."],
     faq: [
-      { q: "Это точные ставки комиссий?", a: "Нет. Это датированные ориентиры-диапазоны из открытых источников продавцов — авторитетная ставка по категории/предмету в вашем кабинете и часто меняется. Перед ценообразованием всегда сверяйтесь там." },
-      { q: "Почему ставки 2026 такие высокие?", a: "Все три площадки перестроили тарифы в 2026 и свернули значительную часть логистики в комиссию, поэтому процент выглядит намного выше исторических 15–25%." },
-      { q: "Какая комиссия на Ozon / Wildberries / Яндекс Маркете?", a: "Полностью зависит от категории (Ozon), предмета (Wildberries) или категории размещения и модели (Яндекс Маркет). Смотрите диапазоны выше, затем уточните точную ставку на официальной странице по ссылке в каждом блоке." },
-      { q: "Как из комиссии получить прибыль?", a: "Подставьте ставку в калькуляторы выплаты, цены или юнит-экономики — они добавят логистику, хранение и себестоимость и покажут реальную прибыль с заказа." },
+      { q: "Где таблицы комиссий по категориям?", a: "На страницах самих площадок, ссылки в каждом блоке. Диапазоны по категориям из блогов продавцов мы убрали: их нельзя было привязать к официальному источнику, а на Яндекс Маркете они расходились с официальной страницей." },
+      { q: "Почему нет процентов Ozon и Wildberries?", a: "10.12.2026 официальная страница Ozon бесконечно перенаправляла, а Wildberries отказал автоматическому доступу. Мы публикуем только цифры, прочитанные на официальной странице, поэтому в этих двух блоках только ссылка." },
+      { q: "Какие комиссии Яндекс Маркета показаны?", a: "Приём платежа по графику выплат (1,6%, 2,3%, 2,8%, 3,3%), 0,12 ₽ за каждый уникальный SKU, доставка покупателю 5% от цены, не более 1000 ₽, и специальный тариф 42% для товаров до 300 ₽ и до 5 л, действует до конца 2026 года. Источник: официальные страницы тарифов Яндекс Маркета, прочитано 10.12.2026." },
+      { q: "Как из комиссии получить прибыль?", a: "Подставьте ставку в калькуляторы выплаты, цены или юнит-экономики: они добавят логистику, хранение и себестоимость и покажут реальную прибыль с заказа." },
     ],
-    useCases: ["Прикинуть сборы до листинга", "Сравнить площадки под товар", "Сверить отчёт о выплате", "Поставить цену, которая переживёт комиссию"],
-    metaExtra: "Таблицы комиссий маркетплейсов — комиссии продавцов Ozon, Wildberries и Яндекс Маркета по категориям, датированные ориентиры со ссылками на официальные ставки.",
+    useCases: ["Быстро найти нужную официальную страницу тарифов", "Проверить приём платежа и доставку Яндекс Маркета", "Поставить цену, которая переживёт комиссию", "Сверить отчёт о выплате"],
+    metaExtra: "Официальные страницы тарифов Ozon, Wildberries и Яндекс Маркета и проверенные комиссии Яндекс Маркета с датой проверки.",
   },
 };
 

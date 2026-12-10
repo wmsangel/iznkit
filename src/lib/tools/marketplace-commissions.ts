@@ -1,12 +1,11 @@
 /**
- * Marketplace seller commission REFERENCE ranges (Ozon / Wildberries / Yandex Market).
+ * Marketplace seller commissions (Ozon / Wildberries / Yandex Market).
  *
- * ⚠️ These are dated reference ranges, NOT an official offer. The authoritative
- * per-category / per-предмет rate lives behind each marketplace's seller dashboard
- * and changes often (all three raised commissions in 2026, folding logistics into
- * the commission line). Numbers below are from reputable RU seller blogs, 2026-04
- * to 2026-09, shown as ranges. Always verify the exact rate in your own account —
- * every block links the official page. Update `asOf` + rows when rates change.
+ * Only figures read on the marketplace's own official page are published, each with
+ * its page and the check date. Ozon and Wildberries pages could not be read by an
+ * automated check on 2026-12-10 (redirect loop / HTTP 418), so no percentages are
+ * shown for them — only the link to the official tariff page. Category tables from
+ * seller blogs were removed: they contradicted the official Yandex page.
  */
 export interface Bi {
   en: string;
@@ -14,7 +13,6 @@ export interface Bi {
 }
 export interface CommissionRow {
   cat: Bi;
-  /** Rate or range, locale-neutral, e.g. "≈52%", "10–55%", "43.5% / 48%". */
   rate: string;
   model?: Bi;
 }
@@ -29,98 +27,69 @@ export interface MarketplaceCommission {
   note: Bi;
 }
 
-export const COMMISSION_UPDATED = "2026-09-28";
+export const COMMISSION_UPDATED = "2026-12-10";
+
+const H = {
+  cat: { en: "Item", ru: "Позиция" },
+  rate: { en: "Official value", ru: "Значение по официальной странице" },
+  model: { en: "Note", ru: "Примечание" },
+};
 
 export const MARKETPLACE_COMMISSIONS: MarketplaceCommission[] = [
   {
     id: "ozon",
     name: "Ozon",
-    asOf: { en: "September 2026", ru: "сентябрь 2026" },
-    officialUrl:
-      "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions",
-    headers: {
-      cat: { en: "Category", ru: "Категория" },
-      rate: { en: "Commission (>300₽)", ru: "Комиссия (>300₽)" },
-      model: { en: "Note", ru: "Примечание" },
-    },
+    asOf: { en: "not read on 10 Dec 2026", ru: "не прочитано 10.12.2026" },
+    officialUrl: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions",
+    headers: H,
     structure: {
-      en: "Sale commission + acquiring (~1.5%) + logistics + returns handling + storage. In 2026 FBO and FBS commission rates were unified for most product types — only logistics/storage differ by scheme.",
-      ru: "Вознаграждение за продажу + эквайринг (~1,5%) + логистика + обработка возвратов + хранение. В 2026 ставки FBO и FBS уравняли для большинства типов товаров — по схемам различаются лишь логистика и хранение.",
+      en: "Ozon publishes the full current commission table by category on its seller education site.",
+      ru: "Полную актуальную таблицу комиссий по категориям Ozon публикует на сайте обучения продавцов.",
     },
-    rows: [
-      { cat: { en: "Clothing", ru: "Одежда" }, rate: "≈52%" },
-      { cat: { en: "Footwear", ru: "Обувь" }, rate: "≈52%" },
-      { cat: { en: "Beauty & personal care", ru: "Красота и гигиена" }, rate: "≈52%" },
-      { cat: { en: "Home & garden", ru: "Товары для дома, сад" }, rate: "10–55%" },
-      { cat: { en: "Sports & outdoor", ru: "Спорт и отдых" }, rate: "2–55%" },
-      { cat: { en: "Appliances", ru: "Бытовая техника" }, rate: "≈51%" },
-      { cat: { en: "DIY & renovation", ru: "Стройка и ремонт" }, rate: "18–54%" },
-      { cat: { en: "Pharmacy", ru: "Аптека" }, rate: "2–54%" },
-      { cat: { en: "Hobby & crafts", ru: "Хобби и творчество" }, rate: "21–53%" },
-      { cat: { en: "Pet supplies", ru: "Зоотовары" }, rate: "≈48%" },
-      { cat: { en: "Auto", ru: "Автотовары" }, rate: "4–50%" },
-      { cat: { en: "Electronics", ru: "Электроника" }, rate: "10–50%" },
-      { cat: { en: "Food & grocery", ru: "Продукты питания" }, rate: "23–43%" },
-    ],
+    rows: [],
     note: {
-      en: "Cheap items are charged less: ≤100₽ → 17%, 101–300₽ → 23%. Category rates rose sharply with the 28.08.2026 change — verify your exact «вознаграждение» in the seller cabinet (Цены и акции).",
-      ru: "Дешёвые товары дешевле по комиссии: ≤100₽ → 17%, 101–300₽ → 23%. Ставки категорий резко выросли с изменения 28.08.2026 — точное «вознаграждение» смотрите в кабинете (Цены и акции).",
+      en: "We could not read this page automatically on 10 December 2026, so no Ozon percentages are shown. Open the official page for the rate of your category.",
+      ru: "10.12.2026 страницу не удалось прочитать автоматически, поэтому процентов Ozon здесь нет. Ставку своей категории смотрите на официальной странице.",
     },
   },
   {
     id: "wildberries",
     name: "Wildberries",
-    asOf: { en: "August 2026", ru: "август 2026" },
+    asOf: { en: "not read on 10 Dec 2026", ru: "не прочитано 10.12.2026" },
     officialUrl: "https://seller.wildberries.ru/dynamic-product-categories/commission",
-    headers: {
-      cat: { en: "Item (предмет)", ru: "Предмет" },
-      rate: { en: "FBW / FBS", ru: "FBW / FBS" },
-      model: { en: "Note", ru: "Примечание" },
-    },
+    headers: H,
     structure: {
-      en: "Base КВВ (commission per redemption) by предмет + logistics + return logistics + acceptance + storage + tariff options + fines. Rate also varies by seller level, СПП discount and shipping speed. DBS / C&C use separate, higher tables.",
-      ru: "Базовый КВВ (комиссия за выкуп) по предмету + логистика + обратная логистика + приёмка + хранение + опции тарифов + штрафы. Ставка зависит и от уровня продавца, скидки СПП и скорости отгрузки. DBS / C&C — отдельные, более высокие таблицы.",
+      en: "Wildberries sets the commission per item type (предмет) in the seller account and on its commission page.",
+      ru: "Wildberries задаёт комиссию по предмету в личном кабинете продавца и на странице комиссий.",
     },
-    rows: [
-      { cat: { en: "T-shirts", ru: "Футболки" }, rate: "43.5% / 48%" },
-      { cat: { en: "Dresses", ru: "Платья" }, rate: "43.5% / 48%" },
-      { cat: { en: "Sneakers", ru: "Кроссовки" }, rate: "41.5% / 46%" },
-      { cat: { en: "Smartphones", ru: "Смартфоны" }, rate: "25.5% / 30%" },
-    ],
+    rows: [],
     note: {
-      en: "WB sets rates per предмет, not per broad category — these are sample items only. Look up your exact предмет in WB Partners → Тарифы → Комиссия; the parent category is not enough.",
-      ru: "WB задаёт ставки по предмету, а не по широкой категории — это лишь примеры. Свой точный предмет смотрите в WB Partners → Тарифы → Комиссия; родительской категории недостаточно.",
+      en: "The official page refused automated access on 10 December 2026 (HTTP 418), so no Wildberries percentages are shown. Look up your item type on the official page or in the seller account.",
+      ru: "10.12.2026 официальная страница отказала автоматическому доступу (HTTP 418), поэтому процентов Wildberries здесь нет. Свой предмет смотрите на официальной странице или в кабинете продавца.",
     },
   },
   {
     id: "yandex-market",
     name: "Yandex Market",
-    asOf: { en: "2026 (changed 01.04 & 01.09)", ru: "2026 (менялись 01.04 и 01.09)" },
-    officialUrl: "https://partner.market.yandex.ru/",
-    headers: {
-      cat: { en: "Category", ru: "Категория" },
-      rate: { en: "Placement rate", ru: "Ставка размещения" },
-      model: { en: "Note", ru: "Примечание" },
-    },
+    asOf: { en: "checked 10 Dec 2026", ru: "проверено 10.12.2026" },
+    officialUrl: "https://yandex.ru/support/marketplace/ru/introduction/rates",
+    headers: H,
     structure: {
-      en: "Placement rate (per category/model) + payment acceptance 1.6–3.3% + volumetric logistics + storage (FBY) + non-redemption/return fees + order handling (~25₽). The placement rate is mostly the same across FBY/FBS/DBS/Express; schemes differ in storage/logistics.",
-      ru: "Ставка за размещение (по категории/модели) + приём платежа 1,6–3,3% + объёмная логистика + хранение (FBY) + плата за невыкуп/возврат + обработка заказа (~25₽). Ставка размещения почти одинакова для FBY/FBS/DBS/Express; схемы различаются хранением/логистикой.",
+      en: "Placement rate by category and model, payment acceptance and payout fee, delivery to the buyer, storage. Figures below are copied from the official rates pages.",
+      ru: "Ставка размещения по категории и модели, приём платежа и перевод выплат, доставка покупателю, хранение. Цифры ниже взяты с официальных страниц тарифов.",
     },
     rows: [
-      { cat: { en: "Appliances", ru: "Бытовая техника" }, rate: "3–8%" },
-      { cat: { en: "Electronics & accessories", ru: "Электроника и аксессуары" }, rate: "5–15%" },
-      { cat: { en: "Auto", ru: "Автотовары" }, rate: "5–12%" },
-      { cat: { en: "Home & furniture", ru: "Дом и мебель" }, rate: "6–14%" },
-      { cat: { en: "Pet supplies", ru: "Зоотовары" }, rate: "6–12%" },
-      { cat: { en: "Sports & outdoor", ru: "Спорт и отдых" }, rate: "6–12%" },
-      { cat: { en: "Stationery & hobby", ru: "Канцелярия и хобби" }, rate: "6–12%" },
-      { cat: { en: "Kids", ru: "Детские товары" }, rate: "7–15%" },
-      { cat: { en: "Beauty & health", ru: "Красота и здоровье" }, rate: "8–18%" },
-      { cat: { en: "Clothing & footwear", ru: "Одежда и обувь" }, rate: "10–20%" },
+      { cat: { en: "Payment acceptance (payout weekly, 4-week delay)", ru: "Приём платежа: выплата раз в неделю, отсрочка 4 недели" }, rate: "1.6%" },
+      { cat: { en: "Payment acceptance (weekly, 2-week delay)", ru: "Приём платежа: раз в неделю, отсрочка 2 недели" }, rate: "2.3%" },
+      { cat: { en: "Payment acceptance (weekly, 1-week delay)", ru: "Приём платежа: раз в неделю, отсрочка 1 неделя" }, rate: "2.8%" },
+      { cat: { en: "Payment acceptance (daily payout)", ru: "Приём платежа: ежедневная выплата" }, rate: "3.3%" },
+      { cat: { en: "Payment handling per distinct SKU in an order", ru: "Обработка платежа за каждый уникальный SKU в заказе" }, rate: "0.12 ₽" },
+      { cat: { en: "Delivery to the buyer (FBY and FBS)", ru: "Доставка покупателю (FBY и FBS)" }, rate: "5%, max 1000 ₽" },
+      { cat: { en: "Special tariff: price up to 300 ₽ and volume up to 5 l (until end of 2026)", ru: "Специальный тариф: цена до 300 ₽ и объём до 5 л (до конца 2026 года)" }, rate: "42%" },
     ],
     note: {
-      en: "This is the PLACEMENT rate only — the all-in cost (with logistics, storage, acquiring) is much higher; some sources show 27–51% all-in for clothing. Small items ≤5 l have fixed combined rates: 35% FBY / 42% FBS. Download the current tariff file in partner.market.yandex.ru → Тарифы.",
-      ru: "Это только ставка РАЗМЕЩЕНИЯ — итоговая стоимость (с логистикой, хранением, эквайрингом) заметно выше; отдельные источники дают 27–51% all-in для одежды. Мелкие товары ≤5 л — фиксированные комбинированные ставки: 35% FBY / 42% FBS. Актуальные тарифы скачивайте в partner.market.yandex.ru → Тарифы.",
+      en: "Placement rates by category are in the table on the official placement page; we do not copy it here. Sources: yandex.ru/support/marketplace/ru/introduction/rates (acquiring, FBS and FBY pages), read 10 December 2026.",
+      ru: "Ставки размещения по категориям — в таблице на официальной странице размещения, мы их не копируем. Источники: yandex.ru/support/marketplace/ru/introduction/rates (страницы приёма платежа, FBS и FBY), прочитано 10.12.2026.",
     },
   },
 ];

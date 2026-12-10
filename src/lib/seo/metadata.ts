@@ -11,11 +11,15 @@ interface PageSeo {
 }
 
 /** Build a complete, consistent Metadata object (canonical, hreflang, OG, Twitter). */
+/** Tools whose data could not be verified from official sources: kept reachable, hidden from search. */
+export const NOINDEX_TOOLS = new Set<string>(["marketplace-commissions"]);
+
 export function pageMetadata({ locale, path = "", title, description }: PageSeo): Metadata {
   const url = absUrl(locale, path);
   return {
     title,
     description,
+    ...(path.startsWith("tools/") && NOINDEX_TOOLS.has(path.slice(6)) ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: url,
       languages: languageAlternates(path),

@@ -1142,10 +1142,9 @@ const en = {
     free: "Free · no sign-up",
   },
   mpComm: {
-    title: "Marketplace commission tables",
-    subtitle: "Reference commission ranges for Ozon, Wildberries and Yandex Market sellers by category — dated, sourced, and linked to the official pages.",
-    disclaimer:
-      "Rates change and are not an official offer. All three marketplaces raised commissions in 2026, folding logistics into the fee, so headline rates look high. The numbers below are reference ranges from public seller sources; your exact rate depends on the category/предмет, fulfillment model, seller level and promos. Always verify in your seller dashboard before pricing — don't decide on this table alone.",
+    title: "Marketplace commissions: official tariff pages",
+    subtitle: "Links to the official seller tariff pages of Ozon, Wildberries and Yandex Market, plus the Yandex Market fees we could verify. Dated.",
+    disclaimer: "Only figures read on the marketplace's own official page are shown, with the check date. Where an official page could not be read automatically, no percentages are shown. Rates change: always confirm yours in the seller account.",
     asOfLabel: "Data as of",
     structureLabel: "What makes up the fee",
     verify: "Official commission page →",
@@ -1153,7 +1152,7 @@ const en = {
     ctaPayout: "Payout calculator →",
     ctaPrice: "Price calculator →",
     ctaUnit: "Unit economics →",
-    sourcesNote: "Sources: public RU seller references (2026). Reference ranges, not an official offer.",
+    sourcesNote: "Sources: the official Ozon, Wildberries and Yandex Market seller pages linked in each block; Yandex Market figures read on 10 December 2026.",
     free: "Free · no sign-up",
   },
   breakEven: {
@@ -2897,10 +2896,9 @@ const ru: Dictionary = {
     free: "Бесплатно · без регистрации",
   },
   mpComm: {
-    title: "Комиссии Ozon, Wildberries и Яндекс Маркета 2026: таблица по категориям",
-    subtitle: "Ориентиры комиссий для продавцов Ozon, Wildberries и Яндекс Маркета по категориям — с датами, источниками и ссылками на официальные страницы.",
-    disclaimer:
-      "Ставки меняются и не являются офертой. В 2026 все три площадки повысили комиссии, свернув логистику в комиссию, поэтому цифры выглядят высокими. Значения ниже — ориентировочные диапазоны из открытых источников продавцов; ваша точная ставка зависит от категории/предмета, модели фулфилмента, уровня продавца и акций. Перед ценообразованием всегда сверяйтесь с личным кабинетом — не решайте только по этой таблице.",
+    title: "Комиссии Ozon, Wildberries и Яндекс Маркета: официальные тарифы",
+    subtitle: "Ссылки на официальные страницы тарифов Ozon, Wildberries и Яндекс Маркета и проверенные комиссии Яндекс Маркета, с датой.",
+    disclaimer: "Показаны только цифры, прочитанные на официальной странице площадки, с датой проверки. Если страницу не удалось прочитать автоматически, процентов нет. Ставки меняются: свою всегда сверяйте в кабинете продавца.",
     asOfLabel: "Данные на",
     structureLabel: "Из чего складывается комиссия",
     verify: "Официальная страница комиссий →",
@@ -2908,7 +2906,7 @@ const ru: Dictionary = {
     ctaPayout: "Калькулятор выплаты →",
     ctaPrice: "Калькулятор цены →",
     ctaUnit: "Юнит-экономика →",
-    sourcesNote: "Источники: открытые справочники продавцов РФ (2026). Ориентировочные диапазоны, не оферта.",
+    sourcesNote: "Источники: официальные страницы продавцов Ozon, Wildberries и Яндекс Маркета по ссылкам в блоках; цифры Яндекс Маркета прочитаны 10.12.2026.",
     free: "Бесплатно · без регистрации",
   },
   breakEven: {

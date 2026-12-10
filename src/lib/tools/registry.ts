@@ -365,12 +365,12 @@ export const sections: SectionDef[] = [
         status: "live",
         priceCents: 0,
         title: {
-          en: "Marketplace commission tables",
-          ru: "Комиссии Ozon, Wildberries и Яндекс Маркета 2026: таблица по категориям",
+          en: "Marketplace commissions: official tariff pages",
+          ru: "Комиссии Ozon, Wildberries и Яндекс Маркета: официальные тарифы",
         },
         blurb: {
-          en: "Ozon, Wildberries & Yandex Market commissions by category.",
-          ru: "Комиссии Ozon, Wildberries и Яндекс Маркета по категориям.",
+          en: "Official tariff pages and verified Yandex Market fees.",
+          ru: "Официальные страницы тарифов и проверенные комиссии Яндекс Маркета.",
         },
       },
       {

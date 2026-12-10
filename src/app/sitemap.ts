@@ -1,3 +1,4 @@
+import { NOINDEX_TOOLS } from "@/lib/seo/metadata";
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n/config";
 import { sections } from "@/lib/tools/registry";
@@ -74,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Live tools.
   for (const section of sections) {
     for (const tool of section.tools) {
-      if (tool.status !== "live") continue;
+      if (tool.status !== "live" || NOINDEX_TOOLS.has(tool.slug)) continue;
       const path = `tools/${tool.slug}`;
       for (const locale of locales) {
         entries.push({
