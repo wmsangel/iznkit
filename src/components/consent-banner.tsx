@@ -3,23 +3,25 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
+import { CONSENT_KEY } from "@/lib/consent-regions";
 
 const COPY = {
   en: {
-    text: "We use cookies for analytics and, later, ads. You can accept or decline non-essential cookies.",
+    text: "In the EU, UK, Switzerland and the rest of the EEA, analytics and ad cookies stay off until you accept. Elsewhere they work from the start; you can turn them off here at any time, and a Global Privacy Control signal from your browser counts as a decline.",
     accept: "Accept",
     decline: "Decline",
     more: "Privacy",
   },
   ru: {
-    text: "Мы используем cookie для аналитики и, позже, рекламы. Необязательные cookie можно принять или отклонить.",
+    text: "В ЕС, Великобритании, Швейцарии и остальных странах ЕЭЗ cookie аналитики и рекламы выключены, пока вы не согласитесь. В других странах они работают с самого начала; отключить их можно здесь в любой момент, а сигнал Global Privacy Control от браузера считается отказом.",
     accept: "Принять",
     decline: "Отклонить",
     more: "Подробнее",
   },
 };
 
-const KEY = "iznkit:consent";
+const KEY = CONSENT_KEY;
+export const CONSENT_OPEN_EVENT = "iznkit:consent-open";
 
 export function ConsentBanner({ locale }: { locale: Locale }) {
   const [show, setShow] = useState(false);
@@ -31,6 +33,10 @@ export function ConsentBanner({ locale }: { locale: Locale }) {
     } catch {
       /* storage unavailable — don't nag */
     }
+    // "Cookie settings" in the footer reopens the banner so the choice can be changed any time.
+    const open = () => setShow(true);
+    window.addEventListener(CONSENT_OPEN_EVENT, open);
+    return () => window.removeEventListener(CONSENT_OPEN_EVENT, open);
   }, []);
 
   function choose(granted: boolean) {
@@ -84,5 +90,18 @@ export function ConsentBanner({ locale }: { locale: Locale }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Footer button: lets the visitor change a previous analytics/ads choice at any time. */
+export function CookieSettingsButton({ locale }: { locale: Locale }) {
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
+      className="hover:text-[var(--foreground)] transition-colors"
+    >
+      {locale === "ru" ? "Настройки cookie" : "Cookie settings"}
+    </button>
   );
 }

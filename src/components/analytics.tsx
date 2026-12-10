@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Script from "next/script";
+import { consentDefaultScript } from "@/lib/consent-regions";
 import { YandexMetrika } from "./yandex-metrika";
 
 const GA_ID = "G-PE4C500X45";
@@ -25,21 +26,11 @@ export function Analytics() {
 
   return (
     <>
-      {/* Google Analytics 4 — Consent Mode v2. EEA/UK/CH default to denied
-          (no analytics or ad cookies) until the visitor opts in via the banner. */}
+      {/* Google Analytics 4 — Consent Mode v2 (see src/lib/consent-regions.ts): EEA/UK/CH denied until
+          the visitor opts in; elsewhere granted unless Global Privacy Control. */}
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
       <Script id="ga4" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
-gtag('consent', 'default', {
-  ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'granted'
-});
-gtag('consent', 'default', {
-  region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
-  ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500
-});
-try{var _c=localStorage.getItem('iznkit:consent');if(_c==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}else if(_c==='denied'){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}}catch(e){}
+        {`${consentDefaultScript()}
 gtag('js', new Date());
 var _u=new URL(location.href);['q','s','query','search'].forEach(function(k){_u.searchParams.delete(k)});
 gtag('config', '${GA_ID}', {page_location:_u.toString()});`}

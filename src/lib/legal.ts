@@ -35,7 +35,7 @@ export function privacyDoc(locale: Locale): LegalDoc {
           p: [
             "Мы используем следующие сервисы аналитики:",
             [
-              "Google Analytics 4 (GA4) — обобщённая статистика посещений (какие страницы смотрят, примерный регион, тип устройства). Устанавливает файлы cookie (_ga, _ga_*). Работает в режиме согласия Google (Consent Mode v2): для посетителей из ЕЭЗ, Великобритании и Швейцарии хранение аналитики по умолчанию отключено и cookie не ставятся, пока вы не согласитесь в баннере.",
+              "Google Analytics 4 (GA4) — обобщённая статистика посещений (какие страницы смотрят, примерный регион, тип устройства). Устанавливает файлы cookie (_ga, _ga_*). Работает в режиме согласия Google (Consent Mode v2): для посетителей из ЕЭЗ, Великобритании и Швейцарии хранение аналитики по умолчанию отключено и cookie не ставятся, пока вы не согласитесь в баннере; в остальных странах аналитика работает с самого начала, пока вы или сигнал Global Privacy Control не откажетесь.",
               "Яндекс.Метрика (счётчик 113481986) с включённым Вебвизором (запись сессий, карты кликов и скроллинга). Устанавливает файлы cookie (_ym_uid, _ym_d, _ym_isad и другие _ym_*). Загружается только после вашего явного согласия в баннере — без согласия (в том числе в ЕЭЗ, Великобритании и Швейцарии) она не запускается вовсе.",
               "Cloudflare Web Analytics — агрегированная статистика посещаемости без файлов cookie и без сбора персональных данных; согласие не требуется.",
             ],
@@ -46,13 +46,13 @@ export function privacyDoc(locale: Locale): LegalDoc {
           h: "Реклама",
           p: [
             "На сайте присутствует загрузчик Google AdSense. Рекламные блоки пока не размещены, поэтому объявления не показываются, но сам загрузчик уже подключён. Сторонние поставщики, включая Google, могут использовать файлы cookie для показа объявлений на основе ваших прошлых посещений этого и других сайтов.",
-            "По умолчанию хранение рекламных данных отключено (ad_storage = denied): персонализированные рекламные cookie не устанавливаются, пока вы не согласитесь в баннере. Отключить персонализированную рекламу можно в настройках Google (adssettings.google.com), а сторонние cookie — на www.aboutads.info/choices.",
+            "Для посетителей из ЕЭЗ, Великобритании и Швейцарии хранение рекламных данных по умолчанию отключено (ad_storage = denied), пока вы не согласитесь в баннере. В остальных странах рекламные настройки включены с самого начала, если ваш браузер не отправляет сигнал Global Privacy Control; отказ в баннере или этот сигнал отключают их везде. Отключить персонализированную рекламу можно в настройках Google (adssettings.google.com), а сторонние cookie — на www.aboutads.info/choices.",
           ],
         },
         {
-          h: "Согласие (ЕЭЗ, Великобритания, Швейцария)",
+          h: "Согласие (ЕЭЗ, Великобритания, Швейцария и другие страны)",
           p: [
-            "Для посетителей из Европейской экономической зоны, Великобритании и Швейцарии необязательные (аналитические и рекламные) cookie по умолчанию отключены до вашего согласия. Вы можете принять или отклонить их в баннере согласия; отказ не влияет на работу инструментов. Яндекс.Метрика в любом регионе запускается только после явного согласия.",
+            "Для посетителей из Европейской экономической зоны, Великобритании и Швейцарии необязательные (аналитические и рекламные) cookie по умолчанию отключены до вашего согласия. В остальных странах они работают сразу, но ваш отказ в баннере и сигнал Global Privacy Control действуют везде. Выбор можно изменить в любой момент: кнопка «Настройки cookie» внизу страницы снова открывает баннер; отказ не влияет на работу инструментов. Яндекс.Метрика в любом регионе запускается только после явного согласия.",
           ],
         },
         {
@@ -105,7 +105,7 @@ export function privacyDoc(locale: Locale): LegalDoc {
         p: [
           "We use the following analytics services:",
           [
-            "Google Analytics 4 (GA4) — aggregate traffic (which pages are viewed, approximate region, device type). It sets cookies (_ga, _ga_*). It runs under Google Consent Mode v2: for visitors in the EEA, the UK and Switzerland, analytics storage defaults to denied and no cookies are set until you opt in via the banner.",
+            "Google Analytics 4 (GA4) — aggregate traffic (which pages are viewed, approximate region, device type). It sets cookies (_ga, _ga_*). It runs under Google Consent Mode v2: for visitors in the EEA, the UK and Switzerland, analytics storage defaults to denied and no cookies are set until you opt in via the banner; elsewhere analytics works from the start until you, or a Global Privacy Control signal, decline.",
             "Yandex Metrika (counter 113481986) with Webvisor enabled (session recording, click and scroll maps). It sets cookies (_ym_uid, _ym_d, _ym_isad and other _ym_*). It loads only after you explicitly consent in the banner — without consent (including in the EEA, the UK and Switzerland) it does not start at all.",
             "Cloudflare Web Analytics — aggregate traffic statistics with no cookies and no personal data; no consent required.",
           ],
@@ -116,13 +116,13 @@ export function privacyDoc(locale: Locale): LegalDoc {
         h: "Advertising",
         p: [
           "The Google AdSense loader is present on the site. No ad units are placed yet, so no ads are shown, but the loader itself is already included. Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this and other websites.",
-          "Ad storage defaults to denied (ad_storage = denied): personalized advertising cookies are not set until you opt in via the banner. You may opt out of personalized advertising at Google Ads Settings (adssettings.google.com), or opt out of third-party cookies at www.aboutads.info/choices.",
+          "For visitors in the EEA, the UK and Switzerland, ad storage defaults to denied (ad_storage = denied) until you opt in via the banner. Elsewhere the ad settings are on from the start unless your browser sends a Global Privacy Control signal; declining in the banner, or that signal, turns them off everywhere. You may opt out of personalized advertising at Google Ads Settings (adssettings.google.com), or opt out of third-party cookies at www.aboutads.info/choices.",
         ],
       },
       {
-        h: "Consent (EEA, UK, Switzerland)",
+        h: "Consent (EEA, UK, Switzerland and elsewhere)",
         p: [
-          "For visitors in the European Economic Area, the UK and Switzerland, non-essential (analytics and advertising) cookies default to off until you consent. You can accept or decline in the consent banner; declining does not affect the tools. Yandex Metrika, in any region, starts only after explicit consent.",
+          "For visitors in the European Economic Area, the UK and Switzerland, non-essential (analytics and advertising) cookies default to off until you consent. Elsewhere they work from the start, but your decline in the banner and a Global Privacy Control signal are honoured everywhere. You can change your choice at any time: the "Cookie settings" button at the bottom of every page reopens the banner. Declining does not affect the tools. Yandex Metrika, in any region, starts only after explicit consent.",
         ],
       },
       {

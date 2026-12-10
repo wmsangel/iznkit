@@ -54,6 +54,8 @@ export function YandexMetrika() {
     if (window.location.hostname !== PROD_HOST) return;
     const allowed = () => {
       try {
+        // Global Privacy Control counts as a decline everywhere.
+        if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true) return false;
         return localStorage.getItem("iznkit:consent") === "granted";
       } catch {
         return false;

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { consentDefaultScript } from "@/lib/consent-regions";
 import { ConsentBanner } from "@/components/consent-banner";
 import { SupportFab } from "@/components/support-fab";
 import { Analytics } from "@/components/analytics";
@@ -98,18 +99,10 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
-        {/* Consent Mode v2 defaults, first thing in <body>: EEA/UK/CH everything denied until
-            the visitor opts in; ad_storage denied elsewhere. Runs before the async AdSense
-            loader executes. The GA4 block in <Analytics> repeats these harmlessly. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;" +
-              "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});" +
-              "gtag('consent','default',{region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});" +
-              "try{var _c=localStorage.getItem('iznkit:consent');if(_c==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}else if(_c==='denied'){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}}catch(e){}",
-          }}
-        />
+        {/* Consent Mode v2 defaults, first thing in <body>: EEA/UK/CH denied until the visitor
+            opts in; granted elsewhere unless GPC. Runs before the async AdSense loader
+            executes. See src/lib/consent-regions.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: consentDefaultScript() }} />
         <script
           dangerouslySetInnerHTML={{
             __html:

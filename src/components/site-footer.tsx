@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/consent-banner";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { sections } from "@/lib/tools/registry";
@@ -89,6 +90,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 {l.label}
               </Link>
             ))}
+            <CookieSettingsButton locale={locale} />
           </nav>
         </div>
       </div>
