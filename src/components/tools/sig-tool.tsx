@@ -17,6 +17,8 @@ interface SigData {
   website: string;
   linkedin: string;
   avatar: string | null;
+  /** Hosted https image: the only photo form Gmail and most clients keep in a signature. */
+  avatarUrl: string;
   accent: string;
 }
 
@@ -30,6 +32,7 @@ function empty(): SigData {
     website: "",
     linkedin: "",
     avatar: null,
+    avatarUrl: "",
     accent: "#4f46e5",
   };
 }
@@ -61,8 +64,9 @@ function buildHtml(d: SigData): string {
     rows.push(`<div style="font-size:12px;color:#555;margin-top:8px;line-height:1.7;">${contacts.join('<span style="color:#ccc;"> &nbsp;|&nbsp; </span>')}</div>`);
   }
 
-  const avatarCell = d.avatar
-    ? `<td style="padding-right:16px;vertical-align:top;"><img src="${esc(d.avatar)}" width="64" height="64" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;border:0;" /></td>`
+  const photo = /^https:\/\//i.test(d.avatarUrl.trim()) ? d.avatarUrl.trim() : d.avatar;
+  const avatarCell = photo
+    ? `<td style="padding-right:16px;vertical-align:top;"><img src="${esc(photo)}" width="64" height="64" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;border:0;" /></td>`
     : "";
   const border = `<td style="border-left:3px solid ${a};padding-left:16px;vertical-align:top;">`;
 
@@ -113,11 +117,12 @@ export function SigTool({ locale }: { locale: Locale }) {
       await navigator.clipboard.write([
         new ClipboardItem({ "text/html": blob, "text/plain": plain }),
       ]);
+      track("tool_use", { tool: "email-signature", action: "copy", format: "rich" });
       setCopied("rich");
     } catch {
       try {
         await navigator.clipboard.writeText(html);
-        track("tool_use", { tool: "email-signature", action: "copy" });
+        track("tool_use", { tool: "email-signature", action: "copy", format: "html" });
         setCopied("rich");
       } catch {
         /* ignore */
@@ -127,7 +132,7 @@ export function SigTool({ locale }: { locale: Locale }) {
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(html);
-      track("tool_use", { tool: "email-signature", action: "copy" });
+      track("tool_use", { tool: "email-signature", action: "copy", format: "html" });
       setCopied("code");
     } catch {
       /* ignore */
@@ -179,6 +184,19 @@ export function SigTool({ locale }: { locale: Locale }) {
         </div>
         {field("linkedin", t.linkedin)}
         <div>
+          <label className={labelCls}>{t.avatarUrl}</label>
+          <input
+            className={inputCls}
+            inputMode="url"
+            placeholder="https://"
+            value={d.avatarUrl}
+            onChange={(e) => set("avatarUrl", e.target.value)}
+          />
+          <p className="mt-1 text-xs text-[var(--muted)]">
+            {d.avatar && !/^https:\/\//i.test(d.avatarUrl.trim()) ? t.embeddedWarn : t.avatarUrlHint}
+          </p>
+        </div>
+        <div>
           <label className={labelCls}>{t.accent}</label>
           <input type="color" value={d.accent} onChange={(e) => set("accent", e.target.value)} className="h-10 w-16 rounded border border-[var(--border)] bg-transparent" />
         </div>
@@ -191,6 +209,11 @@ export function SigTool({ locale }: { locale: Locale }) {
         </div>
         <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
           <p className="text-xs text-[var(--muted)]">{t.howTo}</p>
+          <ul className="text-xs text-[var(--muted)] space-y-1 list-disc pl-4">
+            {t.howToSteps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
           <div className="flex flex-col sm:flex-row gap-2">
             <button type="button" onClick={copyRich} className="btn-primary flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold">
               {copied === "rich" ? t.copied : t.copyHtml}

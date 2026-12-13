@@ -854,6 +854,11 @@ const sig: Content = {
         q: "Is it really free?",
         a: "Yes, completely — no account and no limits. Copy as many signatures as you like.",
       },
+      { q: "Why does my photo disappear when I paste the signature into Gmail?", a: "A photo uploaded in the generator is embedded in the signature code, and Gmail and some other clients drop embedded images. Host the photo somewhere with a public https link (your website or an image host) and paste that link into the \"Photo link\" field: the signature then points to the hosted image, which email clients keep." },
+      { q: "How do I add the signature to Outlook?", a: "In Outlook on the web and the new Outlook open Settings → Accounts → Signatures, create a signature and paste the copied one. In classic Outlook for Windows use File → Options → Mail → Signatures. Use \"Copy signature\", not the HTML code, when you paste into the editor." },
+      { q: "How do I add the signature to Apple Mail?", a: "Open Mail → Settings → Signatures, add a signature, and untick \"Always match my default message font\" so the formatting is kept, then paste the copied signature." },
+      { q: "Should I use \"Copy signature\" or \"Copy HTML code\"?", a: "\"Copy signature\" puts the formatted signature on the clipboard, which is what you want when pasting into a visual signature editor such as Gmail's. \"Copy HTML code\" copies the raw code for tools that ask for HTML." },
+      { q: "What size should the photo or logo be?", a: "The generator shows it at 64 × 64 pixels, round. Use a square image of about 128 × 128 pixels so it stays sharp on high-density screens, and keep the file small." },
     ],
     useCases: [
       "Freelancers and founders branding their email",
@@ -893,6 +898,11 @@ const sig: Content = {
         q: "Правда бесплатно?",
         a: "Да, полностью — без аккаунта и лимитов. Копируйте сколько угодно подписей.",
       },
+      { q: "Почему фото пропадает при вставке подписи в Gmail?", a: "Фото, загруженное в генератор, встраивается в код подписи, а Gmail и часть других клиентов удаляют встроенные изображения. Разместите фото по публичной https-ссылке (на своём сайте или фотохостинге) и вставьте её в поле «Ссылка на фото»: подпись будет указывать на размещённое изображение, которое почтовые клиенты сохраняют." },
+      { q: "Как добавить подпись в Outlook?", a: "В Outlook в браузере и новом Outlook откройте Настройки → Учётные записи → Подписи, создайте подпись и вставьте скопированную. В классическом Outlook для Windows: Файл → Параметры → Почта → Подписи. В редактор вставляйте кнопкой «Скопировать подпись», а не HTML-код." },
+      { q: "Как добавить подпись в Apple Mail?", a: "Откройте Почта → Настройки → Подписи, добавьте подпись и снимите галочку «Всегда использовать шрифт сообщений по умолчанию», чтобы сохранилось оформление, затем вставьте скопированную подпись." },
+      { q: "Что выбрать: «Скопировать подпись» или «Скопировать HTML-код»?", a: "«Скопировать подпись» кладёт в буфер оформленную подпись: это нужно для вставки в визуальный редактор подписи, например в Gmail. «Скопировать HTML-код» копирует исходный код для сервисов, которые просят HTML." },
+      { q: "Какого размера должно быть фото или логотип?", a: "Генератор показывает его круглым, 64 × 64 пикселя. Берите квадратное изображение около 128 × 128 пикселей, чтобы оно было чётким на экранах с высокой плотностью, и держите файл небольшим." },
     ],
     useCases: [
       "Фрилансеры и основатели — брендинг письма",
