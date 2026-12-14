@@ -508,7 +508,7 @@ const freelanceTaxGuide: Guide = {
       faq: [
         {
           q: "How much should I set aside for tax?",
-          a: "Enough to cover your estimated rate — often 10–30% depending on your regime. Estimate it first, then move that share of each payment into savings as it arrives.",
+          a: "Enough to cover the rate that applies to you, which depends on your country and tax regime — take it from your tax authority's own guidance, not a rule of thumb. Estimate it first, then move that share of each payment into savings as it arrives.",
         },
         {
           q: "Is tax on my income or my profit?",
@@ -562,7 +562,7 @@ const freelanceTaxGuide: Guide = {
       faq: [
         {
           q: "Сколько откладывать на налог?",
-          a: "Столько, чтобы покрыть оценённую ставку — часто 4–15% в зависимости от режима. Сначала оцените ставку, затем откладывайте эту долю с каждого поступления.",
+          a: "Столько, чтобы покрыть ставку, которая действует для вас: она зависит от страны и налогового режима, берите её из официальных разъяснений налоговой, а не «на глаз». Сначала оцените ставку, затем откладывайте эту долю с каждого поступления.",
         },
         {
           q: "Налог с дохода или с прибыли?",
