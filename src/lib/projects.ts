@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "ДомЭксперт",
-    url: "https://prodom-expert.ru/",
+    url: "https://prodom-expert.com/",
     lang: "RU",
     tagline: {
       en: "Home repair & interior design advice, with real numbers.",

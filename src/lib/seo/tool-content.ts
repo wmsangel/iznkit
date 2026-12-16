@@ -1158,6 +1158,121 @@ const po: Content = {
   },
 };
 
+const progressInvoice: Content = {
+  en: {
+    intro:
+      "A progress invoice bills a fixed-price job in instalments, based on how much of the work is finished. Instead of one bill at the end, you invoice each stage by percent complete: the contract value, what you already billed, what is done to date and what this invoice adds. This free progress invoice template does that arithmetic for you, optionally holds back retainage, adds tax, and produces a clean A4 PDF for your client.",
+    benefits: [
+      "Per-item contract value, percent billed before and percent complete to date",
+      "This invoice's amount is the difference, so earlier invoices are never billed twice",
+      "Optional retainage (a held-back share released at completion) and tax on this invoice",
+      "Balance to finish shown so the client sees what remains on the contract",
+      "Your logo, six colour themes and a PDF generated on your device",
+      "Draft saved in your browser; money is calculated in whole cents with no rounding drift",
+    ],
+    steps: [
+      "Enter who is billing, who is paying, the project name, the contract or PO reference and the date your work is billed through.",
+      "Add each contract item with its agreed value, the percent already billed on earlier invoices and the percent complete to date.",
+      "Set retainage and tax percentages if your contract uses them, then check the totals and the balance to finish.",
+      "Add payment terms, preview the invoice free and download the clean PDF.",
+    ],
+    faq: [
+      {
+        q: "What is a progress invoice?",
+        a: "A progress invoice (also called a progress billing, stage invoice or percentage-of-completion invoice) is a bill issued during a project for the share of the work completed so far. It is used on fixed-price contracts where the price is agreed up front but payment is spread across the job.",
+      },
+      {
+        q: "How is the amount of a progress invoice calculated?",
+        a: "For each contract item, multiply its contract value by the percent complete to date, then subtract what earlier invoices already billed. The result is the work billed on this invoice. The calculator does this per item and adds the items up, so the sum of all your invoices never exceeds the contract value.",
+      },
+      {
+        q: "What is retainage on an invoice?",
+        a: "Retainage is a share of each payment that the client holds back until the work is complete or accepted, as security that the job will be finished. Whether it applies, and its percentage, is set by your contract, so enter the figure from your agreement. This template shows the amount held on this invoice and deducts it from the total due.",
+      },
+      {
+        q: "Progress invoice vs milestone invoice: what is the difference?",
+        a: "A milestone invoice bills a fixed amount when a named milestone is reached. A progress invoice bills a percentage of the contract value based on how much work is finished. Use milestones when the payment schedule is a set of fixed amounts, and percent complete when the work is measured continuously. If you also need the scope written down first, the free statement of work generator covers deliverables and milestone payments.",
+      },
+      {
+        q: "What happens if percent complete is lower than what I already billed?",
+        a: "The line shows a negative amount, which acts as a credit against earlier billing, and the tool warns you. Usually this means a number was entered wrongly, so check the previous percentage on your last invoice.",
+      },
+      {
+        q: "Does this calculate tax for my country?",
+        a: "No. You enter the tax percentage that applies to you from your tax authority's guidance, and the tool applies it to this invoice's work before retainage. Tax rules differ by country and by type of work, so the tool does not suggest a rate.",
+      },
+      {
+        q: "Is my data uploaded?",
+        a: "No. The PDF is generated in your browser and the draft is stored in localStorage on this device. Nothing you type is sent to our servers to build the file.",
+      },
+    ],
+    useCases: [
+      "Contractors and renovation businesses billing by stage of completion",
+      "Freelance developers and designers on fixed-price projects paid in instalments",
+      "Agencies invoicing long engagements by percent of the contract delivered",
+      "Subcontractors submitting monthly billing against a larger contract",
+    ],
+    metaExtra:
+      "Free progress invoice template: bill by percent complete with previous billing, retainage and balance to finish in a clean PDF.",
+  },
+  ru: {
+    intro:
+      "Счёт по степени готовности выставляют по договору с фиксированной ценой частями, по мере выполнения работ. Вместо одного счёта в конце вы выставляете счёт за каждый этап по проценту выполнения: стоимость по договору, сколько уже выставлено, сколько сделано на сегодня и что добавляет этот счёт. Бесплатный шаблон сам считает арифметику, при необходимости учитывает удержание и налог и создаёт чистый PDF формата A4 для заказчика.",
+    benefits: [
+      "По каждой позиции: стоимость по договору, процент, выставленный ранее, и процент выполнения на сегодня",
+      "Сумма счёта — это разница, поэтому ранее выставленное не попадёт в счёт дважды",
+      "Необязательные удержание (часть, которую заказчик придерживает до завершения) и налог с этого счёта",
+      "Остаток к выполнению, чтобы заказчик видел, что осталось по договору",
+      "Ваш логотип, шесть цветовых тем и PDF, создаваемый на вашем устройстве",
+      "Черновик хранится в браузере; суммы считаются в копейках без ошибок округления",
+    ],
+    steps: [
+      "Укажите, кто выставляет счёт и кто платит, название проекта, номер договора или заказа и дату, по которую приняты работы.",
+      "Добавьте позиции договора: согласованную стоимость, процент, выставленный ранее, и процент выполнения на сегодня.",
+      "Если договор это предусматривает, задайте проценты удержания и налога и проверьте итоги и остаток к выполнению.",
+      "Добавьте условия оплаты, посмотрите превью бесплатно и скачайте чистый PDF.",
+    ],
+    faq: [
+      {
+        q: "Что такое счёт по степени готовности?",
+        a: "Это счёт, который выставляют в ходе проекта за долю уже выполненных работ. Его используют по договорам с фиксированной ценой: цена согласована заранее, а оплата растянута на время выполнения. Такие счета ещё называют счетами на промежуточную оплату или счетами по этапам.",
+      },
+      {
+        q: "Как считается сумма такого счёта?",
+        a: "По каждой позиции стоимость по договору умножают на процент выполнения на сегодня и вычитают то, что уже выставлено в прошлых счетах. Получается объём работ по этому счёту. Калькулятор делает это по каждой позиции и складывает результат, поэтому сумма всех счетов не превысит стоимость договора.",
+      },
+      {
+        q: "Что такое удержание в счёте?",
+        a: "Удержание — часть каждого платежа, которую заказчик придерживает до завершения или приёмки работ как гарантию, что работа будет выполнена. Применяется ли оно и в каком размере, определяет ваш договор, поэтому вводите цифру из соглашения. Шаблон показывает удержанную сумму по этому счёту и вычитает её из итога к оплате.",
+      },
+      {
+        q: "Чем счёт по степени готовности отличается от счёта по этапам с фиксированной суммой?",
+        a: "Счёт по этапу выставляют на фиксированную сумму, когда достигнута названная веха. Счёт по степени готовности выставляют на процент от стоимости договора по тому, сколько работы сделано. Этапы подходят, когда график платежей состоит из твёрдых сумм, процент выполнения — когда объём работ измеряется непрерывно. Если сначала нужно записать объём работ, бесплатный генератор ТЗ (statement of work) покрывает результаты и платежи по этапам.",
+      },
+      {
+        q: "Что будет, если процент выполнения меньше, чем уже выставлено?",
+        a: "По позиции получится отрицательная сумма, которая работает как зачёт ранее выставленного, и инструмент покажет предупреждение. Обычно это значит, что число введено неверно: сверьте процент из предыдущего счёта.",
+      },
+      {
+        q: "Считает ли инструмент налог для моей страны?",
+        a: "Нет. Вы вводите процент налога, который действует для вас, из разъяснений налоговой службы, а инструмент применяет его к работам по этому счёту до удержания. Правила зависят от страны и вида работ, поэтому ставку инструмент не подсказывает.",
+      },
+      {
+        q: "Мои данные загружаются на сервер?",
+        a: "Нет. PDF создаётся в вашем браузере, а черновик хранится в localStorage на этом устройстве. Введённое не отправляется на наши серверы для создания файла.",
+      },
+    ],
+    useCases: [
+      "Подрядчики и ремонтные компании, выставляющие счета по этапам готовности",
+      "Фрилансеры-разработчики и дизайнеры на проектах с фиксированной ценой и оплатой частями",
+      "Агентства, выставляющие счета по долгим проектам по доле выполненного договора",
+      "Субподрядчики, ежемесячно предъявляющие объём работ по большому договору",
+    ],
+    metaExtra:
+      "Бесплатный шаблон счёта по степени готовности: процент выполнения, ранее выставлено, удержание и остаток в PDF.",
+  },
+};
+
 const statementOfWork: Content = {
   en: {
     intro:
@@ -4211,6 +4326,7 @@ const content: Record<string, Content> = {
   "purchase-order": po,
   "change-order": changeOrder,
   "statement-of-work": statementOfWork,
+  "progress-invoice": progressInvoice,
   "qr-code": qr,
   "delivery-note": delivery,
   timesheet,

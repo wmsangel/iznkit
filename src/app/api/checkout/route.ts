@@ -13,6 +13,7 @@ const ALLOWED_SKUS = new Set([
   "tool:receipt",
   "tool:change-order",
   "tool:statement-of-work",
+  "tool:progress-invoice",
   "tool:quote",
   "tool:ad-roi",
   "tool:unit-economics",

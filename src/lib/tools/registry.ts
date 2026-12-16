@@ -147,6 +147,17 @@ export const sections: SectionDef[] = [
         },
       },
       {
+        slug: "progress-invoice",
+        status: "live",
+        priceCents: 300,
+        affiliate: "pdf-tools",
+        title: { en: "Progress invoice template", ru: "Счёт по степени готовности" },
+        blurb: {
+          en: "Bill a fixed-price job by percent complete, with retainage.",
+          ru: "Счёт по проценту выполнения договора, с удержанием.",
+        },
+      },
+      {
         slug: "delivery-note",
         status: "live",
         priceCents: 300,
