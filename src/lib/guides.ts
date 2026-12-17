@@ -2948,7 +2948,7 @@ const inspectionReportGuide: Guide = {
   updated: "2026-11-08",
   content: {
     en: {
-      title: "How to write a property inspection report (move-in / move-out)",
+      title: "Property Inspection Report Template (Free PDF): How to Write One",
       description:
         "Record a rental's condition room by room, with photos and dates, so the deposit is split fairly. What to include, how to word defects, and a free template.",
       intro:
