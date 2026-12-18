@@ -88,9 +88,12 @@ function normalize(event: string, p: Params): { event: string; params: Params } 
       set("item", `donate:${str(p.network)}`);
       return { event: "copy_click", params: out };
     case "download_pdf":
-      out.item = "pdf";
-      set("value", p.mode);
-      return { event: "download", params: out };
+      // Click on the shared "Download PDF" button = intent, NOT a finished download
+      // (each tool reports its own `download` on success). Sent as cta_click so it
+      // is not double-counted as a download, and attributed to the tool page.
+      set("item", p.tool ?? "pdf");
+      out.placement = `download_button_${str(p.mode) ?? "free"}`;
+      return { event: "cta_click", params: out };
     default:
       // Already a convention event — pass through, keeping item if present.
       return { event, params: p };

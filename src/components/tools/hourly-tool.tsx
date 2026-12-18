@@ -188,6 +188,13 @@ function Line({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** Tool slug from the URL (/en/tools/<slug>), so the shared button can name its tool. */
+function toolFromPath(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const parts = window.location.pathname.split("/");
+  return parts[2] === "tools" ? parts[3] : undefined;
+}
+
 export function Actions({
   t,
   state,
@@ -212,7 +219,7 @@ export function Actions({
         <button
           type="button"
           onClick={() => {
-            track("download_pdf", { mode: "free" });
+            track("download_pdf", { mode: "free", tool: toolFromPath() });
             onUnlock();
           }}
           disabled={state === "working"}
@@ -252,7 +259,7 @@ export function Actions({
         <button
           type="button"
           onClick={() => {
-            track("download_pdf", { mode: "paid" });
+            track("download_pdf", { mode: "paid", tool: toolFromPath() });
             onUnlock();
           }}
           disabled={state === "working"}
