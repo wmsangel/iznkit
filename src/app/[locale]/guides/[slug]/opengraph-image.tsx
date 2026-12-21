@@ -5,6 +5,7 @@ import { ogImage, size, contentType } from "@/lib/seo/og-image";
 export { size, contentType };
 export const alt = "iznkit guide";
 export const dynamic = "force-static";
+export const dynamicParams = false;
 export function generateStaticParams() {
   return locales.flatMap((locale) => GUIDES.map((g) => ({ locale, slug: g.slug })));
 }

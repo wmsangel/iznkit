@@ -5,6 +5,7 @@ import { ogImage, size, contentType } from "@/lib/seo/og-image";
 export { size, contentType };
 export const alt = "JWT decoder · iznkit";
 export const dynamic = "force-static";
+export const dynamicParams = false;
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "ru" }];
 }
