@@ -150,6 +150,36 @@ export function ToolContent({
             ))}
           </ol>
 
+          {content.guide ? (
+            <div id="how-to" className="mt-12">
+              <h2 className="text-xl font-semibold">{content.guide.title}</h2>
+              <p className="mt-3 text-[var(--muted)] leading-relaxed">{content.guide.intro}</p>
+              {content.guide.blocks.map((block) => (
+                <div key={block.h} className="mt-5">
+                  <h3 className="font-semibold">{block.h}</h3>
+                  <ul className="mt-2 list-disc pl-5 space-y-1 text-sm text-[var(--muted)]">
+                    {block.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <TrackedLink
+                href="#"
+                event="cta_click"
+                params={{ item: slug, placement: "gmail_howto" }}
+                className="btn-primary mt-5 inline-flex rounded-lg px-5 py-2.5 text-sm font-medium"
+              >
+                {content.guide.cta} ↑
+              </TrackedLink>
+              <p className="mt-3 text-xs text-[var(--muted)]">
+                <a href={content.guide.sourceUrl} target="_blank" rel="noopener" className="underline">
+                  {content.guide.sourceNote}
+                </a>
+              </p>
+            </div>
+          ) : null}
+
           <h2 className="mt-12 text-xl font-semibold">{dict.content.faq}</h2>
           <div className="mt-4 divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {content.faq.map((f) => (

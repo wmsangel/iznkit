@@ -19,6 +19,15 @@ export interface ToolContent {
   useCases: string[];
   /** Extra keyword-rich sentence for meta description fallback. */
   metaExtra: string;
+  /** Optional platform how-to with an official source and the date it was checked. */
+  guide?: {
+    title: string;
+    intro: string;
+    blocks: { h: string; items: string[] }[];
+    cta: string;
+    sourceNote: string;
+    sourceUrl: string;
+  };
 }
 
 type Content = Record<Locale, ToolContent>;
@@ -868,6 +877,48 @@ const sig: Content = {
     ],
     metaExtra:
       "Free email signature generator — a clean HTML signature for Gmail, Outlook and Apple Mail, copy in one click.",
+    guide: {
+      title: "How to add an email signature in Gmail",
+      intro:
+        "Build your signature above, press Copy signature, then paste it into Gmail. The steps below follow Google's own help page for each device.",
+      blocks: [
+        {
+          h: "On a computer",
+          items: [
+            "Open Gmail, click Settings at the top right, then See all settings.",
+            "In the Signature section, add your signature in the box and paste what you copied.",
+            "Click Save Changes at the bottom of the page.",
+          ],
+        },
+        {
+          h: "In the Gmail app on Android",
+          items: [
+            "Open the Gmail app, tap Menu at the top left, then Settings.",
+            "Under Compose and reply, tap Mobile signature.",
+            "Enter your signature text and tap OK.",
+          ],
+        },
+        {
+          h: "In the Gmail app on iPhone or iPad",
+          items: [
+            "Open the Gmail app, tap Menu at the top left, then Settings.",
+            "Under Compose and Reply, tap Signature settings and turn on Mobile Signature.",
+            "Add or edit the signature, then tap Back to save. With several accounts, repeat this for each one.",
+          ],
+        },
+        {
+          h: "Good to know",
+          items: [
+            "A Gmail signature can hold up to 10,000 characters, and an image counts toward that limit.",
+            "If you send mail from more than one address (Send mail as), you can set a different signature for each.",
+            "A mobile signature is used only for mail sent from the Gmail app. If you have not set one, the app uses the signature from Gmail on the web.",
+          ],
+        },
+      ],
+      cta: "Build your signature above",
+      sourceNote: "Source: Google, Create a Gmail signature (Gmail Help), checked 21 December 2026.",
+      sourceUrl: "https://support.google.com/mail/answer/8395?hl=en",
+    },
   },
   ru: {
     intro:
@@ -912,6 +963,48 @@ const sig: Content = {
     ],
     metaExtra:
       "Бесплатный генератор подписи для почты — чистая HTML-подпись для Gmail, Outlook и Apple Mail, копирование в клик.",
+    guide: {
+      title: "Как добавить подпись в Gmail",
+      intro:
+        "Соберите подпись выше, нажмите «Скопировать подпись» и вставьте её в Gmail. Шаги ниже взяты из официальной справки Google для каждого устройства.",
+      blocks: [
+        {
+          h: "На компьютере",
+          items: [
+            "Откройте Gmail, в правом верхнем углу нажмите значок «Настройки», затем «Все настройки».",
+            "В разделе «Подпись» вставьте скопированную подпись в поле.",
+            "Нажмите «Сохранить изменения» внизу страницы.",
+          ],
+        },
+        {
+          h: "В приложении Gmail на Android",
+          items: [
+            "Откройте приложение Gmail, нажмите значок меню в левом верхнем углу, затем «Настройки».",
+            "Выберите аккаунт Google и нажмите «Подпись при отправке из мобильного приложения».",
+            "Введите текст подписи и нажмите «ОК».",
+          ],
+        },
+        {
+          h: "В приложении Gmail на iPhone и iPad",
+          items: [
+            "Откройте приложение Gmail, нажмите значок меню в левом верхнем углу, затем «Настройки».",
+            "В разделе «Кнопки \"Написать\" и \"Ответить\"» выберите «Настройки подписи» и включите «Мобильная подпись».",
+            "Добавьте или измените подпись и нажмите «Назад», чтобы сохранить. Если аккаунтов несколько, настройте каждый.",
+          ],
+        },
+        {
+          h: "Что учесть",
+          items: [
+            "Подпись в Gmail может содержать до 10 000 символов, изображение тоже входит в этот лимит.",
+            "Если вы отправляете письма с нескольких адресов («Отправлять письма как»), для каждого можно задать свою подпись.",
+            "Мобильная подпись используется только в письмах из приложения Gmail. Если она не задана, приложение берёт подпись из веб-версии Gmail.",
+          ],
+        },
+      ],
+      cta: "Собрать подпись выше",
+      sourceNote: "Источник: справка Google «Как создать подпись в Gmail», проверено 21 декабря 2026.",
+      sourceUrl: "https://support.google.com/mail/answer/8395?hl=ru",
+    },
   },
 };
 
