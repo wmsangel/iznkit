@@ -64,7 +64,7 @@ export function ConsentBanner({ locale }: { locale: Locale }) {
   if (!show) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 p-3 sm:p-4">
+    <div className="fixed inset-x-0 bottom-0 z-[41] p-3 sm:p-4">
       <div className="mx-auto max-w-3xl card rounded-xl shadow-lg p-4 flex flex-col sm:flex-row sm:items-center gap-3">
         <p className="text-sm text-[var(--muted)] flex-1">
           {c.text}{" "}

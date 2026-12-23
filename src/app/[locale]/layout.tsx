@@ -146,6 +146,11 @@ export default async function LocaleLayout({
             in the HTML. Sends only from network hosts (localhost/preview → 403). */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script defer src="https://b.izntools.com/b.js" />
+        {/* New Year snow and snowman along the bottom edge (owner, 2026-12-23). Shared network
+            script, switches itself off after 2027-01-14 — remove this line then. Canvas is
+            pointer-events:none, z-index 40; consent banner and support FAB raised to 41. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script defer src="https://b.izntools.com/snow.js" />
       </body>
     </html>
   );

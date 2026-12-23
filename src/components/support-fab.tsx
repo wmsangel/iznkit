@@ -62,7 +62,7 @@ export function SupportFab({ locale }: { locale: Locale }) {
     "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-left hover:bg-[var(--card-2)] transition-colors";
 
   return (
-    <div ref={ref} className="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+    <div ref={ref} className="fixed bottom-5 right-5 z-[41] flex flex-col items-end">
       {open ? (
         <div
           role="menu"
