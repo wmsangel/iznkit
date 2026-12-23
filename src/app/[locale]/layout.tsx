@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { consentDefaultScript } from "@/lib/consent-regions";
 import { ConsentBanner } from "@/components/consent-banner";
+import { NewYearBanner } from "@/components/new-year-banner";
 import { SupportFab } from "@/components/support-fab";
 import { Analytics } from "@/components/analytics";
 import { GoClickTracker } from "@/components/go-click-tracker";
@@ -121,6 +122,7 @@ export default async function LocaleLayout({
         <SiteHeader locale={locale} />
         <main className="flex-1">{children}</main>
         <SiteFooter locale={locale} />
+        <NewYearBanner locale={locale} />
         <ConsentBanner locale={locale} />
         <SupportFab locale={locale} />
         {/* Arms affiliate links (a[data-go]) on a real press and counts the click —
