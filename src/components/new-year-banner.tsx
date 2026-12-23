@@ -8,7 +8,7 @@ import { track } from "@/lib/analytics";
 /**
  * New Year greeting card (network task 2026-12-21). Shown from Dec 24 to Jan 10 by the
  * visitor's local date, then it simply never renders again. Fixed under the header in the
- * top-right corner, out of the document flow (no layout shift, no content pushed down),
+ * top-right corner on desktop and as a compact strip above the bottom edge on phones (so it never covers the page title), out of the document flow (no layout shift, no content pushed down),
  * dismissed with the cross for good (localStorage), hidden in print. Colours are explicit
  * so it reads the same in the light and dark themes. No animation.
  *
@@ -68,7 +68,7 @@ export function NewYearBanner({ locale }: { locale: Locale }) {
     <div
       role="region"
       aria-label={c.title}
-      className="print:hidden fixed z-[35] top-[68px] right-3 left-3 sm:left-auto sm:w-[22rem]"
+      className="print:hidden fixed z-[35] bottom-[84px] left-3 right-3 sm:bottom-auto sm:top-[68px] sm:left-auto sm:w-[22rem]"
     >
       <div
         className="relative rounded-xl p-4 pr-14 shadow-lg"
@@ -81,13 +81,13 @@ export function NewYearBanner({ locale }: { locale: Locale }) {
         <div className="text-sm font-semibold" style={{ color: "#f5d90a" }}>
           🎄 {c.title}
         </div>
-        <p className="mt-1 text-sm leading-snug" style={{ color: "#ffffff" }}>
+        <p className="mt-1 hidden sm:block text-sm leading-snug" style={{ color: "#ffffff" }}>
           {c.text}
         </p>
         <Link
           href={`/${locale}/tools`}
           onClick={() => track("cta_click", { item: "newyear", placement: "newyear" })}
-          className="mt-3 inline-flex rounded-lg px-3 py-1.5 text-sm font-medium"
+          className="mt-2 sm:mt-3 inline-flex rounded-lg px-3 py-1.5 text-sm font-medium"
           style={{ backgroundColor: "#ffffff", color: "#0f3d2e" }}
         >
           {c.cta} →
