@@ -842,6 +842,7 @@ const sig: Content = {
       "Copy the rendered signature or the raw HTML",
       "Photo or logo, links and an accent colour",
       "Works in Gmail, Outlook and Apple Mail",
+      "Whole-team mode: paste a staff table or CSV and download a ZIP with one signature per person",
       "Completely free — no account, nothing to install",
     ],
     steps: [
@@ -868,6 +869,10 @@ const sig: Content = {
       { q: "How do I add the signature to Apple Mail?", a: "Open Mail → Settings → Signatures, add a signature, and untick \"Always match my default message font\" so the formatting is kept, then paste the copied signature." },
       { q: "Should I use \"Copy signature\" or \"Copy HTML code\"?", a: "\"Copy signature\" puts the formatted signature on the clipboard, which is what you want when pasting into a visual signature editor such as Gmail's. \"Copy HTML code\" copies the raw code for tools that ask for HTML." },
       { q: "What size should the photo or logo be?", a: "The generator shows it at 64 × 64 pixels, round. Use a square image of about 128 × 128 pixels so it stays sharp on high-density screens, and keep the file small." },
+      { q: "How do I make email signatures for a whole team?", a: "Switch to the Whole team tab, paste your staff table (or upload a CSV) with one person per row, set the company, website and colour that everyone shares, check the first three previews and download the ZIP. You get one HTML signature file per person plus a short README on adding it to Gmail and Outlook." },
+      { q: "Which columns does the team table need?", a: "Only a name is required. The tool recognises name, role (or title, position), phone, email, company, website, linkedin and photo as column names in the first row, in any order. Without a header row it reads the columns as name, role, phone and email. A company, website or LinkedIn value in a person's row wins over the shared one." },
+      { q: "Is the team table uploaded anywhere?", a: "No. The table is parsed and the ZIP is built in your browser; nothing is sent to our servers. Up to 200 people are used per file." },
+      { q: "How do employees add their signature from the ZIP?", a: "Each person opens their own .html file in a browser, selects everything, copies it and pastes it into the signature box of their mail client (Gmail: Settings, See all settings, Signature). The steps for Gmail on the web and in the mobile app follow Google's help page, linked above." },
     ],
     useCases: [
       "Freelancers and founders branding their email",
@@ -876,7 +881,7 @@ const sig: Content = {
       "Anyone wanting a tidier email sign-off",
     ],
     metaExtra:
-      "Free email signature generator — a clean HTML signature for Gmail, Outlook and Apple Mail, copy in one click.",
+      "Free email signature generator: one clean HTML signature or a ZIP for your whole team from a table, for Gmail, Outlook and Apple Mail.",
     guide: {
       title: "How to add an email signature in Gmail",
       intro:
@@ -928,6 +933,7 @@ const sig: Content = {
       "Копируйте готовую подпись или сырой HTML",
       "Фото или логотип, ссылки и акцентный цвет",
       "Работает в Gmail, Outlook и Apple Mail",
+      "Режим для всей команды: вставьте таблицу сотрудников или CSV и скачайте ZIP с подписью на каждого",
       "Полностью бесплатно — без аккаунта и установки",
     ],
     steps: [
@@ -954,6 +960,10 @@ const sig: Content = {
       { q: "Как добавить подпись в Apple Mail?", a: "Откройте Почта → Настройки → Подписи, добавьте подпись и снимите галочку «Всегда использовать шрифт сообщений по умолчанию», чтобы сохранилось оформление, затем вставьте скопированную подпись." },
       { q: "Что выбрать: «Скопировать подпись» или «Скопировать HTML-код»?", a: "«Скопировать подпись» кладёт в буфер оформленную подпись: это нужно для вставки в визуальный редактор подписи, например в Gmail. «Скопировать HTML-код» копирует исходный код для сервисов, которые просят HTML." },
       { q: "Какого размера должно быть фото или логотип?", a: "Генератор показывает его круглым, 64 × 64 пикселя. Берите квадратное изображение около 128 × 128 пикселей, чтобы оно было чётким на экранах с высокой плотностью, и держите файл небольшим." },
+      { q: "Как сделать подписи для всей команды?", a: "Переключитесь на вкладку «Вся команда», вставьте таблицу сотрудников (или загрузите CSV), по одному человеку в строке, задайте общие для всех компанию, сайт и цвет, проверьте три первых превью и скачайте ZIP. Внутри по одному HTML-файлу с подписью на каждого и короткая инструкция для Gmail и Outlook." },
+      { q: "Какие колонки нужны в таблице?", a: "Обязательно только имя. В первой строке инструмент узнаёт колонки: имя (ФИО), должность, телефон, email, компания, сайт, linkedin и фото, в любом порядке. Без строки с названиями колонки читаются как имя, должность, телефон и email. Значение компании, сайта или LinkedIn в строке человека важнее общего." },
+      { q: "Таблица загружается на сервер?", a: "Нет. Таблица разбирается, а ZIP собирается в вашем браузере, на наши серверы ничего не отправляется. В одном файле используется до 200 человек." },
+      { q: "Как сотрудникам добавить подпись из архива?", a: "Каждый открывает свой .html-файл в браузере, выделяет всё, копирует и вставляет в поле подписи в почтовой программе (Gmail: Настройки, Все настройки, Подпись). Шаги для Gmail в вебе и в приложении взяты из справки Google, ссылка выше." },
     ],
     useCases: [
       "Фрилансеры и основатели — брендинг письма",
@@ -962,7 +972,7 @@ const sig: Content = {
       "Все, кто хочет аккуратную подпись",
     ],
     metaExtra:
-      "Бесплатный генератор подписи для почты — чистая HTML-подпись для Gmail, Outlook и Apple Mail, копирование в клик.",
+      "Бесплатный генератор подписи для почты: одна HTML-подпись или ZIP для всей команды из таблицы, для Gmail, Outlook и Apple Mail.",
     guide: {
       title: "Как добавить подпись в Gmail",
       intro:
