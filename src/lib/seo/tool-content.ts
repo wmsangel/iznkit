@@ -458,6 +458,14 @@ const hourly: Content = {
         q: "What's the profit buffer for?",
         a: "It's a margin on top so slow months, bad debt and surprises don't wipe out your target. A 10–20% buffer is a sensible starting point.",
       },
+      {
+        q: "Should my rate change by client or project?",
+        a: "It can. Use this result as your floor, then price up for rush work, specialist skills or clients who need a lot of support, and consider a lower rate only when it still clears the floor.",
+      },
+      {
+        q: "Is hourly pricing the only option?",
+        a: "No. Project or value-based fees can earn more for fast work. Use the hourly figure to check that any fixed price still pays you at least your target for the hours it will take.",
+      },
     ],
     useCases: [
       "New freelancers setting their first rate",
@@ -496,6 +504,14 @@ const hourly: Content = {
       {
         q: "Зачем запас прибыли?",
         a: "Это margin сверху, чтобы простои, неплатежи и сюрпризы не съели цель. 10–20% — разумная точка старта.",
+      },
+      {
+        q: "Менять ли ставку под клиента или проект?",
+        a: "Можно. Считайте результат нижней границей, а за срочную работу, редкие навыки или клиентов, которым нужно много сопровождения, просите больше; ставку ниже берите, только если она всё равно не уходит ниже границы.",
+      },
+      {
+        q: "Почасовая оплата — единственный вариант?",
+        a: "Нет. Цена за проект или за ценность может приносить больше при быстрой работе. По почасовой цифре проверьте, что любая фиксированная цена оплачивает вам хотя бы цель за те часы, которые уйдут.",
       },
     ],
     useCases: [
@@ -620,6 +636,14 @@ const receipt: Content = {
         q: "Can I add my logo and currency?",
         a: "Yes — upload a logo and choose from USD, EUR, GBP, RUB and more. Everything is formatted for you.",
       },
+      {
+        q: "Does a receipt replace an invoice for my records?",
+        a: "No. Keep the invoice as the request for payment and the receipt as proof it was paid. Many bookkeepers file the two together, so number the receipt and mention the invoice it settles in the notes.",
+      },
+      {
+        q: "Can I issue a receipt for a part payment?",
+        a: "Yes. Enter only the amount actually received and say in the notes that it is a partial payment, with the balance still due, so the receipt cannot be read as full settlement.",
+      },
     ],
     useCases: [
       "Freelancers confirming a client's payment",
@@ -658,6 +682,14 @@ const receipt: Content = {
       {
         q: "Можно логотип и валюту?",
         a: "Да — загрузите логотип и выберите USD, EUR, GBP, RUB и другие. Всё форматируется автоматически.",
+      },
+      {
+        q: "Заменяет ли квитанция счёт в учёте?",
+        a: "Нет. Счёт остаётся запросом на оплату, а квитанция — подтверждением, что деньги получены. Бухгалтеры обычно хранят их вместе, поэтому пронумеруйте квитанцию и укажите в примечании, какой счёт она закрывает.",
+      },
+      {
+        q: "Можно ли выдать квитанцию на частичную оплату?",
+        a: "Да. Укажите только фактически полученную сумму и напишите в примечании, что это частичная оплата и остаток ещё к уплате, чтобы квитанцию не прочли как полный расчёт.",
       },
     ],
     useCases: [
@@ -701,6 +733,14 @@ const utm: Content = {
         q: "Is my data uploaded anywhere?",
         a: "No. Links are built in your browser and your recent list is stored locally — nothing is sent to a server.",
       },
+      {
+        q: "Are UTM values case sensitive?",
+        a: "In most analytics tools, yes: Email and email are reported as two sources. Pick lowercase names, use them the same way every time and keep a short naming list for your team.",
+      },
+      {
+        q: "Should I add UTM tags to links inside my own site?",
+        a: "No. Tags on internal links can overwrite the original traffic source and start a new session in some setups. Use them on links from outside your site, such as emails, ads and social posts.",
+      },
     ],
     useCases: [
       "Marketers tagging ad and email campaigns",
@@ -739,6 +779,14 @@ const utm: Content = {
       {
         q: "Данные куда-то загружаются?",
         a: "Нет. Ссылки собираются в браузере, недавние хранятся локально — ничего не отправляется на сервер.",
+      },
+      {
+        q: "Важен ли регистр в UTM-метках?",
+        a: "В большинстве систем аналитики да: Email и email попадут в отчёт как два источника. Выберите строчные названия, пишите их всегда одинаково и ведите для команды короткий список.",
+      },
+      {
+        q: "Нужно ли ставить UTM на ссылки внутри своего сайта?",
+        a: "Нет. Метки на внутренних ссылках в ряде настроек затирают исходный источник трафика и начинают новую сессию. Используйте их на ссылках извне: в рассылках, рекламе и постах.",
       },
     ],
     useCases: [
@@ -782,6 +830,14 @@ const quote: Content = {
         q: "Is it free?",
         a: "Building and previewing is free. A small one-time fee unlocks the clean, watermark-free PDF.",
       },
+      {
+        q: "How long should a quote stay valid?",
+        a: "There is no fixed rule: pick a date that matches how fast your own costs can change, often 14 to 30 days, and write it in the valid-until field so both sides know when the price expires.",
+      },
+      {
+        q: "What should the terms section say?",
+        a: "Cover what is included and excluded, the payment schedule or deposit, and how changes to the scope are priced. Short, specific terms prevent most disputes about what the price covered.",
+      },
     ],
     useCases: [
       "Freelancers quoting a project scope",
@@ -820,6 +876,14 @@ const quote: Content = {
       {
         q: "Это бесплатно?",
         a: "Собрать и посмотреть — бесплатно. Небольшая разовая плата снимает водяной знак.",
+      },
+      {
+        q: "На какой срок выдавать КП?",
+        a: "Жёсткого правила нет: выберите дату под то, как быстро могут измениться ваши затраты, часто это 14–30 дней, и впишите её в поле «действительно до», чтобы обе стороны знали, когда цена перестаёт действовать.",
+      },
+      {
+        q: "Что писать в разделе условий?",
+        a: "Что входит и что не входит в цену, график оплаты или аванс и как оценивается изменение объёма работ. Короткие конкретные условия снимают большинство споров о том, что покрывала цена.",
       },
     ],
     useCases: [
@@ -1210,6 +1274,14 @@ const po: Content = {
         q: "Is it free?",
         a: "Building and previewing is free. A small one-time fee unlocks the clean, watermark-free PDF.",
       },
+      {
+        q: "Which details should a purchase order include?",
+        a: "A PO number, buyer and supplier details, the items with quantities and agreed unit prices, the delivery address and date, and the payment terms. Matching the PO number on the supplier's invoice makes it easy to reconcile.",
+      },
+      {
+        q: "Can I edit a PO after sending it?",
+        a: "Not silently. Once the supplier has accepted it, changes should be agreed in writing. Issue a revised PO with a new revision note instead of altering the old file.",
+      },
     ],
     useCases: [
       "Small businesses ordering stock or supplies",
@@ -1248,6 +1320,14 @@ const po: Content = {
       {
         q: "Это бесплатно?",
         a: "Собрать и посмотреть — бесплатно. Небольшая разовая плата снимает водяной знак.",
+      },
+      {
+        q: "Что указать в заказе поставщику?",
+        a: "Номер заказа, реквизиты покупателя и поставщика, позиции с количеством и согласованной ценой за единицу, адрес и дату поставки и условия оплаты. Если поставщик укажет номер заказа в своём счёте, документы легко сверить.",
+      },
+      {
+        q: "Можно ли менять заказ после отправки?",
+        a: "Не втихую. Когда поставщик заказ принял, изменения нужно согласовать письменно. Выпустите исправленный заказ с пометкой о новой редакции, а не правьте старый файл.",
       },
     ],
     useCases: [
@@ -1699,6 +1779,14 @@ const delivery: Content = {
         q: "Is it free?",
         a: "Building and previewing is free. A small one-time fee unlocks the clean PDF.",
       },
+      {
+        q: "What should the recipient check before signing?",
+        a: "That the items and quantities on the note match what arrived and that nothing is visibly damaged. If something is wrong, write it on the note before signing so the discrepancy is on record.",
+      },
+      {
+        q: "Do I need a price on a delivery note?",
+        a: "Not necessarily. Many businesses leave prices off so the note only proves what was delivered, and keep the amounts for the invoice.",
+      },
     ],
     useCases: [
       "Sellers shipping goods to a customer",
@@ -1737,6 +1825,14 @@ const delivery: Content = {
       {
         q: "Это бесплатно?",
         a: "Собрать и посмотреть — бесплатно. Небольшая разовая плата снимает водяной знак.",
+      },
+      {
+        q: "Что получателю проверить перед подписью?",
+        a: "Что позиции и количество в накладной совпадают с тем, что привезли, и что нет видимых повреждений. Если что-то не так, запишите это в накладной до подписи, чтобы расхождение осталось документально.",
+      },
+      {
+        q: "Нужна ли цена в накладной?",
+        a: "Не обязательно. Многие не указывают цены, чтобы документ подтверждал только состав поставки, а суммы оставляют для счёта.",
       },
     ],
     useCases: [
@@ -1780,6 +1876,14 @@ const timesheet: Content = {
         q: "Is my data uploaded?",
         a: "Your draft is stored in your browser. Nothing is uploaded until you generate the PDF.",
       },
+      {
+        q: "Can I track more than one project in the same timesheet?",
+        a: "Yes. Add a line for each task or project with its own hours, and the totals add them up, so one weekly or monthly sheet can cover everything you worked on.",
+      },
+      {
+        q: "What do clients usually expect on a timesheet?",
+        a: "The dates, a short description of the work for each entry, the hours and your name. Clear descriptions make an invoice for those hours much easier for the client to approve.",
+      },
     ],
     useCases: [
       "Freelancers logging billable hours",
@@ -1818,6 +1922,14 @@ const timesheet: Content = {
       {
         q: "Данные загружаются?",
         a: "Черновик хранится в браузере. Ничего не загружается до генерации PDF.",
+      },
+      {
+        q: "Можно ли вести несколько проектов в одном табеле?",
+        a: "Да. Добавьте строку на каждую задачу или проект с их часами, итог всё сложит, так что один недельный или месячный табель покроет всю работу.",
+      },
+      {
+        q: "Что обычно ждут клиенты от табеля?",
+        a: "Даты, краткое описание работы по каждой записи, часы и ваше имя. Понятные описания сильно облегчают клиенту согласование счёта за эти часы.",
       },
     ],
     useCases: [
@@ -1861,6 +1973,14 @@ const giftCert: Content = {
         q: "Is it print-ready?",
         a: "Yes — the PDF is landscape and sized for clean printing. Build and preview for free; a small one-time fee unlocks the clean, watermark-free file.",
       },
+      {
+        q: "What should a gift certificate state?",
+        a: "The recipient and giver names, the value or offer, an expiry date if you use one, a redemption code or number, and how to redeem it. Local rules on expiry and cash value vary, so check them for your area.",
+      },
+      {
+        q: "Can I print it at home?",
+        a: "Yes. The PDF is sized for standard paper, so a normal home or office printer works. Heavier paper makes it feel like a proper gift.",
+      },
     ],
     useCases: [
       "Shops and salons selling gift cards",
@@ -1899,6 +2019,14 @@ const giftCert: Content = {
       {
         q: "Готов к печати?",
         a: "Да — PDF ландшафтный и подходит для аккуратной печати. Собрать и посмотреть бесплатно; небольшая разовая плата снимает водяной знак.",
+      },
+      {
+        q: "Что должен содержать подарочный сертификат?",
+        a: "Имена получателя и дарителя, номинал или предложение, срок действия, если он есть, код или номер для использования и порядок получения. Правила о сроке и денежной стоимости различаются, проверьте их для своего региона.",
+      },
+      {
+        q: "Можно ли распечатать дома?",
+        a: "Да. PDF рассчитан на стандартную бумагу, подойдёт обычный домашний или офисный принтер. На плотной бумаге сертификат выглядит как настоящий подарок.",
       },
     ],
     useCases: [
