@@ -16,7 +16,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     { href: `/${locale}/guides`, label: dict.nav.guides },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/contact`, label: dict.nav.contact },
-    { href: `/${locale}/projects`, label: dict.nav.projects },
     { href: `/${locale}/privacy`, label: dict.nav.privacy },
     { href: `/${locale}/terms`, label: dict.nav.terms },
     { href: `/${locale}/disclosure`, label: dict.nav.disclosure },
