@@ -9,6 +9,7 @@ import { AffiliateSlot } from "@/components/affiliate-slot";
 import { TrackedLink } from "@/components/tracked-link";
 import { getGuideForTool } from "@/lib/guides";
 import { isLocalTool } from "@/lib/tools/local";
+import { getToolExample } from "@/lib/seo/tool-examples";
 
 interface Props {
   locale: Locale;
@@ -36,6 +37,7 @@ export function ToolContent({
   const hasAffiliate = offersFor(category).length > 0;
   const guide = getGuideForTool(slug);
   const showTrust = isLocalTool(slug);
+  const example = getToolExample(slug, locale);
   if (!content && !hasAffiliate && !guide && !showTrust) return null;
 
   const url = absUrl(locale, `tools/${slug}`);
@@ -177,6 +179,34 @@ export function ToolContent({
                   {content.guide.sourceNote}
                 </a>
               </p>
+            </div>
+          ) : null}
+
+          {example ? (
+            <div id="example" className="mt-12">
+              <h2 className="text-xl font-semibold">{example.title}</h2>
+              <p className="mt-3 text-[var(--muted)] leading-relaxed">{example.intro}</p>
+              <dl className="mt-4 grid gap-x-8 gap-y-1 sm:grid-cols-2 text-sm">
+                {example.inputs.map((i) => (
+                  <div key={i.label} className="flex justify-between gap-4 border-b border-[var(--border)] py-1.5">
+                    <dt className="text-[var(--muted)]">{i.label}</dt>
+                    <dd className="font-medium tabular-nums">{i.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ol className="mt-5 space-y-2 text-sm">
+                {example.steps.map((st, i) => (
+                  <li key={st.label} className="flex justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2">
+                    <span className="text-[var(--muted)]">{i + 1}. {st.label}</span>
+                    <span className="font-medium tabular-nums">{st.value}</span>
+                  </li>
+                ))}
+                <li className="flex justify-between gap-4 rounded-lg border border-[var(--accent)] px-3 py-2 font-semibold">
+                  <span>{example.result.label}</span>
+                  <span className="tabular-nums">{example.result.value}</span>
+                </li>
+              </ol>
+              <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">{example.note}</p>
             </div>
           ) : null}
 
