@@ -171,6 +171,10 @@ const rentalYield: Content = {
         q: "Does it include the mortgage?",
         a: "Yes, optionally. Add the down payment, interest rate, and term, and the calculator factors the loan repayment into your monthly cash flow and cash-on-cash return.",
       },
+      {
+        q: "Why is my cash-on-cash return different from the net yield?",
+        a: "Net yield divides yearly net income by the property value or price, while cash-on-cash divides the cash flow left after mortgage payments by the money you actually put in. With a loan the two can differ a lot.",
+      },
     ],
     useCases: [
       "First-time buy-to-let investors comparing properties",
@@ -213,6 +217,10 @@ const rentalYield: Content = {
       {
         q: "Учитывается ли ипотека?",
         a: "Да, по желанию. Добавьте первый взнос, ставку и срок — калькулятор учтёт платёж по кредиту в денежном потоке и в доходности на вложенные средства.",
+      },
+      {
+        q: "Почему доходность на вложенные деньги отличается от чистой доходности?",
+        a: "Чистая доходность делит годовой чистый доход на стоимость объекта, а доходность на вложенное (cash-on-cash) делит остаток после платежей по ипотеке на ваши собственные деньги. С кредитом эти цифры могут сильно различаться.",
       },
     ],
     useCases: [
@@ -373,6 +381,10 @@ const inspection: Content = {
         q: "Does it work in Russian?",
         a: "Yes. The tool and the generated PDF (акт осмотра) are fully bilingual, including Cyrillic text.",
       },
+      {
+        q: "Who should sign the report?",
+        a: "Usually the inspector and the person responsible for the object, such as the owner or tenant. Signing on the day, with the photos attached, makes it much harder to dispute later what condition the object was in.",
+      },
     ],
     useCases: [
       "Landlords and agents documenting handovers",
@@ -415,6 +427,10 @@ const inspection: Content = {
       {
         q: "Работает ли на русском?",
         a: "Да. Инструмент и итоговый PDF (акт осмотра) полностью двуязычны, включая кириллицу.",
+      },
+      {
+        q: "Кто должен подписать акт?",
+        a: "Обычно проверяющий и ответственный за объект, например владелец или арендатор. Подпись в день осмотра вместе с фото сильно затрудняет спор о том, в каком состоянии был объект.",
       },
     ],
     useCases: [
@@ -555,6 +571,14 @@ const tax: Content = {
         q: "What's the effective rate?",
         a: "Your tax divided by your gross income — the real share of your income that goes to tax, which can differ from the headline rate once expenses are involved.",
       },
+      {
+        q: "Which rate should I enter?",
+        a: "Use the rate that applies to your country and tax regime, taken from your tax authority or accountant. Presets only save typing: check the current rate before relying on the result.",
+      },
+      {
+        q: "Is the estimate the same as what I will pay?",
+        a: "No. Real tax depends on your regime, deductions, contributions and thresholds that a single percentage cannot model. Treat the result as a planning figure for how much to set aside.",
+      },
     ],
     useCases: [
       "Self-employed and freelancers estimating tax",
@@ -593,6 +617,14 @@ const tax: Content = {
       {
         q: "Что такое эффективная ставка?",
         a: "Это налог, делённый на весь доход — реальная доля дохода, уходящая на налог, которая может отличаться от «номинальной» ставки при учёте расходов.",
+      },
+      {
+        q: "Какую ставку вводить?",
+        a: "Ставку, которая действует для вашей страны и налогового режима, по данным налоговой или бухгалтера. Пресеты только экономят набор: перед тем как полагаться на результат, проверьте актуальную ставку.",
+      },
+      {
+        q: "Совпадёт ли оценка с тем, что придётся платить?",
+        a: "Нет. Реальный налог зависит от режима, вычетов, взносов и порогов, которые одна ставка не описывает. Считайте результат ориентиром, сколько откладывать.",
       },
     ],
     useCases: [
@@ -1112,6 +1144,14 @@ const adroi: Content = {
         q: "Which margin should I use?",
         a: "Your gross margin — the share of revenue left after the cost of the product or service, before ad spend. That's what your ads have to cover.",
       },
+      {
+        q: "Why can ROAS look good while I still lose money?",
+        a: "ROAS compares revenue with ad spend only. If your margin is thin, or fees, returns and delivery eat the rest, a ROAS above 1 can still be a loss. Compare it with the break-even ROAS.",
+      },
+      {
+        q: "Which period should I compare?",
+        a: "Use revenue and spend from the same campaign and period, and allow for the delay between a click and a purchase. Mixing periods makes the ratio look better or worse than it is.",
+      },
     ],
     useCases: [
       "Marketers judging a campaign's real return",
@@ -1150,6 +1190,14 @@ const adroi: Content = {
       {
         q: "Какую маржу брать?",
         a: "Валовую — долю выручки после себестоимости товара/услуги, до рекламы. Именно её реклама и должна покрыть.",
+      },
+      {
+        q: "Почему ROAS выглядит хорошо, а деньги всё равно теряются?",
+        a: "ROAS сравнивает только выручку с расходом на рекламу. Если маржа тонкая или остальное съедают комиссии, возвраты и доставка, ROAS выше 1 всё равно может означать убыток. Сравнивайте его с точкой безубыточности.",
+      },
+      {
+        q: "Какой период сравнивать?",
+        a: "Берите выручку и расход по одной кампании и за один период и учитывайте задержку между кликом и покупкой. Смешение периодов искажает показатель.",
       },
     ],
     useCases: [
@@ -1193,6 +1241,14 @@ const unitEcon: Content = {
         q: "What is the break-even price?",
         a: "The lowest price at which profit is zero, given your costs and percentage fees. Below it, every sale loses money.",
       },
+      {
+        q: "Which costs belong in unit economics?",
+        a: "Everything that changes with one more sale: purchase price, packaging, commission, delivery, returns, advertising per order and tax. Fixed costs such as rent are usually treated separately.",
+      },
+      {
+        q: "What should I do if the unit loses money?",
+        a: "Change one input at a time and see which moves the result most: often the price, the commission category, logistics or the return rate. If no realistic value turns it positive, do not scale the product.",
+      },
     ],
     useCases: [
       "Marketplace sellers pricing a new product",
@@ -1231,6 +1287,14 @@ const unitEcon: Content = {
       {
         q: "Что такое цена безубыточности?",
         a: "Минимальная цена, при которой прибыль равна нулю с учётом затрат и процентных сборов. Ниже — каждая продажа в минус.",
+      },
+      {
+        q: "Какие расходы учитывать в юнит-экономике?",
+        a: "Всё, что растёт с каждой новой продажей: закупку, упаковку, комиссию, доставку, возвраты, рекламу на заказ и налог. Постоянные расходы, например аренду, обычно считают отдельно.",
+      },
+      {
+        q: "Что делать, если единица убыточна?",
+        a: "Меняйте по одному параметру и смотрите, какой сильнее двигает результат: часто это цена, категория комиссии, логистика или доля возвратов. Если ни одно реалистичное значение не даёт плюс, не масштабируйте товар.",
       },
     ],
     useCases: [
@@ -1698,6 +1762,14 @@ const qr: Content = {
         q: "Is my data uploaded anywhere?",
         a: "No. The QR code is generated entirely in your browser — nothing is sent to a server.",
       },
+      {
+        q: "How large should a printed QR code be?",
+        a: "Bigger is safer. Make it large enough to scan from the distance your audience will stand at, keep a white margin around it and test with a phone before printing a batch.",
+      },
+      {
+        q: "Can I change the link after printing?",
+        a: "A static QR code stores the content itself, so it cannot be edited. Point it to a page on your own domain that you can redirect if the destination may change.",
+      },
     ],
     useCases: [
       "Restaurants linking to a digital menu",
@@ -1736,6 +1808,14 @@ const qr: Content = {
       {
         q: "Данные куда-то загружаются?",
         a: "Нет. QR-код генерируется прямо в браузере — ничего не отправляется на сервер.",
+      },
+      {
+        q: "Какого размера печатать QR-код?",
+        a: "Чем крупнее, тем надёжнее. Он должен сканироваться с того расстояния, на котором будет стоять человек; оставьте белое поле вокруг и проверьте телефоном до тиража.",
+      },
+      {
+        q: "Можно ли поменять ссылку после печати?",
+        a: "Статический QR хранит само содержимое, поэтому изменить его нельзя. Если адрес может меняться, ведите код на страницу на своём домене, которую можно перенаправить.",
       },
     ],
     useCases: [
@@ -2056,6 +2136,14 @@ const loanCalc: Content = {
       { q: "How is the payment calculated?", a: "It uses the standard amortising formula — equal monthly payments that cover interest and principal over the full term." },
       { q: "Does it include fees?", a: "No — it shows principal and interest. Add any one-off fees separately when comparing offers." },
       { q: "Is it free?", a: "Yes, completely free with no sign-up." },
+      {
+        q: "Why is my bank's payment different?",
+        a: "Banks may add insurance, fees, a different day-count convention or an irregular first period. The calculator shows the standard annuity for the rate and term you enter.",
+      },
+      {
+        q: "What happens if I pay extra early?",
+        a: "Early payments usually reduce the principal and with it the interest, but the lender's rules decide whether the term or the payment changes. This calculator does not model prepayments.",
+      },
     ],
     useCases: ["Comparing loan or car-finance offers", "Budgeting a monthly payment", "Checking total interest before borrowing", "Anyone weighing a loan term"],
     metaExtra: "Free loan calculator — monthly payment, total interest and total cost for any loan.",
@@ -2069,6 +2157,14 @@ const loanCalc: Content = {
       { q: "Как считается платёж?", a: "По стандартной аннуитетной формуле — равные ежемесячные платежи, покрывающие проценты и тело за весь срок." },
       { q: "Учитываются ли комиссии?", a: "Нет — показываются тело и проценты. Разовые комиссии учитывайте отдельно при сравнении." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно и без регистрации." },
+      {
+        q: "Почему платёж банка отличается?",
+        a: "Банк может добавлять страховку и комиссии, по-другому считать дни или иметь нестандартный первый период. Калькулятор показывает обычный аннуитет по введённым ставке и сроку.",
+      },
+      {
+        q: "Что будет при досрочном погашении?",
+        a: "Обычно досрочный платёж уменьшает основной долг и проценты, но срок или платёж меняются по правилам кредитора. Калькулятор досрочные платежи не моделирует.",
+      },
     ],
     useCases: ["Сравнение кредитных предложений", "Планирование ежемесячного платежа", "Проверка переплаты до займа", "Все, кто выбирает срок кредита"],
     metaExtra: "Бесплатный кредитный калькулятор — платёж, переплата и полная стоимость кредита.",
@@ -2085,6 +2181,14 @@ const tipCalc: Content = {
       { q: "What tip percentage should I use?", a: "It varies by country and service, but 10–20% is common. Use the quick buttons or type your own." },
       { q: "Does it split tax too?", a: "It splits the bill plus tip evenly. Enter the amount you want to share, tax included or not." },
       { q: "Is it free?", a: "Yes, completely free." },
+      {
+        q: "Should I tip before or after tax?",
+        a: "Customs differ. Many people tip on the amount before tax, others on the total; decide which figure to enter and the calculator applies the percentage to it.",
+      },
+      {
+        q: "How do I split an uneven bill?",
+        a: "The split is equal between the number of people. If someone ordered much more, calculate their share separately and split the rest.",
+      },
     ],
     useCases: ["Splitting a restaurant bill", "Working out a fair tip", "Sharing a group check", "Quick everyday maths"],
     metaExtra: "Free tip calculator — tip, total and per-person split in seconds.",
@@ -2098,6 +2202,14 @@ const tipCalc: Content = {
       { q: "Сколько давать чаевых?", a: "Зависит от страны и сервиса, но 10–20% — обычная норма. Кнопки или свой процент." },
       { q: "Налог тоже делится?", a: "Делится счёт плюс чаевые поровну. Вводите сумму, которую хотите разделить." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно." },
+      {
+        q: "Считать чаевые до налога или после?",
+        a: "Обычаи разные: одни считают от суммы до налога, другие от итога. Выберите, какую сумму ввести, и процент применится к ней.",
+      },
+      {
+        q: "Как разделить неравный счёт?",
+        a: "Калькулятор делит поровну. Если кто-то заказал гораздо больше, посчитайте его долю отдельно и разделите остаток.",
+      },
     ],
     useCases: ["Разделить счёт в ресторане", "Посчитать справедливые чаевые", "Общий счёт компании", "Быстрая бытовая математика"],
     metaExtra: "Бесплатный калькулятор чаевых — чаевые, итог и деление на человека за секунды.",
@@ -2114,6 +2226,14 @@ const pctCalc: Content = {
       { q: "How do I find a percentage change?", a: "Enter the original and new value — the calculator returns (new − old) ÷ old as a percentage, positive for an increase and negative for a decrease." },
       { q: "What's “X is what % of Y”?", a: "It tells you the share one number is of another — for example, 30 is 25% of 120." },
       { q: "Is it free?", a: "Yes, completely free." },
+      {
+        q: "Why is a rise and a fall of the same percent not cancelling out?",
+        a: "They apply to different bases. After a 20% rise, a 20% fall is taken from the higher number, so you end below where you started.",
+      },
+      {
+        q: "What is a percentage point?",
+        a: "It is the difference between two percentages. Going from 10% to 12% is a rise of 2 points, but 20% in relative terms.",
+      },
     ],
     useCases: ["Discounts and markups", "Grades, shares and ratios", "Growth or drop between two numbers", "Everyday percentage maths"],
     metaExtra: "Free percentage calculator — percent of, what percent, and percentage change, all in one.",
@@ -2127,6 +2247,14 @@ const pctCalc: Content = {
       { q: "Как посчитать изменение в процентах?", a: "Введите старое и новое значение — калькулятор вернёт (новое − старое) ÷ старое в процентах: плюс при росте, минус при снижении." },
       { q: "Что значит «X — сколько % от Y»?", a: "Показывает долю одного числа от другого — например, 30 — это 25% от 120." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно." },
+      {
+        q: "Почему рост и падение на один процент не компенсируют друг друга?",
+        a: "Они считаются от разных баз. После роста на 20% падение на 20% берётся от большего числа, и итог ниже исходного.",
+      },
+      {
+        q: "Что такое процентный пункт?",
+        a: "Это разница двух процентов. Переход с 10% на 12% — рост на 2 пункта, но на 20% в относительном выражении.",
+      },
     ],
     useCases: ["Скидки и наценки", "Оценки, доли и соотношения", "Рост или падение между числами", "Бытовая математика процентов"],
     metaExtra: "Бесплатный онлайн-калькулятор процентов: процент от числа, сколько процентов одно число от другого и процентное изменение — с примерами, без регистрации.",
@@ -2428,6 +2556,10 @@ const base64Content: Content = {
         q: "Is my data uploaded?",
         a: "No. Everything runs locally in your browser — nothing is sent to a server.",
       },
+      {
+        q: "Does Base64 make data bigger?",
+        a: "Yes. Every 3 bytes become 4 characters, so the encoded text is about a third larger than the original, plus possible padding. It is meant for transport in text, not for saving space.",
+      },
     ],
     useCases: [
       "Developers encoding data for a data URL or API",
@@ -2470,6 +2602,10 @@ const base64Content: Content = {
       {
         q: "Данные загружаются на сервер?",
         a: "Нет. Всё работает локально в браузере — ничего не отправляется.",
+      },
+      {
+        q: "Увеличивает ли Base64 размер?",
+        a: "Да. Каждые 3 байта превращаются в 4 символа, поэтому текст примерно на треть больше оригинала, плюс возможное дополнение. Кодировка нужна для передачи в тексте, а не для экономии места.",
       },
     ],
     useCases: [
@@ -2517,6 +2653,10 @@ const jwtContent: Content = {
         q: "Why is my token 'expired'?",
         a: "If the payload has an exp claim in the past, the token is expired. The decoder converts exp to your local time and flags it.",
       },
+      {
+        q: "Can I trust the claims shown after decoding?",
+        a: "No. Decoding only reads the token. Until your server verifies the signature and checks expiry, issuer and audience, anyone could have written those values.",
+      },
     ],
     useCases: [
       "Developers debugging authentication",
@@ -2559,6 +2699,10 @@ const jwtContent: Content = {
       {
         q: "Почему токен «истёк»?",
         a: "Если в payload есть поле exp в прошлом — токен истёк. Декодер переводит exp в ваше локальное время и отмечает это.",
+      },
+      {
+        q: "Можно ли доверять данным после декодирования?",
+        a: "Нет. Декодирование лишь читает токен. Пока сервер не проверит подпись, срок действия, издателя и получателя, эти значения мог записать кто угодно.",
       },
     ],
     useCases: [
@@ -2606,6 +2750,10 @@ const regexContent: Content = {
         q: "Is my text uploaded?",
         a: "No. The pattern runs against your text entirely in the browser — nothing is sent to a server.",
       },
+      {
+        q: "Why does my pattern behave differently on my server?",
+        a: "Regex engines differ in syntax and features: look-behind, named groups and Unicode classes are not identical everywhere. This tool uses the JavaScript engine, so test server patterns in the server's own language too.",
+      },
     ],
     useCases: [
       "Developers writing and debugging a regex",
@@ -2648,6 +2796,10 @@ const regexContent: Content = {
       {
         q: "Мой текст загружается?",
         a: "Нет. Шаблон применяется к тексту полностью в браузере — ничего не отправляется на сервер.",
+      },
+      {
+        q: "Почему паттерн на сервере ведёт себя иначе?",
+        a: "Движки регулярных выражений различаются: lookbehind, именованные группы и классы Unicode поддерживаются не везде одинаково. Здесь работает движок JavaScript, поэтому серверные паттерны проверяйте и на языке сервера.",
       },
     ],
     useCases: [
@@ -2695,6 +2847,10 @@ const urlContent: Content = {
         q: "Why does decoding fail sometimes?",
         a: "If the input has a malformed percent sequence (like a lone %), it can't be decoded. Fix or remove it and try again.",
       },
+      {
+        q: "Should I encode a whole URL or only the parameter value?",
+        a: "Encode parameter values with component encoding so characters like & and = do not break the query. Encoding a whole address as a component would also escape its slashes and question mark.",
+      },
     ],
     useCases: [
       "Building query strings and API URLs",
@@ -2737,6 +2893,10 @@ const urlContent: Content = {
       {
         q: "Почему декодирование иногда не срабатывает?",
         a: "Если во вводе есть некорректная процент-последовательность (например, одиночный %), декодировать нельзя. Исправьте или уберите её.",
+      },
+      {
+        q: "Кодировать весь URL или только значение параметра?",
+        a: "Значения параметров кодируйте как компонент, чтобы символы & и = не ломали запрос. Если закодировать так весь адрес, экранируются и слэши, и знак вопроса.",
       },
     ],
     useCases: [
@@ -2784,6 +2944,10 @@ const uuidContent: Content = {
         q: "Is anything uploaded?",
         a: "No. UUIDs are generated locally in your browser; nothing is sent to a server.",
       },
+      {
+        q: "Can two generated UUIDs collide?",
+        a: "In practice no: a version 4 UUID has 122 random bits, so an accidental repeat is astronomically unlikely. Still keep a unique constraint in your database.",
+      },
     ],
     useCases: [
       "Developers needing unique keys or IDs",
@@ -2826,6 +2990,10 @@ const uuidContent: Content = {
       {
         q: "Что-то загружается?",
         a: "Нет. UUID генерируются локально в браузере; ничего не отправляется.",
+      },
+      {
+        q: "Могут ли два UUID совпасть?",
+        a: "На практике нет: в UUID версии 4 122 случайных бита, поэтому случайное повторение астрономически маловероятно. Всё же держите в базе ограничение уникальности.",
       },
     ],
     useCases: [
@@ -2872,6 +3040,10 @@ const hashContent: Content = {
         q: "Can I hash a password with this?",
         a: "You can compute a hash, but a plain SHA is not how you should store passwords — use a slow, salted algorithm like bcrypt or Argon2 for that.",
       },
+      {
+        q: "Can I get the original text back from a hash?",
+        a: "No. A cryptographic hash is one-way. Matching a hash to a text only works by guessing inputs, which is why short or common strings are weak.",
+      },
     ],
     useCases: [
       "Verifying a file or text checksum",
@@ -2913,6 +3085,10 @@ const hashContent: Content = {
       {
         q: "Можно ли так захешировать пароль?",
         a: "Хеш посчитать можно, но простой SHA — не способ хранить пароли: для этого используйте медленный алгоритм с солью, вроде bcrypt или Argon2.",
+      },
+      {
+        q: "Можно ли восстановить текст из хеша?",
+        a: "Нет. Криптографический хеш односторонний. Подобрать текст можно только перебором, поэтому короткие и частые строки слабы.",
       },
     ],
     useCases: [
@@ -2959,6 +3135,10 @@ const timestampContent: Content = {
         q: "Is anything uploaded?",
         a: "No. Conversion happens entirely in your browser — nothing is sent to a server.",
       },
+      {
+        q: "What is the Year 2038 problem?",
+        a: "Systems that store Unix time as a signed 32-bit number overflow on 19 January 2038. Using 64-bit integers or a date type avoids it.",
+      },
     ],
     useCases: [
       "Developers reading timestamps from logs or APIs",
@@ -3000,6 +3180,10 @@ const timestampContent: Content = {
       {
         q: "Что-то загружается?",
         a: "Нет. Конвертация полностью в браузере — ничего не отправляется.",
+      },
+      {
+        q: "Что такое проблема 2038 года?",
+        a: "Системы, хранящие Unix-время в знаковом 32-битном числе, переполнятся 19 января 2038 года. 64-битные числа или тип даты решают проблему.",
       },
     ],
     useCases: [
@@ -3046,6 +3230,10 @@ const colorContent: Content = {
         q: "Is anything uploaded?",
         a: "No. The conversion runs entirely in your browser — nothing is sent to a server.",
       },
+      {
+        q: "Which format should I use in CSS?",
+        a: "All three describe the same colour. HEX is compact, rgb() is handy when you need transparency with rgba or a slash value, and hsl() makes it easy to lighten or darken by one number.",
+      },
     ],
     useCases: [
       "Designers and developers matching brand colors",
@@ -3087,6 +3275,10 @@ const colorContent: Content = {
       {
         q: "Что-то загружается?",
         a: "Нет. Конвертация полностью в браузере — ничего не отправляется.",
+      },
+      {
+        q: "Какой формат использовать в CSS?",
+        a: "Все три описывают один цвет. HEX компактен, rgb() удобен, когда нужна прозрачность, а в hsl() легко сделать цвет светлее или темнее одним числом.",
       },
     ],
     useCases: [
@@ -3134,6 +3326,10 @@ const diffContent: Content = {
         q: "Can I compare code?",
         a: "Yes. It works well for source code, JSON, YAML, logs, contracts and any plain text — indentation and whitespace are preserved.",
       },
+      {
+        q: "Why are unchanged lines marked as different?",
+        a: "Invisible differences count: trailing spaces, tabs instead of spaces or different line endings. Normalise whitespace in both texts and compare again.",
+      },
     ],
     useCases: [
       "Reviewing edits between two versions of a document",
@@ -3176,6 +3372,10 @@ const diffContent: Content = {
       {
         q: "Можно ли сравнивать код?",
         a: "Да. Подходит для исходного кода, JSON, YAML, логов, договоров и любого текста — отступы и пробелы сохраняются.",
+      },
+      {
+        q: "Почему неизменённые строки помечены как разные?",
+        a: "Учитываются и невидимые отличия: пробелы в конце строки, табы вместо пробелов, разные переводы строк. Приведите пробелы в обоих текстах к одному виду и сравните снова.",
       },
     ],
     useCases: [
@@ -3223,6 +3423,10 @@ const cronContent: Content = {
         q: "What timezone are the next runs in?",
         a: "The upcoming run times are shown in your device's local timezone, so they match what you'd expect to see locally.",
       },
+      {
+        q: "Why did my job not run when I expected?",
+        a: "Check the server's timezone, whether the daylight saving change skips the hour, and whether the cron daemon has the environment it needs. The next-run list here uses your browser's timezone.",
+      },
     ],
     useCases: [
       "Double-checking a crontab entry before deploying",
@@ -3266,6 +3470,10 @@ const cronContent: Content = {
         q: "В каком часовом поясе показаны запуски?",
         a: "Ближайшие запуски показаны в локальном часовом поясе вашего устройства — так, как вы ожидаете увидеть их у себя.",
       },
+      {
+        q: "Почему задача не запустилась в ожидаемое время?",
+        a: "Проверьте часовой пояс сервера, не выпал ли час из-за перехода на летнее время, и есть ли у cron нужное окружение. Список запусков здесь считается в часовом поясе вашего браузера.",
+      },
     ],
     useCases: [
       "Проверка строки crontab перед деплоем",
@@ -3288,6 +3496,14 @@ const vatCalc: Content = {
       { q: "How do I remove VAT from a price?", a: "Switch to “Remove VAT”: the calculator divides the gross by 1 + rate to get the net, and the difference is the VAT. For 20%, net = gross ÷ 1.2." },
       { q: "What VAT rate should I use?", a: "The standard rate where you trade — for example 20% in the UK, 19% in Germany, 12% in Kyrgyzstan. Enter any rate; the maths is the same." },
       { q: "Is it free?", a: "Yes, completely free, and it runs in your browser." },
+      {
+        q: "Why is removing VAT not the same as subtracting the rate?",
+        a: "The gross price already includes VAT on the net amount. Divide the gross by (1 + rate) to get the net; subtracting the percentage from the gross gives too little.",
+      },
+      {
+        q: "Can I use it for sales tax?",
+        a: "The arithmetic is the same for any percentage tax added to a price. Check how your tax is defined and rounded before using the figure on documents.",
+      },
     ],
     useCases: ["Invoicing and quotes", "Checking a supplier's VAT line", "Pricing with tax included", "Expense and receipt maths"],
     metaExtra: "Free VAT calculator — add or remove VAT at any rate and see net, tax and gross.",
@@ -3301,6 +3517,14 @@ const vatCalc: Content = {
       { q: "Как выделить НДС из цены?", a: "Переключитесь на «Выделить НДС»: калькулятор делит сумму с налогом на 1 + ставка, а разница — это НДС. Для 20%: нетто = сумма ÷ 1,2." },
       { q: "Какую ставку указывать?", a: "Ставку вашей юрисдикции — например 12% в Кыргызстане, 20% в РФ и Великобритании, 19% в Германии. Введите любую — расчёт одинаков." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно и работает в браузере." },
+      {
+        q: "Почему выделить НДС — не то же, что отнять ставку?",
+        a: "В сумме с НДС налог начислен на сумму без налога. Чтобы получить её, разделите итог на (1 + ставка); вычитание процента из итога даёт заниженный результат.",
+      },
+      {
+        q: "Подойдёт ли для налога с продаж?",
+        a: "Арифметика одна для любого процентного налога к цене. Перед использованием в документах проверьте, как ваш налог определяется и округляется.",
+      },
     ],
     useCases: ["Счета и КП", "Проверка строки НДС у поставщика", "Ценообразование с налогом", "Расчёты по чекам и расходам"],
     metaExtra: "Бесплатный калькулятор НДС — начислить или выделить НДС по любой ставке: нетто, налог, брутто.",
@@ -3317,6 +3541,14 @@ const discountCalc: Content = {
       { q: "How is the discount calculated?", a: "Final price = original × (1 − discount ÷ 100). The saving is the original minus the final price." },
       { q: "Can I stack two discounts?", a: "Apply them one after another: take the final price from the first discount and enter it as the original for the second. Stacked percentages don't simply add up." },
       { q: "Is it free?", a: "Yes, completely free." },
+      {
+        q: "How do I find the original price from a sale price?",
+        a: "Divide the sale price by (1 minus the discount as a fraction). A price of 80 after 20% off was 80 ÷ 0.8 = 100.",
+      },
+      {
+        q: "Is “buy one get one half price” the same as 25% off?",
+        a: "If both items cost the same, yes: you pay 1.5 prices for two, which is 25% off the total. With different prices the half price usually applies to the cheaper one.",
+      },
     ],
     useCases: ["Sales and promotions", "Comparing offers", "Budgeting a purchase", "Reselling and markdowns"],
     metaExtra: "Free discount calculator — final price after a percentage off and how much you save.",
@@ -3330,6 +3562,14 @@ const discountCalc: Content = {
       { q: "Как считается скидка?", a: "Итоговая цена = цена × (1 − скидка ÷ 100). Экономия — это цена минус итог." },
       { q: "Можно ли сложить две скидки?", a: "Применяйте их последовательно: итог первой скидки введите как цену для второй. Проценты скидок не складываются напрямую." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно." },
+      {
+        q: "Как найти исходную цену по цене со скидкой?",
+        a: "Разделите цену со скидкой на (1 минус скидка в долях). Цена 80 после скидки 20% была 80 ÷ 0,8 = 100.",
+      },
+      {
+        q: "«Второй за полцены» — это скидка 25%?",
+        a: "Если товары стоят одинаково, да: за два платите 1,5 цены, то есть минус 25% от суммы. При разных ценах половина обычно берётся с более дешёвого.",
+      },
     ],
     useCases: ["Распродажи и акции", "Сравнение предложений", "Планирование покупки", "Перепродажа и уценка"],
     metaExtra: "Бесплатный калькулятор скидки — итоговая цена после процента и размер экономии.",
@@ -3346,6 +3586,14 @@ const compoundCalc: Content = {
       { q: "What is compound interest?", a: "Interest calculated on your original amount and on the interest already added. Over time it grows faster than simple interest, which only ever pays on the original." },
       { q: "Does compounding frequency matter?", a: "Yes — more frequent compounding (monthly or daily vs yearly) earns slightly more at the same rate, because interest is added and starts earning sooner." },
       { q: "Is this financial advice?", a: "No. It's a maths tool for planning; real returns, fees and tax vary. Confirm figures with a professional before relying on them." },
+      {
+        q: "How do regular deposits affect the result?",
+        a: "Each deposit starts earning from the time it is added, so early deposits grow more than late ones. The calculator splits your contributions from the interest earned.",
+      },
+      {
+        q: "Does the result account for inflation or tax?",
+        a: "No. It shows nominal growth at the rate you enter. Subtract expected inflation and check the tax rules for your account to see the real value.",
+      },
     ],
     useCases: ["Savings goals", "Retirement planning", "Comparing deposit accounts", "Understanding investment growth"],
     metaExtra: "Free compound interest calculator — future value with regular deposits, any compounding frequency, and a month-by-month growth schedule.",
@@ -3359,6 +3607,14 @@ const compoundCalc: Content = {
       { q: "Что такое сложный процент?", a: "Проценты, которые начисляются и на исходную сумму, и на уже добавленные проценты. Со временем растёт быстрее простого процента, который платит только с исходной суммы." },
       { q: "Важна ли частота начисления?", a: "Да — более частое начисление (ежемесячно или ежедневно против раза в год) при той же ставке даёт чуть больше, потому что проценты добавляются и начинают работать раньше." },
       { q: "Это финансовый совет?", a: "Нет. Это инструмент для планирования; реальная доходность, комиссии и налоги различаются. Сверяйте цифры со специалистом." },
+      {
+        q: "Как влияют регулярные пополнения?",
+        a: "Каждый взнос начинает приносить доход с момента внесения, поэтому ранние растут сильнее поздних. Калькулятор отделяет взносы от начисленных процентов.",
+      },
+      {
+        q: "Учитываются ли инфляция и налоги?",
+        a: "Нет. Показан номинальный рост по введённой ставке. Чтобы увидеть реальную стоимость, вычтите ожидаемую инфляцию и проверьте налоговые правила для своего счёта.",
+      },
     ],
     useCases: ["Цели по накоплениям", "Планирование пенсии", "Сравнение вкладов", "Понимание роста инвестиций"],
     metaExtra: "Калькулятор сложного процента: рост вклада с пополнением и капитализацией, график по месяцам и годам. Итог, взносы и проценты. Бесплатно.",
@@ -3375,6 +3631,14 @@ const marginCalc: Content = {
       { q: "What's the difference between margin and markup?", a: "Margin is profit as a share of the selling price; markup is profit as a share of the cost. A 50% markup on cost is only a 33% margin on price — that's why they're easy to confuse." },
       { q: "How do I calculate profit margin?", a: "Margin = (price − cost) ÷ price × 100. Subtract cost from price to get profit, then divide by the price." },
       { q: "Is it free?", a: "Yes, completely free." },
+      {
+        q: "Can margin be higher than 100%?",
+        a: "No. Margin is profit divided by the selling price, so it stays below 100% for any positive cost. Markup is profit divided by cost and can exceed 100%.",
+      },
+      {
+        q: "How do I get a price from a target margin?",
+        a: "Divide the cost by (1 minus the margin as a fraction). For a 30% margin on a cost of 70, the price is 70 ÷ 0.7 = 100.",
+      },
     ],
     useCases: ["Pricing products", "Freelance and service rates", "Reselling and retail", "Checking a supplier quote"],
     metaExtra: "Free margin calculator — profit margin and markup from cost and price, side by side.",
@@ -3388,6 +3652,14 @@ const marginCalc: Content = {
       { q: "Чем маржа отличается от наценки?", a: "Маржа — прибыль как доля от цены продажи; наценка — прибыль как доля от себестоимости. Наценка 50% к себестоимости — это лишь 33% маржи от цены, поэтому их легко спутать." },
       { q: "Как посчитать маржу?", a: "Маржа = (цена − себестоимость) ÷ цена × 100. Вычтите себестоимость из цены — получите прибыль, затем разделите на цену." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно." },
+      {
+        q: "Может ли маржа быть больше 100%?",
+        a: "Нет. Маржа — это прибыль, делённая на цену продажи, поэтому при любой положительной себестоимости она меньше 100%. Наценка — прибыль, делённая на себестоимость, может превышать 100%.",
+      },
+      {
+        q: "Как получить цену по нужной марже?",
+        a: "Разделите себестоимость на (1 минус маржа в долях). Для маржи 30% и себестоимости 70 цена равна 70 ÷ 0,7 = 100.",
+      },
     ],
     useCases: ["Ценообразование товаров", "Ставки фрилансера и услуг", "Перепродажа и розница", "Проверка КП поставщика"],
     metaExtra: "Бесплатный калькулятор маржи — маржа и наценка из себестоимости и цены рядом.",
@@ -3404,6 +3676,14 @@ const dateDiffCalc: Content = {
       { q: "How many days are between two dates?", a: "Pick both dates and the calculator counts the exact number of days between them, plus the same span in weeks and months." },
       { q: "Does it count the end date?", a: "It measures the span from the start date to the end date. Add one day if you need to count both endpoints inclusively." },
       { q: "Is it free?", a: "Yes, completely free and works in your browser." },
+      {
+        q: "Why do months differ from days divided by 30?",
+        a: "Months have 28 to 31 days, so a calendar breakdown counts whole months from the start date and then the remaining days.",
+      },
+      {
+        q: "How do I count business days?",
+        a: "This calculator counts calendar days. Weekends and holidays depend on your country and employer, so subtract them separately.",
+      },
     ],
     useCases: ["Deadlines and countdowns", "Notice periods and contracts", "Project timelines", "Counting days until an event"],
     metaExtra: "Free date difference calculator — days, weeks and months between two dates, with a full breakdown.",
@@ -3417,6 +3697,14 @@ const dateDiffCalc: Content = {
       { q: "Сколько дней между двумя датами?", a: "Выберите обе даты — калькулятор посчитает точное число дней между ними, а также тот же промежуток в неделях и месяцах." },
       { q: "Учитывается ли дата конца?", a: "Считается промежуток от даты начала до даты конца. Добавьте один день, если нужно включить обе граничные даты." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно и работает в браузере." },
+      {
+        q: "Почему месяцы не равны дням, делённым на 30?",
+        a: "В месяцах от 28 до 31 дня, поэтому разбивка считает целые календарные месяцы от даты начала и затем оставшиеся дни.",
+      },
+      {
+        q: "Как посчитать рабочие дни?",
+        a: "Калькулятор считает календарные дни. Выходные и праздники зависят от страны и работодателя, поэтому вычтите их отдельно.",
+      },
     ],
     useCases: ["Дедлайны и обратный отсчёт", "Сроки уведомления и договоры", "Тайминг проектов", "Сколько дней до события"],
     metaExtra: "Бесплатный калькулятор разницы дат — дни, недели и месяцы между датами с полной разбивкой.",
@@ -3433,6 +3721,14 @@ const ageCalc: Content = {
       { q: "How is age calculated?", a: "From your date of birth to today: full years first, then the leftover months and days. The calculator also totals the whole span in days and weeks." },
       { q: "Does it account for leap years?", a: "Yes — it counts real calendar days, so leap years are included automatically." },
       { q: "Is it free?", a: "Yes, completely free and it runs in your browser." },
+      {
+        q: "How is age counted for someone born on 29 February?",
+        a: "In non-leap years the birthday falls between 28 February and 1 March, and rules differ by country. Check the rule that applies if it matters for a document.",
+      },
+      {
+        q: "Can I find the age on another date?",
+        a: "The age is always counted up to today from the birth date you enter. For a different reference date, use the date difference calculator instead.",
+      },
     ],
     useCases: ["Filling in forms and applications", "Checking an exact age in days", "Birthday countdowns", "Eligibility and age limits"],
     metaExtra: "Free age calculator — your exact age in years, months and days, plus days lived and your next birthday.",
@@ -3446,6 +3742,14 @@ const ageCalc: Content = {
       { q: "Как считается возраст?", a: "От даты рождения до сегодня: сначала полные годы, затем остаток месяцев и дней. Калькулятор также считает весь промежуток в днях и неделях." },
       { q: "Учитываются ли високосные годы?", a: "Да — считаются реальные календарные дни, поэтому високосные годы учтены автоматически." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно и работает в браузере." },
+      {
+        q: "Как считать возраст родившихся 29 февраля?",
+        a: "В невисокосные годы день рождения приходится на границу 28 февраля и 1 марта, а правила зависят от страны. Если это важно для документа, проверьте применимое.",
+      },
+      {
+        q: "Можно ли узнать возраст на другую дату?",
+        a: "Этот калькулятор считает возраст на сегодня. Для другой даты воспользуйтесь калькулятором разницы между датами.",
+      },
     ],
     useCases: ["Заполнение форм и анкет", "Точный возраст в днях", "Отсчёт до дня рождения", "Возрастные ограничения"],
     metaExtra: "Бесплатный калькулятор возраста — точный возраст в годах, месяцах и днях, прожитые дни и следующий день рождения.",
@@ -3495,6 +3799,14 @@ const caseConverterContent: Content = {
       { q: "What's the difference between camelCase and PascalCase?", a: "Both remove spaces and capitalise each word, but camelCase keeps the first letter lowercase (myVariable) while PascalCase capitalises it too (MyVariable)." },
       { q: "What is Title Case vs Sentence case?", a: "Title Case capitalises the first letter of every word; Sentence case capitalises only the first letter of the whole text." },
       { q: "Is my text uploaded?", a: "No — the conversion happens locally in your browser; your text never leaves your device." },
+      {
+        q: "Which case should I use in code?",
+        a: "It depends on the language and team: JavaScript usually uses camelCase for variables and PascalCase for classes, Python uses snake_case, and URLs and CSS classes often use kebab-case.",
+      },
+      {
+        q: "Will it keep accented and Cyrillic letters?",
+        a: "Upper, lower and title case work with accented and Cyrillic letters. Check programmatic cases afterwards, because identifiers in most projects use only Latin characters.",
+      },
     ],
     useCases: ["Variable and file names", "Slugs and identifiers", "Headings and titles", "Cleaning up pasted text"],
     metaExtra: "Free case converter — UPPERCASE, lowercase, Title, Sentence, camelCase, snake_case and kebab-case.",
@@ -3508,6 +3820,14 @@ const caseConverterContent: Content = {
       { q: "Чем camelCase отличается от PascalCase?", a: "Оба убирают пробелы и делают каждое слово с заглавной, но camelCase оставляет первую букву строчной (myVariable), а PascalCase делает заглавной и её (MyVariable)." },
       { q: "Title Case и Sentence case — в чём разница?", a: "Title Case делает заглавной первую букву каждого слова; Sentence case — только первую букву всего текста." },
       { q: "Мой текст загружается?", a: "Нет — преобразование идёт локально в браузере; текст не покидает устройство." },
+      {
+        q: "Какой регистр использовать в коде?",
+        a: "Зависит от языка и команды: в JavaScript переменные обычно пишут camelCase, а классы PascalCase, в Python принят snake_case, а в URL и CSS часто kebab-case.",
+      },
+      {
+        q: "Сохранятся ли буквы с диакритикой и кириллица?",
+        a: "Верхний, нижний и заголовочный регистр работают с такими буквами. Программные варианты проверьте: идентификаторы в большинстве проектов пишут латиницей.",
+      },
     ],
     useCases: ["Имена переменных и файлов", "Слаги и идентификаторы", "Заголовки", "Чистка вставленного текста"],
     metaExtra: "Бесплатный конвертер регистра — ВЕРХНИЙ, нижний, Title, Sentence, camelCase, snake_case и kebab-case.",
@@ -3524,6 +3844,14 @@ const loremContent: Content = {
       { q: "What is lorem ipsum?", a: "Scrambled Latin-like placeholder text used in design and publishing to fill a layout without meaningful words distracting from the visuals." },
       { q: "Why use placeholder text?", a: "It lets you judge spacing, typography and layout before the real copy is ready, without readers focusing on the words." },
       { q: "Is it free?", a: "Yes, completely free and generated in your browser." },
+      {
+        q: "Can I use lorem ipsum in a live site?",
+        a: "It is for drafts. Replace it with real text before publishing: placeholder text confuses readers and search engines and is easy to leave behind.",
+      },
+      {
+        q: "Is the text real Latin?",
+        a: "It is scrambled, based on a passage by Cicero, so it has the shape of Latin without meaningful sentences. That is exactly why it does not distract from the layout.",
+      },
     ],
     useCases: ["UI and web mockups", "Print and layout drafts", "Typography testing", "Filling a template"],
     metaExtra: "Free lorem ipsum generator — placeholder text by paragraphs, sentences or words, ready to copy.",
@@ -3537,6 +3865,14 @@ const loremContent: Content = {
       { q: "Что такое lorem ipsum?", a: "Псевдолатинский текст-заглушка, которым в дизайне и вёрстке заполняют макет, чтобы осмысленные слова не отвлекали от оформления." },
       { q: "Зачем нужен текст-заглушка?", a: "Он позволяет оценить отступы, типографику и вёрстку до готовности реального текста, не отвлекая на содержание." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно и генерируется в браузере." },
+      {
+        q: "Можно ли оставить lorem ipsum на рабочем сайте?",
+        a: "Это текст для черновиков. Замените его настоящим до публикации: заглушка путает читателей и поисковики, и её легко забыть.",
+      },
+      {
+        q: "Это настоящая латынь?",
+        a: "Это искажённый фрагмент текста Цицерона: форма латыни без осмысленных фраз. Именно поэтому он не отвлекает от макета.",
+      },
     ],
     useCases: ["Макеты UI и сайтов", "Черновики печати и вёрстки", "Тесты типографики", "Заполнение шаблона"],
     metaExtra: "Бесплатный генератор Lorem Ipsum — текст-заглушка абзацами, предложениями или словами, готовый к копированию.",
@@ -3553,6 +3889,14 @@ const imageSizeContent: Content = {
       { q: "Is my image uploaded?", a: "No. The file is read locally in your browser to measure it; it never leaves your device or reaches a server." },
       { q: "How do I check an image's dimensions?", a: "Pick the file here and the checker reports its width and height in pixels, along with the file size, format, aspect ratio and megapixels." },
       { q: "What formats work?", a: "Any image your browser can display — JPG, PNG, WebP, GIF, SVG, AVIF and more." },
+      {
+        q: "Why does the page need a certain image size?",
+        a: "Platforms and print layouts often state minimum dimensions. Compare the reported width and height with the requirement rather than the file size, which depends on format and compression.",
+      },
+      {
+        q: "What is the difference between pixels and megapixels?",
+        a: "Pixels are the width and height; megapixels are their product divided by one million, which describes the total amount of detail.",
+      },
     ],
     useCases: ["Checking upload size limits", "Prepping images for the web", "Verifying photo dimensions", "Design and print prep"],
     metaExtra: "Free image size checker — dimensions, file size, format, aspect ratio and megapixels, read in your browser.",
@@ -3566,6 +3910,14 @@ const imageSizeContent: Content = {
       { q: "Моё изображение загружается?", a: "Нет. Файл читается локально в браузере для измерения; он не покидает устройство и не уходит на сервер." },
       { q: "Как проверить размеры изображения?", a: "Выберите файл — инструмент покажет ширину и высоту в пикселях, а также вес, формат, соотношение сторон и мегапиксели." },
       { q: "Какие форматы работают?", a: "Любые, которые показывает браузер — JPG, PNG, WebP, GIF, SVG, AVIF и другие." },
+      {
+        q: "Зачем нужен определённый размер изображения?",
+        a: "Площадки и макеты часто задают минимальные размеры. Сверяйте ширину и высоту, а не вес файла: он зависит от формата и сжатия.",
+      },
+      {
+        q: "Чем отличаются пиксели и мегапиксели?",
+        a: "Пиксели — это ширина и высота, а мегапиксели — их произведение, делённое на миллион, то есть общий объём деталей.",
+      },
     ],
     useCases: ["Проверка лимитов загрузки", "Подготовка картинок для веба", "Проверка размеров фото", "Подготовка к печати"],
     metaExtra: "Бесплатная проверка размера изображения — размеры, вес, формат, соотношение сторон и мегапиксели в браузере.",
@@ -3582,6 +3934,14 @@ const cssGradientContent: Content = {
       { q: "How do I make a CSS gradient?", a: "Use the background property with linear-gradient() or radial-gradient(), passing the direction and your colour stops. This tool writes it for you." },
       { q: "What's the difference between linear and radial?", a: "A linear gradient blends colours along a straight line at the angle you set; a radial gradient blends outward from the centre in a circle." },
       { q: "Is it free?", a: "Yes, completely free and runs in your browser." },
+      {
+        q: "Do gradients work in all browsers?",
+        a: "linear-gradient and radial-gradient are supported by current browsers without prefixes. Add a solid background colour before the gradient as a fallback for very old ones.",
+      },
+      {
+        q: "How do I keep text readable over a gradient?",
+        a: "Check the contrast against the lightest and darkest parts, not only the middle. A semi-transparent overlay behind the text often solves it.",
+      },
     ],
     useCases: ["Backgrounds and buttons", "Hero sections and cards", "Design prototyping", "Learning CSS gradients"],
     metaExtra: "Free CSS gradient generator — build a linear or radial gradient with a live preview and copy the CSS.",
@@ -3595,6 +3955,14 @@ const cssGradientContent: Content = {
       { q: "Как сделать CSS-градиент?", a: "Свойство background с linear-gradient() или radial-gradient(), указав направление и цветовые точки. Инструмент пишет это за вас." },
       { q: "Чем линейный отличается от радиального?", a: "Линейный смешивает цвета вдоль прямой под заданным углом; радиальный — от центра наружу по кругу." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно и работает в браузере." },
+      {
+        q: "Поддерживаются ли градиенты во всех браузерах?",
+        a: "linear-gradient и radial-gradient поддерживаются современными браузерами без префиксов. Для очень старых задайте перед градиентом сплошной цвет фона.",
+      },
+      {
+        q: "Как сохранить читаемость текста на градиенте?",
+        a: "Проверяйте контраст на самой светлой и самой тёмной частях, а не только в середине. Часто помогает полупрозрачная подложка под текстом.",
+      },
     ],
     useCases: ["Фоны и кнопки", "Hero-секции и карточки", "Прототипирование дизайна", "Изучение CSS-градиентов"],
     metaExtra: "Бесплатный генератор CSS-градиентов — линейный или радиальный градиент с живым превью и копированием CSS.",
@@ -3611,6 +3979,14 @@ const imageFileSizeContent: Content = {
       { q: "How do you calculate an image's file size?", a: "Raw size = width × height × colour depth (in bytes). A 1920×1080 image at 24-bit is 1920 × 1080 × 3 ≈ 5.9 MB uncompressed." },
       { q: "Why is my real JPG so much smaller?", a: "JPG, PNG and WebP compress the image, often 5–20× smaller than the raw size. The exact figure depends on the content and quality setting." },
       { q: "What colour depth should I pick?", a: "24-bit (RGB) for most photos, 32-bit (RGBA) when there's transparency, 8-bit for grayscale or indexed images." },
+      {
+        q: "What affects the real file size besides dimensions?",
+        a: "Format, compression level, colour depth and the content itself: flat graphics compress far better than noisy photos.",
+      },
+      {
+        q: "Why do I need the uncompressed size?",
+        a: "It is close to the memory an image takes when decoded, which matters for performance on phones even when the download is small.",
+      },
     ],
     useCases: ["Estimating storage and bandwidth", "Checking upload limits before exporting", "Comparing formats and resolutions", "Learning how image size works"],
     metaExtra: "Free image file size calculator — estimate a photo's file size from its dimensions and colour depth, with a JPEG guide.",
@@ -3624,6 +4000,14 @@ const imageFileSizeContent: Content = {
       { q: "Как посчитать вес изображения?", a: "Вес без сжатия = ширина × высота × глубина цвета (в байтах). Картинка 1920×1080 при 24 битах — это 1920 × 1080 × 3 ≈ 5,9 МБ без сжатия." },
       { q: "Почему реальный JPG намного меньше?", a: "JPG, PNG и WebP сжимают изображение, часто в 5–20 раз меньше raw. Точная цифра зависит от содержимого и качества." },
       { q: "Какую глубину цвета выбрать?", a: "24 бита (RGB) для большинства фото, 32 бита (RGBA) при прозрачности, 8 бит для оттенков серого или индексированных." },
+      {
+        q: "Что влияет на реальный вес кроме размеров?",
+        a: "Формат, степень сжатия, глубина цвета и само содержимое: плоская графика сжимается гораздо лучше шумных фотографий.",
+      },
+      {
+        q: "Зачем нужен размер без сжатия?",
+        a: "Он близок к объёму памяти, который занимает раскодированная картинка, и это важно для телефонов, даже если скачивается файл маленький.",
+      },
     ],
     useCases: ["Оценка хранения и трафика", "Проверка лимитов перед экспортом", "Сравнение форматов и разрешений", "Понимание веса изображений"],
     metaExtra: "Бесплатный калькулятор веса изображения — оценка веса файла по размерам и глубине цвета, с ориентиром JPEG.",
@@ -3640,6 +4024,14 @@ const aspectRatioContent: Content = {
       { q: "What is an aspect ratio?", a: "The proportional relationship between width and height, written width:height — for example 16:9, 4:3 or 1:1. Keeping it fixed stops an image from stretching." },
       { q: "How do I resize keeping the ratio?", a: "Enter your ratio, then a new width — the calculator returns the height that preserves it (new height = new width × ratio height ÷ ratio width)." },
       { q: "Is it free?", a: "Yes, completely free and runs in your browser." },
+      {
+        q: "How do I find the ratio of an image?",
+        a: "Divide the width and height by their greatest common divisor: 1920 × 1080 becomes 16:9. The calculator shows the simplified ratio for you.",
+      },
+      {
+        q: "What if my sizes do not reduce neatly?",
+        a: "Some sizes give an odd-looking ratio, for example after cropping. Keep the exact numbers if pixel accuracy matters, or crop to a standard ratio first.",
+      },
     ],
     useCases: ["Resizing images and thumbnails", "Video and screen resolutions", "Cropping to a target ratio", "Responsive design sizing"],
     metaExtra: "Free aspect ratio calculator — resize width and height while keeping the same ratio (16:9, 4:3, and any custom).",
@@ -3653,6 +4045,14 @@ const aspectRatioContent: Content = {
       { q: "Что такое соотношение сторон?", a: "Пропорция ширины к высоте, записывается ширина:высота — например 16:9, 4:3 или 1:1. Сохранение соотношения не даёт изображению растянуться." },
       { q: "Как изменить размер, сохранив пропорции?", a: "Введите соотношение, затем новую ширину — калькулятор вернёт высоту, сохраняющую пропорцию (новая высота = новая ширина × высота соотношения ÷ ширина соотношения)." },
       { q: "Это бесплатно?", a: "Да, полностью бесплатно и работает в браузере." },
+      {
+        q: "Как узнать соотношение сторон изображения?",
+        a: "Разделите ширину и высоту на их наибольший общий делитель: 1920 × 1080 даёт 16:9. Калькулятор показывает сокращённое отношение.",
+      },
+      {
+        q: "Что если размеры не сокращаются красиво?",
+        a: "Бывает странное отношение, например после обрезки. Если важна точность до пикселя, оставьте числа как есть или сначала обрежьте под стандартное соотношение.",
+      },
     ],
     useCases: ["Ресайз картинок и превью", "Разрешения видео и экранов", "Кадрирование под нужное соотношение", "Размеры в адаптивной вёрстке"],
     metaExtra: "Бесплатный калькулятор пропорций — меняйте ширину и высоту с сохранением соотношения (16:9, 4:3 и любое).",
@@ -3669,6 +4069,14 @@ const breakEvenContent: Content = {
       { q: "How do you calculate break-even?", a: "Break-even units = fixed costs ÷ (price − variable cost per unit). The bit in brackets is the contribution margin — what each sale adds toward covering your fixed costs." },
       { q: "What is the contribution margin?", a: "The price of one unit minus its variable cost. It's how much each sale contributes to fixed costs and, after break-even, to profit." },
       { q: "Why is there no break-even?", a: "If the price is at or below the variable cost per unit, every sale loses money, so you never break even. Raise the price or cut the variable cost." },
+      {
+        q: "Which costs are fixed and which are variable?",
+        a: "Fixed costs do not change with volume within a period, such as rent or subscriptions. Variable costs appear with each unit: materials, packaging, fees and delivery.",
+      },
+      {
+        q: "What does the break-even point not tell me?",
+        a: "It shows the volume where profit is zero, not whether that volume is realistic. Compare it with the demand you can expect and leave room for a lower price or higher costs.",
+      },
     ],
     useCases: ["Pricing a product or service", "Planning a launch or campaign", "Deciding a sales target", "Checking if a business idea works"],
     metaExtra: "Free break-even calculator with a chart — units and revenue to break even from fixed costs, price and variable cost.",
@@ -3682,6 +4090,14 @@ const breakEvenContent: Content = {
       { q: "Как посчитать точку безубыточности?", a: "Точка безубыточности (шт.) = постоянные затраты ÷ (цена − переменные затраты на единицу). В скобках — маржинальная прибыль: сколько каждая продажа добавляет на покрытие постоянных затрат." },
       { q: "Что такое маржинальная прибыль?", a: "Цена единицы минус её переменные затраты. Это сколько каждая продажа даёт на постоянные затраты, а после безубыточности — в прибыль." },
       { q: "Почему нет точки безубыточности?", a: "Если цена не выше переменных затрат на единицу, каждая продажа убыточна, и безубыточности не будет. Поднимите цену или снизьте переменные затраты." },
+      {
+        q: "Какие расходы постоянные, а какие переменные?",
+        a: "Постоянные в пределах периода не зависят от объёма: аренда, подписки. Переменные появляются с каждой единицей: материалы, упаковка, комиссии и доставка.",
+      },
+      {
+        q: "О чём не говорит точка безубыточности?",
+        a: "Она показывает объём, при котором прибыль равна нулю, но не то, реален ли этот объём. Сравните его с ожидаемым спросом и заложите запас на снижение цены и рост расходов.",
+      },
     ],
     useCases: ["Ценообразование товара или услуги", "Планирование запуска или акции", "Постановка цели по продажам", "Проверка бизнес-идеи"],
     metaExtra: "Бесплатный калькулятор безубыточности с графиком — штуки и выручка для выхода в ноль из постоянных, цены и переменных затрат.",
@@ -3698,6 +4114,14 @@ const pwdStrengthContent: Content = {
       { q: "What makes a password strong?", a: "Length and randomness, far more than symbols. Every extra character multiplies the possibilities; a long random password beats a short 'complex' one. Aim for 16+ characters." },
       { q: "How is the strength estimated?", a: "From entropy: the character-set size and the length give an estimate in bits of how unpredictable the password is. It's a guide — a real attacker's dictionaries and patterns can do better against invented passwords." },
       { q: "Is my password sent anywhere?", a: "No. Everything is computed locally in your browser; the password never leaves your device." },
+      {
+        q: "Why does a long password score higher than a short complex one?",
+        a: "Each extra character multiplies the number of possible combinations, so length usually adds more strength than swapping one letter for a symbol.",
+      },
+      {
+        q: "Is a high score a guarantee?",
+        a: "No. The estimate assumes random characters. A password that is long but made of names, dates or common phrases can be guessed far faster than shown.",
+      },
     ],
     useCases: ["Checking a password before using it", "Teaching good password habits", "Comparing two passwords", "Deciding if a password needs replacing"],
     metaExtra: "Free password strength checker — entropy, crack-time estimate and character sets, computed in your browser.",
@@ -3711,6 +4135,14 @@ const pwdStrengthContent: Content = {
       { q: "Что делает пароль надёжным?", a: "Длина и случайность — гораздо больше, чем символы. Каждый лишний символ умножает число вариантов; длинный случайный пароль лучше короткого «сложного». Цельтесь в 16+ символов." },
       { q: "Как оценивается надёжность?", a: "По энтропии: размер набора символов и длина дают оценку в битах, насколько пароль непредсказуем. Это ориентир — словари и шаблоны атакующего справятся лучше против придуманных паролей." },
       { q: "Мой пароль куда-то отправляется?", a: "Нет. Всё считается локально в браузере; пароль не покидает устройство." },
+      {
+        q: "Почему длинный пароль оценивается выше короткого сложного?",
+        a: "Каждый новый символ умножает число комбинаций, поэтому длина обычно даёт больше стойкости, чем замена буквы на знак.",
+      },
+      {
+        q: "Гарантирует ли высокая оценка защиту?",
+        a: "Нет. Оценка предполагает случайные символы. Длинный пароль из имён, дат или популярных фраз подбирается гораздо быстрее, чем показано.",
+      },
     ],
     useCases: ["Проверка пароля перед использованием", "Обучение хорошим привычкам", "Сравнение двух паролей", "Решение, пора ли менять пароль"],
     metaExtra: "Бесплатная проверка надёжности пароля — энтропия, оценка времени взлома и наборы символов, прямо в браузере.",
@@ -3727,6 +4159,14 @@ const jsonCsvContent: Content = {
       { q: "How do I convert JSON to CSV?", a: "Paste a JSON array of objects — each object becomes a row and the keys become the header columns. Nested values are kept as JSON text in the cell." },
       { q: "How do I convert CSV to JSON?", a: "Switch to CSV → JSON and paste your CSV with a header row; each row becomes an object keyed by the headers. Quoted fields with commas or newlines are handled." },
       { q: "Is my data uploaded?", a: "No. The conversion runs entirely in your browser; your data never leaves your device." },
+      {
+        q: "How are nested objects handled in CSV?",
+        a: "CSV is flat, so nested objects and arrays have no natural columns. Flatten the data first or expect them as JSON text inside a cell.",
+      },
+      {
+        q: "Why does Excel show Cyrillic as garbage?",
+        a: "Excel may guess the wrong encoding when you open a CSV directly. Import it through the data menu and choose UTF-8.",
+      },
     ],
     useCases: ["Exporting API data to a spreadsheet", "Importing a spreadsheet into code", "Quick data reshaping", "Cleaning up exports"],
     metaExtra: "Free JSON to CSV converter (and CSV to JSON) — reshape data in your browser, RFC 4180 quoting, one-click copy.",
@@ -3740,6 +4180,14 @@ const jsonCsvContent: Content = {
       { q: "Как конвертировать JSON в CSV?", a: "Вставьте массив JSON-объектов — каждый объект станет строкой, а ключи — колонками заголовка. Вложенные значения остаются как JSON-текст в ячейке." },
       { q: "Как конвертировать CSV в JSON?", a: "Переключитесь на CSV → JSON и вставьте CSV со строкой заголовков; каждая строка станет объектом с ключами из заголовков. Поля в кавычках с запятыми и переносами обрабатываются." },
       { q: "Мои данные загружаются?", a: "Нет. Конвертация полностью в браузере; данные не покидают устройство." },
+      {
+        q: "Как обрабатываются вложенные объекты в CSV?",
+        a: "CSV плоский, поэтому для вложенных объектов и массивов нет естественных колонок. Сначала разверните данные или ожидайте их в ячейке в виде JSON.",
+      },
+      {
+        q: "Почему Excel показывает кириллицу кракозябрами?",
+        a: "При прямом открытии CSV Excel может неверно определить кодировку. Импортируйте файл через меню данных и выберите UTF-8.",
+      },
     ],
     useCases: ["Экспорт данных API в таблицу", "Импорт таблицы в код", "Быстрое переформатирование данных", "Чистка экспортов"],
     metaExtra: "Бесплатный конвертер JSON в CSV (и CSV в JSON) — переформатирование данных в браузере, кавычки RFC 4180, копирование в клик.",
@@ -3757,6 +4205,10 @@ const wifiQrContent: Content = {
       { q: "Which security type should I choose?", a: "Almost all modern routers use WPA (this also covers WPA2 and WPA3). Choose WEP only for very old networks, or “No password” for an open network." },
       { q: "Is my Wi-Fi password safe?", a: "Yes. The QR code is generated entirely in your browser and your network name and password are never sent anywhere." },
       { q: "Can I use this for a hidden network?", a: "Yes — tick “Hidden network” and the code will include the flag phones need to find and join a non-broadcast SSID." },
+      {
+        q: "What if the QR code does not connect?",
+        a: "Check the network name and password exactly, including capitals, and that the security type matches the router. Special characters are common causes of typos.",
+      },
     ],
     useCases: ["A scannable Wi-Fi card for guests at home", "Café, salon or office guest Wi-Fi on a poster", "Airbnb or rental welcome sheet", "Event or meeting-room network access"],
     metaExtra: "Free Wi-Fi QR code generator — let guests scan to connect, no typing. WPA/WPA2/WPA3, hidden networks, PNG/SVG download, all in your browser.",
@@ -3771,6 +4223,10 @@ const wifiQrContent: Content = {
       { q: "Какой тип защиты выбрать?", a: "Почти все современные роутеры используют WPA (это покрывает и WPA2, и WPA3). WEP выбирайте только для очень старых сетей, а «Без пароля» — для открытой сети." },
       { q: "Безопасен ли мой пароль от Wi-Fi?", a: "Да. QR-код генерируется полностью в браузере, имя сети и пароль никуда не отправляются." },
       { q: "Можно ли использовать для скрытой сети?", a: "Да — отметьте «Скрытая сеть», и код будет содержать флаг, который нужен телефонам, чтобы найти и подключиться к сети со скрытым SSID." },
+      {
+        q: "Что если по QR не подключается?",
+        a: "Проверьте имя сети и пароль с учётом регистра и совпадает ли тип защиты с настройками роутера. Частая причина — опечатка в спецсимволах.",
+      },
     ],
     useCases: ["Карточка Wi-Fi для гостей дома", "Гостевой Wi-Fi кафе, салона или офиса на постере", "Лист-приветствие для Airbnb или аренды", "Доступ к сети на мероприятии или в переговорной"],
     metaExtra: "Бесплатный генератор Wi-Fi QR-кода — гости сканируют и подключаются без ввода. WPA/WPA2/WPA3, скрытые сети, скачивание PNG/SVG, всё в браузере.",
@@ -3788,6 +4244,10 @@ const marginVatContent: Content = {
       { q: "How do I remove VAT from a price?", a: "Divide by 1 plus the rate. At 20%, the ex-VAT amount is price ÷ 1.20; at 12% it's price ÷ 1.12. This tool does it for both the cost and the price automatically." },
       { q: "What does 'VAT payable' mean here?", a: "It's the VAT on the value you added — the VAT charged on the sale minus the VAT you already paid on the cost. That's the amount that goes to the tax office." },
       { q: "My prices don't include VAT — can I still use this?", a: "Yes. Untick “Prices include VAT” and the cost and price are treated as net figures; the tool then shows the VAT that would be added on top." },
+      {
+        q: "How do I compare margins across different VAT rates?",
+        a: "Remove VAT from both the price and the cost first, then compute the margin on the net figures. That way goods with different rates are compared on the same basis.",
+      },
     ],
     useCases: ["Pricing goods that are quoted VAT-inclusive", "Checking whether a marketplace price is actually profitable", "Explaining to a client why the margin isn't the markup", "Setting a price to hit a target margin"],
     metaExtra: "Free margin-with-VAT calculator — the real profit margin when prices include VAT, with markup, ex-VAT amounts and VAT payable. Runs in your browser.",
@@ -3802,6 +4262,10 @@ const marginVatContent: Content = {
       { q: "Как вычесть НДС из цены?", a: "Разделите на единицу плюс ставка. При 20% сумма без НДС = цена ÷ 1,20; при 12% = цена ÷ 1,12. Инструмент делает это и для себестоимости, и для цены автоматически." },
       { q: "Что здесь значит «НДС к уплате»?", a: "Это НДС с добавленной стоимости — НДС, начисленный с продажи, минус НДС, уже уплаченный в себестоимости. Именно эта сумма идёт в налоговую." },
       { q: "Мои цены без НДС — можно ли пользоваться?", a: "Да. Снимите галочку «Цены с НДС», и себестоимость с ценой берутся как суммы без НДС; тогда инструмент покажет НДС, который добавится сверху." },
+      {
+        q: "Как сравнивать маржу при разных ставках НДС?",
+        a: "Сначала уберите НДС и из цены, и из себестоимости, затем считайте маржу по суммам без НДС. Так товары с разными ставками сравниваются одинаково.",
+      },
     ],
     useCases: ["Ценообразование товаров с ценами, указанными с НДС", "Проверка, прибыльна ли цена на маркетплейсе", "Объяснить клиенту, почему маржа — не наценка", "Подбор цены под целевую маржу"],
     metaExtra: "Бесплатный калькулятор маржи с НДС — настоящая маржа, когда цены с НДС: наценка, суммы без НДС и НДС к уплате. Работает в браузере.",
@@ -3819,6 +4283,10 @@ const mpPayoutContent: Content = {
       { q: "Is the payout my profit?", a: "No. The payout is what the marketplace pays you before your own cost of goods, advertising and tax. To see actual profit per unit, use the marketplace unit economics calculator." },
       { q: "Which commission percentage should I enter?", a: "Use the current commission for your specific category from your seller dashboard — rates vary widely by category and change over time." },
       { q: "Does this cover Ozon, Wildberries and Yandex Market?", a: "Yes. The maths is the same everywhere — enter that platform's commission and logistics for your category and you'll get its payout and take rate." },
+      {
+        q: "Why is the payout different from what the marketplace report shows?",
+        a: "The calculator uses the commission and per-order costs you enter. Real reports can also include storage, returns, promotions, penalties and payment fees, so compare line by line with your report.",
+      },
     ],
     useCases: ["Comparing payout across marketplaces", "Checking a category's take rate before listing", "Sanity-checking a payout report", "Deciding whether a platform is worth it"],
     metaExtra: "Free marketplace payout calculator — commission, fees and your real payout with the effective take rate. For Ozon, Wildberries, Yandex Market and more.",
@@ -3833,6 +4301,10 @@ const mpPayoutContent: Content = {
       { q: "Выплата — это моя прибыль?", a: "Нет. Выплата — это то, что маркетплейс переводит вам до вашей себестоимости, рекламы и налога. Чтобы увидеть реальную прибыль с единицы, используйте калькулятор юнит-экономики маркетплейса." },
       { q: "Какой процент комиссии вводить?", a: "Возьмите актуальную комиссию для вашей конкретной категории из кабинета продавца — ставки сильно зависят от категории и меняются со временем." },
       { q: "Подходит ли для Ozon, Wildberries и Яндекс Маркета?", a: "Да. Математика везде одинаковая — введите комиссию и логистику этой площадки для вашей категории и получите её выплату и удержание." },
+      {
+        q: "Почему выплата отличается от отчёта маркетплейса?",
+        a: "Калькулятор берёт введённые вами комиссию и расходы на заказ. В реальном отчёте могут быть ещё хранение, возвраты, акции, штрафы и плата за приём платежей, поэтому сверяйте по строкам.",
+      },
     ],
     useCases: ["Сравнение выплаты по маркетплейсам", "Проверка удержания категории до листинга", "Сверка отчёта о выплате", "Решение, стоит ли выходить на площадку"],
     metaExtra: "Бесплатный калькулятор выплаты маркетплейса — комиссия, сборы и реальная выплата с эффективным удержанием. Для Ozon, Wildberries, Яндекс Маркета и других.",
@@ -3850,6 +4322,10 @@ const mpPriceContent: Content = {
       { q: "Why does it say the margin isn't reachable?", a: "If the commission plus your target margin add up to 100% or more, there is no finite price that leaves that margin — every extra ruble of price is eaten by the commission and the margin you're demanding. Lower one of them." },
       { q: "Which commission should I enter?", a: "Use the current commission for your category from the marketplace's seller dashboard — rates vary by category and change over time." },
       { q: "Does this include ads and tax?", a: "No — it prices for commission and logistics. To factor in advertising, packaging and tax, model the result in the unit economics calculator." },
+      {
+        q: "Should I round the price the calculator gives?",
+        a: "You can round up to a price your buyers are used to. Rounding down lowers the margin below your target, so recheck the result in the payout calculator if you do.",
+      },
     ],
     useCases: ["Setting a launch price on a marketplace", "Repricing to protect a target margin", "Checking if a category can hit your margin at all", "Planning a discount floor"],
     metaExtra: "Free marketplace price calculator — the sell price that hits your target margin after commission and logistics. For Ozon, Wildberries, Yandex Market and more.",
@@ -3864,6 +4340,10 @@ const mpPriceContent: Content = {
       { q: "Почему пишет, что маржа недостижима?", a: "Если комиссия плюс целевая маржа дают 100% и больше, конечной цены с такой маржой не существует — каждый лишний рубль цены съедают комиссия и требуемая маржа. Снизьте что-то одно." },
       { q: "Какую комиссию вводить?", a: "Возьмите актуальную комиссию для вашей категории из кабинета продавца — ставки зависят от категории и меняются со временем." },
       { q: "Учтены ли реклама и налог?", a: "Нет — цена считается под комиссию и логистику. Чтобы заложить рекламу, упаковку и налог, прогоните результат через калькулятор юнит-экономики." },
+      {
+        q: "Округлять ли цену из калькулятора?",
+        a: "Можно округлить вверх до привычной покупателям цены. Округление вниз опускает маржу ниже цели, поэтому в этом случае перепроверьте результат калькулятором выплаты.",
+      },
     ],
     useCases: ["Стартовая цена при выходе на маркетплейс", "Переоценка под защиту целевой маржи", "Проверка, тянет ли категория вашу маржу вообще", "Планирование нижней границы скидки"],
     metaExtra: "Калькулятор цены для Wildberries, Ozon и Яндекс Маркета: по себестоимости, комиссии, логистике и марже. Какую цену ставить. Бесплатно.",
@@ -3881,6 +4361,10 @@ const mpCommContent: Content = {
       { q: "Why are there no Ozon and Wildberries percentages?", a: "On 10 December 2026 the official Ozon page redirected endlessly and the Wildberries page refused automated access. We publish only figures we have read on the official page, so those two blocks only link to it." },
       { q: "Which Yandex Market fees are shown?", a: "Payment acceptance by payout schedule (1.6%, 2.3%, 2.8%, 3.3%), 0.12 ₽ per distinct SKU, delivery to the buyer at 5% of the price up to 1000 ₽, and the 42% special tariff for items up to 300 ₽ and 5 l valid until the end of 2026. Source: the official Yandex Market rates pages, read 10 December 2026." },
       { q: "How do I turn a commission into profit?", a: "Put the rate into the marketplace payout, price or unit-economics calculators. They add logistics, storage and your cost of goods to show the real profit per order." },
+      {
+        q: "Why do commissions differ between categories?",
+        a: "Marketplaces set rates per product type and sometimes by sales model, so the same price can give a different payout. Take the rate for your exact item from the official page or your seller account.",
+      },
     ],
     useCases: ["Finding the right official tariff page quickly", "Checking Yandex Market payment and delivery fees", "Setting a price that survives the commission", "Sanity-checking a payout report"],
     metaExtra: "Official tariff pages of Ozon, Wildberries and Yandex Market sellers, plus verified Yandex Market fees with the check date.",
@@ -3895,6 +4379,10 @@ const mpCommContent: Content = {
       { q: "Почему нет процентов Ozon и Wildberries?", a: "10.12.2026 официальная страница Ozon бесконечно перенаправляла, а Wildberries отказал автоматическому доступу. Мы публикуем только цифры, прочитанные на официальной странице, поэтому в этих двух блоках только ссылка." },
       { q: "Какие комиссии Яндекс Маркета показаны?", a: "Приём платежа по графику выплат (1,6%, 2,3%, 2,8%, 3,3%), 0,12 ₽ за каждый уникальный SKU, доставка покупателю 5% от цены, не более 1000 ₽, и специальный тариф 42% для товаров до 300 ₽ и до 5 л, действует до конца 2026 года. Источник: официальные страницы тарифов Яндекс Маркета, прочитано 10.12.2026." },
       { q: "Как из комиссии получить прибыль?", a: "Подставьте ставку в калькуляторы выплаты, цены или юнит-экономики: они добавят логистику, хранение и себестоимость и покажут реальную прибыль с заказа." },
+      {
+        q: "Почему комиссии различаются по категориям?",
+        a: "Маркетплейсы назначают ставки по типу товара, а иногда и по модели продаж, поэтому при одной цене выплата разная. Берите ставку для своего товара на официальной странице или в кабинете продавца.",
+      },
     ],
     useCases: ["Быстро найти нужную официальную страницу тарифов", "Проверить приём платежа и доставку Яндекс Маркета", "Поставить цену, которая переживёт комиссию", "Сверить отчёт о выплате"],
     metaExtra: "Официальные страницы тарифов Ozon, Wildberries и Яндекс Маркета и проверенные комиссии Яндекс Маркета с датой проверки.",
@@ -3912,6 +4400,10 @@ const jsonTypesContent: Content = {
       { q: "Does it know int vs float in Go?", a: "Yes — a whole number becomes `int` and a decimal becomes `float64`. If an array mixes both, it uses `float64`." },
       { q: "What about null values?", a: "A null becomes `null` in TypeScript and `interface{}` in Go, since the real type can't be inferred from null alone." },
       { q: "Is my JSON uploaded?", a: "No. The types are generated entirely in your browser; your data never leaves your device." },
+      {
+        q: "Should I edit the generated types?",
+        a: "Yes. The types come from your sample, so check optional fields, union values and number types against the real API before using them in production.",
+      },
     ],
     useCases: ["Typing an API response", "Scaffolding a Go struct from a payload", "Turning a config sample into types", "Sharing a data shape with your team"],
     metaExtra: "Free JSON to TypeScript and Go converter — generate typed interfaces or structs from a JSON sample in your browser, with optional fields and json tags.",
@@ -3926,6 +4418,10 @@ const jsonTypesContent: Content = {
       { q: "Различает ли int и float в Go?", a: "Да — целое число становится `int`, дробное — `float64`. Если в массиве смешаны оба, используется `float64`." },
       { q: "А значения null?", a: "null становится `null` в TypeScript и `interface{}` в Go, потому что по одному null реальный тип определить нельзя." },
       { q: "Мой JSON загружается?", a: "Нет. Типы генерируются полностью в браузере; данные не покидают устройство." },
+      {
+        q: "Нужно ли править сгенерированные типы?",
+        a: "Да. Типы строятся по вашему образцу, поэтому перед продакшеном сверьте необязательные поля, объединения и числовые типы с настоящим API.",
+      },
     ],
     useCases: ["Типизация ответа API", "Заготовка Go-структуры из payload", "Превратить пример конфига в типы", "Поделиться формой данных с командой"],
     metaExtra: "Бесплатный конвертер JSON в TypeScript и Go — интерфейсы или структуры из примера JSON прямо в браузере, с необязательными полями и json-тегами.",
@@ -3943,6 +4439,10 @@ const yamlJsonContent: Content = {
       { q: "How do I convert JSON to YAML?", a: "Switch to JSON → YAML and paste valid JSON; you get clean, indented YAML back." },
       { q: "Which YAML version is supported?", a: "It uses a standard YAML 1.2 parser, so common config files (maps, sequences, scalars, nesting) convert as expected." },
       { q: "Is my data uploaded?", a: "No. The conversion runs entirely in your browser; your data never leaves your device." },
+      {
+        q: "Why does my YAML fail to parse?",
+        a: "YAML is indentation-sensitive: use spaces, not tabs, keep levels consistent and quote strings that contain a colon followed by a space.",
+      },
     ],
     useCases: ["Turning a config file into JSON", "Converting an API payload to YAML", "Reading a Docker or CI YAML as JSON", "Quick format switching"],
     metaExtra: "Free YAML to JSON converter (and JSON to YAML) — standard YAML 1.2, pretty output, one-click copy, all in your browser.",
@@ -3957,6 +4457,10 @@ const yamlJsonContent: Content = {
       { q: "Как конвертировать JSON в YAML?", a: "Переключитесь на JSON → YAML и вставьте корректный JSON — получите чистый YAML с отступами." },
       { q: "Какая версия YAML поддерживается?", a: "Используется стандартный парсер YAML 1.2, поэтому обычные конфиги (словари, списки, скаляры, вложенность) конвертируются как ожидается." },
       { q: "Мои данные загружаются?", a: "Нет. Конвертация полностью в браузере; данные не покидают устройство." },
+      {
+        q: "Почему YAML не разбирается?",
+        a: "YAML чувствителен к отступам: используйте пробелы, а не табы, держите уровни одинаковыми и берите в кавычки строки с двоеточием и пробелом.",
+      },
     ],
     useCases: ["Превратить конфиг в JSON", "Конвертировать payload API в YAML", "Прочитать Docker- или CI-YAML как JSON", "Быстрая смена формата"],
     metaExtra: "Бесплатный конвертер YAML в JSON (и JSON в YAML) — стандарт YAML 1.2, аккуратный вывод, копирование в клик, всё в браузере.",
@@ -3974,6 +4478,10 @@ const mdPreviewContent: Content = {
       { q: "Can I get the HTML, not just the preview?", a: "Yes. Switch to the HTML tab to see the generated source and copy it with one click." },
       { q: "Is it safe to preview arbitrary Markdown?", a: "The preview renders inside a sandboxed frame with scripts disabled, so embedded HTML or scripts can't affect this page." },
       { q: "Is my text uploaded?", a: "No. The conversion runs entirely in your browser; your Markdown never leaves your device." },
+      {
+        q: "Why do my line breaks disappear?",
+        a: "In Markdown a single newline joins lines into one paragraph. Leave a blank line for a new paragraph, or end a line with two spaces to force a break.",
+      },
     ],
     useCases: ["Previewing a README before committing", "Converting notes to HTML", "Checking how Markdown renders", "Grabbing clean HTML for an email or CMS"],
     metaExtra: "Free Markdown to HTML preview — live render as you type and copy the generated HTML, all in your browser with a safe sandboxed preview.",
@@ -3988,6 +4496,10 @@ const mdPreviewContent: Content = {
       { q: "Можно получить HTML, а не только превью?", a: "Да. Переключитесь на вкладку HTML, чтобы увидеть исходник и скопировать его в один клик." },
       { q: "Безопасно ли превью произвольного Markdown?", a: "Превью рендерится в песочном фрейме с отключёнными скриптами, поэтому встроенный HTML или скрипты не влияют на эту страницу." },
       { q: "Мой текст загружается?", a: "Нет. Конвертация полностью в браузере; ваш Markdown не покидает устройство." },
+      {
+        q: "Почему пропадают переносы строк?",
+        a: "В Markdown один перенос склеивает строки в абзац. Для нового абзаца оставьте пустую строку, а для принудительного переноса поставьте два пробела в конце строки.",
+      },
     ],
     useCases: ["Превью README перед коммитом", "Конвертация заметок в HTML", "Проверить, как отрендерится Markdown", "Забрать чистый HTML для письма или CMS"],
     metaExtra: "Бесплатное Markdown → HTML превью — живой рендер по мере набора и копирование готового HTML, всё в браузере с безопасным песочным превью.",
@@ -4005,6 +4517,10 @@ const imgBase64Content: Content = {
       { q: "When should I inline an image?", a: "Small icons and sprites are good candidates — inlining saves a request. Base64 is about 33% larger than the file, so it's not worth it for big images." },
       { q: "Which formats work?", a: "Any raster or vector image your browser reads — PNG, JPG, SVG, GIF, WebP and more." },
       { q: "Is my image uploaded?", a: "No. The file is read locally with your browser's FileReader; it never leaves your device." },
+      {
+        q: "Why is the Base64 version bigger than the file?",
+        a: "Base64 turns 3 bytes into 4 characters, so it adds about a third. It also cannot be cached separately from the page, so keep inlining for small icons.",
+      },
     ],
     useCases: ["Inlining an icon into CSS", "Embedding a logo in an HTML email", "Avoiding an extra image request", "Pasting an image into a data file"],
     metaExtra: "Free image to Base64 converter — turn PNG, JPG, SVG or WebP into a data URI for CSS or HTML, right in your browser. Nothing uploaded.",
@@ -4019,6 +4535,10 @@ const imgBase64Content: Content = {
       { q: "Когда стоит встраивать картинку?", a: "Мелкие иконки и спрайты — хорошие кандидаты: встраивание экономит запрос. Base64 примерно на 33% больше файла, так что для крупных картинок невыгодно." },
       { q: "Какие форматы подходят?", a: "Любая растровая или векторная картинка, которую читает браузер — PNG, JPG, SVG, GIF, WebP и другие." },
       { q: "Моя картинка загружается?", a: "Нет. Файл читается локально через FileReader браузера; он не покидает устройство." },
+      {
+        q: "Почему Base64 больше файла?",
+        a: "Base64 превращает 3 байта в 4 символа, добавляя около трети. К тому же такая картинка не кэшируется отдельно от страницы, поэтому встраивайте только небольшие иконки.",
+      },
     ],
     useCases: ["Встроить иконку в CSS", "Вставить логотип в HTML-письмо", "Избежать лишнего запроса за картинкой", "Вставить картинку в файл данных"],
     metaExtra: "Бесплатный конвертер картинки в Base64 — PNG, JPG, SVG или WebP в data-URI для CSS или HTML, прямо в браузере. Ничего не загружается.",
@@ -4036,6 +4556,10 @@ const sqlFormatterContent: Content = {
       { q: "Does it change what my query does?", a: "No. It only reformats whitespace, indentation and keyword case — the query logic and identifiers are left exactly as written." },
       { q: "Can I keep my keyword casing?", a: "Yes. Choose UPPER, lower or Preserve. Preserve leaves SELECT/select exactly as you typed it." },
       { q: "Is my SQL uploaded?", a: "No. Formatting runs entirely in your browser; your SQL never leaves your device." },
+      {
+        q: "Is formatted SQL safe to run?",
+        a: "Formatting changes whitespace and keyword case, not logic, but it does not check the query. Review destructive statements and test on a copy before running them.",
+      },
     ],
     useCases: ["Cleaning up a query copied from code", "Making a one-line query readable", "Standardising SQL before a code review", "Formatting generated or ORM SQL"],
     metaExtra: "Free SQL formatter and beautifier — clean, indent and case SQL for PostgreSQL, MySQL, T-SQL, Oracle, BigQuery and more, right in your browser.",
@@ -4050,6 +4574,10 @@ const sqlFormatterContent: Content = {
       { q: "Меняется ли при этом сам запрос?", a: "Нет. Меняются только пробелы, отступы и регистр ключевых слов — логика запроса и идентификаторы остаются как есть." },
       { q: "Можно оставить свой регистр ключевых слов?", a: "Да. Выберите ВЕРХНИЙ, нижний или «Как есть». «Как есть» сохраняет SELECT/select ровно так, как вы ввели." },
       { q: "Мой SQL загружается?", a: "Нет. Форматирование полностью в браузере; ваш SQL не покидает устройство." },
+      {
+        q: "Безопасно ли запускать отформатированный SQL?",
+        a: "Форматирование меняет пробелы и регистр ключевых слов, а не логику, но запрос оно не проверяет. Разрушающие операции просматривайте и проверяйте на копии.",
+      },
     ],
     useCases: ["Привести в порядок запрос из кода", "Сделать однострочный запрос читаемым", "Стандартизировать SQL перед код-ревью", "Отформатировать сгенерированный или ORM-SQL"],
     metaExtra: "Бесплатный форматтер и бьютифайер SQL — чистит, расставляет отступы и регистр для PostgreSQL, MySQL, T-SQL, Oracle, BigQuery и других, прямо в браузере.",
@@ -4135,6 +4663,10 @@ const webpConverterContent: Content = {
       { q: "Does quality affect PNG?", a: "No. PNG is lossless, so the quality slider only applies to WebP and JPEG. For PNG the tool re-encodes without a quality setting." },
       { q: "Will it make my image larger?", a: "Sometimes — re-encoding an already-optimised or tiny image can add a few bytes. The tool shows the size change so you can tell, and you can lower the quality or keep the original." },
       { q: "Is my image uploaded?", a: "No. The conversion runs on a canvas in your browser with your own file; it never leaves your device." },
+      {
+        q: "Will the transparency survive the conversion?",
+        a: "PNG and WebP keep transparency. JPEG has no transparency, so transparent areas are filled when you convert to it.",
+      },
     ],
     useCases: ["Shrinking an image for a faster website", "Converting a PNG screenshot to WebP", "Making a JPEG smaller before emailing it", "Getting a WebP version without a desktop app"],
     metaExtra: "Free image to WebP converter and compressor — convert to WebP, JPEG or PNG with a quality slider and live size preview, all in your browser.",
@@ -4149,6 +4681,10 @@ const webpConverterContent: Content = {
       { q: "Влияет ли качество на PNG?", a: "Нет. PNG без потерь, поэтому слайдер качества работает только для WebP и JPEG. Для PNG инструмент перекодирует без настройки качества." },
       { q: "Может ли картинка стать больше?", a: "Иногда — перекодирование уже оптимизированного или крошечного изображения может добавить пару байт. Инструмент показывает изменение размера, так что видно; можно снизить качество или оставить оригинал." },
       { q: "Моя картинка загружается?", a: "Нет. Конвертация идёт на canvas в вашем браузере с вашим же файлом; он не покидает устройство." },
+      {
+        q: "Сохранится ли прозрачность?",
+        a: "PNG и WebP сохраняют прозрачность. В JPEG её нет, поэтому при конвертации прозрачные области заливаются цветом.",
+      },
     ],
     useCases: ["Уменьшить картинку для быстрого сайта", "Перевести PNG-скриншот в WebP", "Сжать JPEG перед отправкой по почте", "Получить WebP без десктоп-программы"],
     metaExtra: "Бесплатный конвертер картинок в WebP и сжатие — конвертация в WebP, JPEG или PNG со слайдером качества и живым размером, всё в браузере.",
