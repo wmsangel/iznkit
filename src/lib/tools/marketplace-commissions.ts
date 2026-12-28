@@ -27,7 +27,7 @@ export interface MarketplaceCommission {
   note: Bi;
 }
 
-export const COMMISSION_UPDATED = "2026-12-10";
+export const COMMISSION_UPDATED = "2026-12-28";
 
 const H = {
   cat: { en: "Item", ru: "Позиция" },
@@ -64,14 +64,14 @@ export const MARKETPLACE_COMMISSIONS: MarketplaceCommission[] = [
     },
     rows: [],
     note: {
-      en: "The official page refused automated access on 10 December 2026 (HTTP 418), so no Wildberries percentages are shown. Look up your item type on the official page or in the seller account.",
-      ru: "10.12.2026 официальная страница отказала автоматическому доступу (HTTP 418), поэтому процентов Wildberries здесь нет. Свой предмет смотрите на официальной странице или в кабинете продавца.",
+      en: "The official page refused automated access on 10 December 2026 (HTTP 418), so no Wildberries percentages are shown. Look up your item type on the official page or in the seller account (the page asks you to sign in to the seller account).",
+      ru: "10.12.2026 официальная страница отказала автоматическому доступу (HTTP 418), поэтому процентов Wildberries здесь нет. Свой предмет смотрите на официальной странице или в кабинете продавца (страница просит войти в кабинет).",
     },
   },
   {
     id: "yandex-market",
     name: "Yandex Market",
-    asOf: { en: "checked 10 Dec 2026", ru: "проверено 10.12.2026" },
+    asOf: { en: "checked 28 Dec 2026", ru: "проверено 28.12.2026" },
     officialUrl: "https://yandex.ru/support/marketplace/ru/introduction/rates",
     headers: H,
     structure: {
@@ -85,11 +85,12 @@ export const MARKETPLACE_COMMISSIONS: MarketplaceCommission[] = [
       { cat: { en: "Payment acceptance (daily payout)", ru: "Приём платежа: ежедневная выплата" }, rate: "3.3%" },
       { cat: { en: "Payment handling per distinct SKU in an order", ru: "Обработка платежа за каждый уникальный SKU в заказе" }, rate: "0.12 ₽" },
       { cat: { en: "Delivery to the buyer (FBY and FBS)", ru: "Доставка покупателю (FBY и FBS)" }, rate: "5%, max 1000 ₽" },
-      { cat: { en: "Special tariff: price up to 300 ₽ and volume up to 5 l (until end of 2026)", ru: "Специальный тариф: цена до 300 ₽ и объём до 5 л (до конца 2026 года)" }, rate: "42%" },
+      { cat: { en: "Special tariff: price up to 300 ₽ and volume up to 5 l (until 16 January 2027)", ru: "Специальный тариф: цена до 300 ₽ и объём до 5 л (до 16 января 2027 года)" }, rate: "42%" },
+      { cat: { en: "Low-price tariff: price up to 500 ₽ and volume up to 15 l, 16 January – 31 March 2027 (FBS / FBY)", ru: "Тариф для недорогих товаров: цена до 500 ₽ и объём до 15 л, с 16 января по 31 марта 2027 года (FBS / FBY)" }, rate: "42% / 38%" },
     ],
     note: {
-      en: "Placement rates by category are in the table on the official placement page; we do not copy it here. Sources: yandex.ru/support/marketplace/ru/introduction/rates (acquiring, FBS and FBY pages), read 10 December 2026.",
-      ru: "Ставки размещения по категориям — в таблице на официальной странице размещения, мы их не копируем. Источники: yandex.ru/support/marketplace/ru/introduction/rates (страницы приёма платежа, FBS и FBY), прочитано 10.12.2026.",
+      en: "Placement rates by category are in the table on the official placement page; we do not copy it here. Sources: yandex.ru/support/marketplace/ru/introduction/rates (acquiring, FBS and FBY pages), read 28 December 2026.",
+      ru: "Ставки размещения по категориям — в таблице на официальной странице размещения, мы их не копируем. Источники: yandex.ru/support/marketplace/ru/introduction/rates (страницы приёма платежа, FBS и FBY), прочитано 28.12.2026.",
     },
   },
 ];
