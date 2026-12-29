@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { track } from "@/lib/analytics";
 import { COMMISSION_PRESETS, OZON_TARIFF_URL, type PresetId } from "@/lib/tools/marketplace-math";
@@ -39,8 +40,9 @@ export function MarketplacePreset({
   onPick: (pct: number) => void;
 }) {
   const t = TEXT[locale];
-  // The choice follows the number: an edited commission is the seller's own rate.
-  const preset = COMMISSION_PRESETS.find((p) => p.pct === commissionPct);
+  const [picked, setPicked] = useState<PresetId | null>(null);
+  // Only an explicit choice counts, and editing the number turns it back into the seller's own rate.
+  const preset = COMMISSION_PRESETS.find((p) => p.id === picked && p.pct === commissionPct);
   const outside = preset && Number.isFinite(price) && (price < preset.min || price > preset.max);
 
   return (
@@ -51,6 +53,7 @@ export function MarketplacePreset({
         value={preset?.id ?? "manual"}
         onChange={(e) => {
           const p = COMMISSION_PRESETS.find((x) => x.id === (e.target.value as PresetId));
+          setPicked(p?.id ?? null);
           if (!p) return;
           onPick(p.pct);
           track("tool_use", { tool, action: "preset" });
