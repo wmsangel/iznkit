@@ -65,8 +65,8 @@ export const sections: SectionDef[] = [
         affiliate: "pdf-tools",
         title: { en: "Счёт-фактура (RU VAT invoice)", ru: "Генератор счёта-фактуры" },
         blurb: {
-          en: "A Russian счёт-фактура PDF in the official 1137 format.",
-          ru: "Счёт-фактура в PDF по официальной форме 1137.",
+          en: "A Russian счёт-фактура PDF following the Decree 1137 layout.",
+          ru: "Счёт-фактура в PDF по форме постановления № 1137.",
         },
       },
       {

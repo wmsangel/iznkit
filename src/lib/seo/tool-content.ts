@@ -4658,7 +4658,7 @@ const schetFakturaContent: Content = {
       { q: "What is a счёт-фактура?", a: "It's the Russian VAT invoice — the tax document a VAT payer issues so the buyer can claim an input-VAT deduction. Its form and mandatory fields are set by Постановление 1137 and article 169 of the Tax Code." },
       { q: "Which fields does it fill?", a: "Seller and buyer (name, address, ИНН/КПП), consignor and consignee, payment document, currency, and the line-item table with unit, quantity, ex-VAT price, VAT rate and amount, country of origin and customs declaration / РНПТ." },
       { q: "What about traceability columns 12–14?", a: "Those apply only to traceable goods and are filled separately. The generator produces columns 1–11, leaves out 1б and 12–14, and notes this on the document." },
-      { q: "Is it legally exact?", a: "It follows the official layout, but the form is amended periodically. Treat the output as a template to check against the current редакция before you issue it — this is not tax advice." },
+      { q: "Is it legally exact?", a: "It follows the Decree 1137 layout, but the form is amended periodically. Treat the output as a template to check against the current редакция before you issue it — this is not tax advice." },
       { q: "Is my data uploaded or stored?", a: "The data is sent once to render the PDF and is not stored. Your draft is kept only in your browser's local storage." },
     ],
     sources: {
