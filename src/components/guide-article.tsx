@@ -150,6 +150,22 @@ export function GuideArticle({
       ) : null}
 
       {/* FAQ */}
+      {body.sources ? (
+        <div className="mt-10 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-sm">
+          <h2 className="text-base font-semibold">{body.sources.title}</h2>
+          <p className="mt-1 text-[var(--muted)]">{body.sources.checked}</p>
+          <ul className="mt-2 list-disc pl-5 space-y-1">
+            {body.sources.links.map((l) => (
+              <li key={l.url}>
+                <a href={l.url} target="_blank" rel="noopener nofollow" className="underline text-[var(--muted)]">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       {body.faq.length ? (
         <div className="mt-12">
           <h2 className="text-xl font-semibold tracking-tight">{faqLabel}</h2>

@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { DOC_GUIDES } from "@/lib/guides-docs";
 
 export interface GuideBody {
   title: string;
@@ -11,6 +12,8 @@ export interface GuideBody {
   faq: { q: string; a: string }[];
   /** call-to-action label linking to the related tool */
   cta: string;
+  /** official pages behind the legal points, with the date they were opened */
+  sources?: { title: string; checked: string; links: { label: string; url: string }[] };
 }
 
 export interface Guide {
@@ -3627,6 +3630,7 @@ const ndaForContractorsGuide: Guide = {
 };
 
 export const GUIDES: Guide[] = [
+  ...DOC_GUIDES,
   invoiceGuide,
   purchaseOrderGuide,
   changeOrderGuide,
@@ -3668,6 +3672,16 @@ export function getGuideForTool(toolSlug: string): Guide | undefined {
  * the current-locale title. Keep 2–3 per guide, same cluster.
  */
 const RELATED: Record<string, string[]> = {
+  "how-to-write-a-receipt": ["how-to-make-an-invoice", "how-to-write-a-quote"],
+  "what-is-a-delivery-note": ["how-to-write-a-purchase-order", "torg-12-how-to-fill-in", "how-to-make-an-invoice"],
+  "how-to-fill-in-a-timesheet": ["how-to-set-your-hourly-rate", "how-to-make-an-invoice"],
+  "how-to-make-a-gift-certificate": ["how-to-write-a-receipt", "how-to-make-an-invoice"],
+  "how-to-write-a-statement-of-work": ["how-to-write-a-change-order", "what-is-progress-invoicing", "how-to-write-a-quote"],
+  "what-is-progress-invoicing": ["how-to-write-a-statement-of-work", "how-to-write-a-change-order", "how-to-make-an-invoice"],
+  "how-to-fill-in-schet-faktura": ["what-is-upd", "torg-12-how-to-fill-in", "how-to-calculate-vat"],
+  "what-is-upd": ["how-to-fill-in-schet-faktura", "torg-12-how-to-fill-in"],
+  "torg-12-how-to-fill-in": ["what-is-upd", "how-to-fill-in-schet-faktura", "what-is-a-delivery-note"],
+  "how-to-make-akt-sverki": ["how-to-fill-in-schet-faktura", "what-is-upd"],
   "how-to-write-a-change-order": ["how-to-write-a-purchase-order", "how-to-write-a-quote", "how-to-make-an-invoice"],
   // NDA cluster
   "one-way-vs-mutual-nda": ["what-is-a-unilateral-nda", "what-is-a-mutual-nda", "nda-for-contractors"],
