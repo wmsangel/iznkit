@@ -8,6 +8,7 @@ import { CONTACT_EMAIL, ADS_EMAIL } from "@/lib/seo/site";
 const COPY = {
   en: {
     title: "Contact",
+    meta: "Contact iznkit: email us feedback, bug reports, ideas for new tools or partnership and advertising enquiries. We usually reply in a couple of days.",
     intro:
       "Have feedback, found a bug, want a new tool, or have a partnership idea? Send an email — we read everything.",
     emailLabel: "General",
@@ -17,6 +18,7 @@ const COPY = {
   },
   ru: {
     title: "Контакты",
+    meta: "Связаться с iznkit: пишите на почту отзывы, сообщения об ошибках, идеи новых инструментов и предложения о рекламе. Обычно отвечаем за пару дней.",
     intro:
       "Есть отзыв, нашли ошибку, хотите новый инструмент или идею для сотрудничества? Напишите — мы читаем всё.",
     emailLabel: "Общие вопросы",
@@ -34,7 +36,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const c = COPY[locale];
-  return pageMetadata({ locale, path: "contact", title: c.title, description: c.intro });
+  return pageMetadata({ locale, path: "contact", title: c.title, description: c.meta });
 }
 
 export default async function ContactPage({

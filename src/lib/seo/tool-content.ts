@@ -91,7 +91,7 @@ const invoice: Content = {
       "Anyone who wants a branded invoice without accounting software",
     ],
     metaExtra:
-      "Free online invoice generator with logo, tax, multiple currencies and instant PDF download.",
+      "Free online invoice generator: add your logo, line items and tax, pick a currency and download the PDF. Your business details are saved in the browser.",
   },
   ru: {
     intro:
@@ -143,7 +143,7 @@ const invoice: Content = {
       "Все, кому нужен брендированный счёт без бухгалтерской программы",
     ],
     metaExtra:
-      "Бесплатный онлайн генератор счёта (инвойса) — создать инвойс с логотипом, налогом, валютами и мгновенно скачать PDF.",
+      "Бесплатный онлайн-генератор счёта (инвойса): логотип, позиции, налог, выбор валюты и скачивание PDF. Реквизиты вашего бизнеса сохраняются в браузере.",
   },
 };
 
@@ -193,7 +193,7 @@ const rentalYield: Content = {
       "Anyone weighing a mortgage against renting the place out",
     ],
     metaExtra:
-      "Free rental yield calculator: gross and net yield, cash flow, cash-on-cash and payback with a PDF report.",
+      "Free rental yield calculator: gross and net yield, monthly cash flow, cash-on-cash return and payback, with vacancy, costs, mortgage and a PDF report.",
   },
   ru: {
     intro:
@@ -353,7 +353,7 @@ const nda: Content = {
       "Все, кто делится идеей до формального договора",
     ],
     metaExtra:
-      "Бесплатный генератор NDA: одностороннее или взаимное соглашение о неразглашении с понятными пунктами и готовым PDF.",
+      "Бесплатный генератор NDA: одностороннее или взаимное соглашение о неразглашении с понятными пунктами, реквизитами сторон и готовым PDF без регистрации.",
   },
 };
 
@@ -404,7 +404,7 @@ const inspection: Content = {
       "Anyone who needs a photo-backed report",
     ],
     metaExtra:
-      "Free inspection report generator with a checklist and photos — a clean, signature-ready PDF (акт осмотра).",
+      "Free inspection report generator: checklist with OK, issue or N/A statuses, photos with captions and a signature-ready PDF for handovers and site visits.",
   },
   ru: {
     intro:
@@ -452,7 +452,7 @@ const inspection: Content = {
       "Все, кому нужен акт с фотофиксацией",
     ],
     metaExtra:
-      "Бесплатный генератор акта осмотра с чек-листом и фото — аккуратный PDF с местом для подписи.",
+      "Бесплатный генератор акта осмотра: чек-лист со статусами, фото с подписями, объект, инспектор и дата — аккуратный PDF с местом для подписи.",
   },
 };
 
@@ -502,7 +502,7 @@ const hourly: Content = {
       "Agencies sanity-checking a day rate",
     ],
     metaExtra:
-      "Free hourly rate calculator for freelancers — find the rate that hits your income goal after tax and expenses.",
+      "Free freelance hourly rate calculator: set your take-home goal, tax, expenses, time off and profit buffer to get the hourly and day rate to charge.",
   },
   ru: {
     intro:
@@ -599,7 +599,7 @@ const tax: Content = {
       "Comparing regimes before registering",
     ],
     metaExtra:
-      "Free freelance tax estimate — tax, take-home and effective rate with quick regime presets.",
+      "Free freelance tax estimator: enter income and expenses, pick a preset or your own rate, and see the tax, take-home pay and effective rate by month or year.",
   },
   ru: {
     intro:
@@ -697,7 +697,7 @@ const receipt: Content = {
       "Anyone who needs proof a payment was made",
     ],
     metaExtra:
-      "Free receipt generator — a clean, branded proof-of-payment PDF with a PAID mark and payment method.",
+      "Free receipt generator: who paid, what for, how much and by cash, card or bank transfer, with a PAID mark, your logo and optional tax in a PDF.",
   },
   ru: {
     intro:
@@ -745,7 +745,7 @@ const receipt: Content = {
       "Все, кому нужно подтверждение оплаты",
     ],
     metaExtra:
-      "Бесплатный генератор чека — аккуратный брендированный PDF с пометкой «ОПЛАЧЕНО» и способом оплаты.",
+      "Бесплатный генератор чека об оплате: кто заплатил, за что и каким способом, отметка «ОПЛАЧЕНО», ваш логотип и налог по желанию — скачайте PDF.",
   },
 };
 
@@ -795,7 +795,7 @@ const utm: Content = {
       "Anyone measuring a social post's traffic",
     ],
     metaExtra:
-      "Free UTM link builder — create consistent, trackable campaign URLs with correct utm parameters.",
+      "Free UTM link builder: fill in source, medium, campaign, term and content to get a correctly encoded tracking URL. Recent links stay in your browser.",
   },
   ru: {
     intro:
@@ -842,7 +842,7 @@ const utm: Content = {
       "Все, кто измеряет трафик поста",
     ],
     metaExtra:
-      "Бесплатный UTM-генератор ссылок — единые отслеживаемые URL с корректными utm-параметрами.",
+      "Бесплатный конструктор UTM-меток: source, medium, campaign, term и content, корректно закодированная ссылка и недавние варианты, сохранённые в браузере.",
   },
 };
 
@@ -893,7 +893,7 @@ const quote: Content = {
       "Anyone pricing work before starting",
     ],
     metaExtra:
-      "Free quote & estimate generator — a branded PDF proposal with line items, tax, valid-until date and terms.",
+      "Free quote and estimate generator: line items, tax, valid-until date, scope and payment terms in a branded PDF you can send to a client. No sign-up.",
   },
   ru: {
     intro:
@@ -941,7 +941,7 @@ const quote: Content = {
       "Все, кто оценивает работу до старта",
     ],
     metaExtra:
-      "Бесплатный генератор сметы и КП — брендированный PDF с позициями, налогом, сроком действия и условиями.",
+      "Бесплатный генератор сметы и коммерческого предложения: позиции, налог, срок действия, объём работ и условия оплаты в брендированном PDF без регистрации.",
   },
 };
 
@@ -1176,7 +1176,7 @@ const adroi: Content = {
       "Anyone comparing channels by profit, not revenue",
     ],
     metaExtra:
-      "Free ad ROI calculator — ROAS, ROI, profit and break-even ROAS, with a PDF report.",
+      "Free ad ROI calculator: enter spend, revenue and margin to see ROAS, ROI, profit and the break-even ROAS, then download a PDF report for your client.",
   },
   ru: {
     intro:
@@ -1223,7 +1223,7 @@ const adroi: Content = {
       "Все, кто сравнивает каналы по прибыли",
     ],
     metaExtra:
-      "Бесплатный калькулятор ROI рекламы — ROAS, ROI, прибыль и ROAS безубыточности, с PDF-отчётом.",
+      "Бесплатный калькулятор ROI рекламы: расход, выручка и маржа дают ROAS, ROI, прибыль и ROAS безубыточности, результат можно скачать отчётом в PDF.",
   },
 };
 
@@ -1371,7 +1371,7 @@ const po: Content = {
       "Buyers standardizing how they order",
     ],
     metaExtra:
-      "Free purchase order generator — a clean, numbered PO PDF with buyer, supplier, items, tax and delivery date.",
+      "Free purchase order generator: buyer and supplier details, line items, tax, delivery date and terms in a numbered PO you can download as PDF and send.",
   },
   ru: {
     intro:
@@ -1534,7 +1534,7 @@ const progressInvoice: Content = {
       "Субподрядчики, ежемесячно предъявляющие объём работ по большому договору",
     ],
     metaExtra:
-      "Бесплатный шаблон счёта по степени готовности: процент выполнения, ранее выставлено, удержание и остаток в PDF.",
+      "Бесплатный счёт по степени готовности: процент выполнения по каждой позиции, выставленное ранее, гарантийное удержание, налог и остаток по договору.",
   },
 };
 
@@ -1589,7 +1589,7 @@ const statementOfWork: Content = {
       "Small businesses hiring a contractor for a defined piece of work",
     ],
     metaExtra:
-      "Free statement of work (SOW) template: deliverables, milestones, payments, acceptance and signatures in a clean PDF.",
+      "Free statement of work (SOW) template: deliverables with due dates, exclusions, acceptance criteria, milestone payments and signatures in one PDF.",
   },
   ru: {
     intro:
@@ -1641,7 +1641,7 @@ const statementOfWork: Content = {
       "Небольшие компании, нанимающие подрядчика на чётко описанную работу",
     ],
     metaExtra:
-      "Бесплатный шаблон ТЗ и объёма работ (SOW): результаты, этапы, оплата, приёмка и подписи в аккуратном PDF.",
+      "Бесплатный шаблон ТЗ и объёма работ (SOW): результаты со сроками, что не входит, критерии приёмки, этапы оплаты и подписи сторон в аккуратном PDF.",
   },
 };
 
@@ -1695,7 +1695,7 @@ const changeOrder: Content = {
       "Owners keeping a paper trail of approved CO totals",
     ],
     metaExtra:
-      "Free change order form & template — numbered PDF with cost ±, revised price, schedule and dual signatures.",
+      "Free change order form for contractors: added or credited items, revised contract price, schedule change and two signature lines in a numbered PDF.",
   },
   ru: {
     intro:
@@ -1746,7 +1746,7 @@ const changeOrder: Content = {
       "Заказчик — учёт суммы всех утверждённых CO",
     ],
     metaExtra:
-      "Бесплатная форма change order — PDF с стоимостью ±, новой ценой, сроком и подписями сторон.",
+      "Бесплатная форма change order для подрядчика: доплаты и вычеты, новая цена договора, изменение сроков и подписи двух сторон в нумерованном PDF.",
   },
 };
 
@@ -1796,7 +1796,7 @@ const qr: Content = {
       "Business cards and events",
     ],
     metaExtra:
-      "Free QR code generator — make a QR for a link or text, custom colour and size, download PNG or SVG.",
+      "Free QR code generator for links and text: choose colour and size, download a PNG or a vector SVG for menus, posters and packaging. Nothing is uploaded.",
   },
   ru: {
     intro:
@@ -1843,7 +1843,7 @@ const qr: Content = {
       "Визитки и мероприятия",
     ],
     metaExtra:
-      "Бесплатный QR-генератор — QR для ссылки или текста, свой цвет и размер, скачивание PNG или SVG.",
+      "Бесплатный генератор QR-кодов для ссылок и текста: свой цвет и размер, скачивание PNG или векторного SVG для меню, афиш и упаковки без регистрации.",
   },
 };
 
@@ -1893,7 +1893,7 @@ const delivery: Content = {
       "Anyone who needs a signed delivery record",
     ],
     metaExtra:
-      "Free delivery note generator — a clean, numbered packing slip PDF with units, quantities and sign-off lines.",
+      "Free delivery note generator: itemised goods with units and quantities, shipper and consignee details, and released-by and received-by lines in a PDF.",
   },
   ru: {
     intro:
@@ -1990,7 +1990,7 @@ const timesheet: Content = {
       "Anyone who needs a tidy record of hours",
     ],
     metaExtra:
-      "Free timesheet generator — log hours by date, add an hourly rate, and download a clean PDF with totals.",
+      "Free timesheet generator: log hours by date with a note, add an hourly rate if you like, and download a PDF with total hours and pay for your client.",
   },
   ru: {
     intro:
@@ -2037,7 +2037,7 @@ const timesheet: Content = {
       "Все, кому нужен аккуратный учёт часов",
     ],
     metaExtra:
-      "Бесплатный генератор табеля учёта часов — учёт по датам, ставка и PDF с итогами.",
+      "Бесплатный генератор табеля учёта часов: записи по датам с пометками, ставка по желанию и PDF с итогом часов и суммы для согласования с заказчиком.",
   },
 };
 
@@ -2087,7 +2087,7 @@ const giftCert: Content = {
       "Anyone gifting a personal certificate",
     ],
     metaExtra:
-      "Free gift certificate maker — 18 designs plus your own image, set the value and message, print-ready PDF.",
+      "Free gift certificate maker with 18 designs or your own background: set the value, recipient, message, code and expiry date, then print the PDF.",
   },
   ru: {
     intro:
@@ -2134,7 +2134,7 @@ const giftCert: Content = {
       "Все, кто дарит личный сертификат",
     ],
     metaExtra:
-      "Бесплатный конструктор подарочного сертификата — 18 дизайнов и своё изображение, номинал и пожелание, PDF для печати.",
+      "Бесплатный конструктор подарочного сертификата: 18 дизайнов или свой фон, номинал, получатель, пожелание, код и срок действия, готовый PDF для печати.",
   },
 };
 
@@ -2164,7 +2164,7 @@ const loanCalc: Content = {
       },
     ],
     useCases: ["Comparing loan or car-finance offers", "Budgeting a monthly payment", "Checking total interest before borrowing", "Anyone weighing a loan term"],
-    metaExtra: "Free loan calculator — monthly payment, total interest and total cost for any loan.",
+    metaExtra: "Free loan calculator: enter the amount, interest rate and term to see the monthly payment, total interest and total cost of a car or personal loan.",
   },
   ru: {
     intro:
@@ -2185,7 +2185,7 @@ const loanCalc: Content = {
       },
     ],
     useCases: ["Сравнение кредитных предложений", "Планирование ежемесячного платежа", "Проверка переплаты до займа", "Все, кто выбирает срок кредита"],
-    metaExtra: "Бесплатный кредитный калькулятор — платёж, переплата и полная стоимость кредита.",
+    metaExtra: "Бесплатный кредитный калькулятор: сумма, ставка и срок дают ежемесячный платёж, переплату по процентам и полную стоимость кредита в любой валюте.",
   },
 };
 
@@ -2209,7 +2209,7 @@ const tipCalc: Content = {
       },
     ],
     useCases: ["Splitting a restaurant bill", "Working out a fair tip", "Sharing a group check", "Quick everyday maths"],
-    metaExtra: "Free tip calculator — tip, total and per-person split in seconds.",
+    metaExtra: "Free tip calculator: enter the bill, pick a tip from quick buttons or your own percentage, split between any number of people and see each share.",
   },
   ru: {
     intro:
@@ -2230,7 +2230,7 @@ const tipCalc: Content = {
       },
     ],
     useCases: ["Разделить счёт в ресторане", "Посчитать справедливые чаевые", "Общий счёт компании", "Быстрая бытовая математика"],
-    metaExtra: "Бесплатный калькулятор чаевых — чаевые, итог и деление на человека за секунды.",
+    metaExtra: "Бесплатный калькулятор чаевых: введите счёт, выберите процент или укажите свой, разделите на любое число людей и узнайте долю каждого.",
   },
 };
 
@@ -2254,7 +2254,7 @@ const pctCalc: Content = {
       },
     ],
     useCases: ["Discounts and markups", "Grades, shares and ratios", "Growth or drop between two numbers", "Everyday percentage maths"],
-    metaExtra: "Free percentage calculator — percent of, what percent, and percentage change, all in one.",
+    metaExtra: "Free percentage calculator: find X percent of a number, what percent one number is of another, and the percentage increase or decrease between two values.",
   },
   ru: {
     intro:
@@ -2392,7 +2392,7 @@ const passwordGen: Content = {
       "Anyone who reuses passwords and wants to stop",
     ],
     metaExtra:
-      "Free password generator — strong, random passwords with a strength meter, built securely in your browser.",
+      "Free password generator: choose length and character sets, skip look-alike characters and check strength in bits. Passwords are made in your browser.",
   },
   ru: {
     intro:
@@ -2439,7 +2439,7 @@ const passwordGen: Content = {
       "Все, кто переиспользует пароли и хочет перестать",
     ],
     metaExtra:
-      "Бесплатный генератор паролей — надёжные случайные пароли с индикатором стойкости, безопасно в браузере.",
+      "Бесплатный генератор паролей: длина и наборы символов на выбор, исключение похожих знаков и оценка стойкости в битах. Всё создаётся в браузере.",
   },
 };
 
@@ -2489,7 +2489,7 @@ const jsonFormatter: Content = {
       "Validating JSON before pasting it into code",
     ],
     metaExtra:
-      "Free JSON formatter — pretty-print, validate and minify JSON in your browser, with clear error messages.",
+      "Free JSON formatter and validator: pretty-print with 2 spaces, 4 spaces or tabs, minify to one line and see what is wrong. Your data stays in the browser.",
   },
   ru: {
     intro:
@@ -2536,7 +2536,7 @@ const jsonFormatter: Content = {
       "Проверка JSON перед вставкой в код",
     ],
     metaExtra:
-      "Бесплатный JSON-форматтер — форматирование, проверка и минификация JSON в браузере с понятными ошибками.",
+      "Бесплатный JSON-форматтер: отступы 2 или 4 пробела либо табы, минификация в одну строку и понятное сообщение об ошибке. Данные не покидают браузер.",
   },
 };
 
@@ -2586,7 +2586,7 @@ const base64Content: Content = {
       "Anyone inspecting Base64 content quickly",
     ],
     metaExtra:
-      "Free Base64 encoder and decoder — UTF-8 and URL-safe, encode or decode instantly in your browser.",
+      "Free Base64 encoder and decoder with UTF-8 support for emoji and Cyrillic and a URL-safe option for tokens and query strings. Nothing is uploaded.",
   },
   ru: {
     intro:
@@ -2633,7 +2633,7 @@ const base64Content: Content = {
       "Все, кто быстро смотрит содержимое Base64",
     ],
     metaExtra:
-      "Бесплатный кодер и декодер Base64 — UTF-8 и URL-safe, кодируйте и декодируйте в браузере.",
+      "Бесплатный кодер и декодер Base64: корректная работа с UTF-8, кириллицей и эмодзи, URL-safe вариант для токенов и строк запроса, всё в браузере.",
   },
 };
 
@@ -2683,7 +2683,7 @@ const jwtContent: Content = {
       "Learning how JWTs are structured",
     ],
     metaExtra:
-      "Free JWT decoder — read a JSON Web Token's header, payload and claims in your browser (decode only).",
+      "Free JWT decoder: read header, payload and claims as formatted JSON, check issued-at and expiry in local time. Decode only, the token is not uploaded.",
   },
   ru: {
     intro:
@@ -2730,7 +2730,7 @@ const jwtContent: Content = {
       "Изучение структуры JWT",
     ],
     metaExtra:
-      "Бесплатный JWT-декодер — читайте заголовок, payload и поля JSON Web Token в браузере (только декодирование).",
+      "Бесплатный JWT-декодер: заголовок и payload в читаемом JSON, время выпуска и истечения в вашем часовом поясе. Только чтение, токен никуда не уходит.",
   },
 };
 
@@ -2780,7 +2780,7 @@ const regexContent: Content = {
       "Learning regular expressions by experiment",
     ],
     metaExtra:
-      "Free regex tester — test JavaScript regular expressions with live highlighting, groups and flags, in your browser.",
+      "Free regex tester for JavaScript: live match highlighting, flags g i m s u y, match positions and captured groups, plus an error for invalid patterns.",
   },
   ru: {
     intro:
@@ -2827,7 +2827,7 @@ const regexContent: Content = {
       "Изучение регулярных выражений на практике",
     ],
     metaExtra:
-      "Бесплатный regex-тестер — проверяйте регулярные выражения JavaScript с подсветкой, группами и флагами в браузере.",
+      "Бесплатный regex-тестер для JavaScript: подсветка совпадений по мере ввода, флаги g i m s u y, позиции и группы захвата, сообщение о неверном шаблоне.",
   },
 };
 
@@ -2877,7 +2877,7 @@ const urlContent: Content = {
       "Debugging why a URL breaks",
     ],
     metaExtra:
-      "Free URL encoder and decoder — percent-encode or decode URLs and query strings, UTF-8 safe, in your browser.",
+      "Free URL encoder and decoder: percent-encode a single component or a full URL, decode it back, with correct UTF-8 handling of spaces and Cyrillic.",
   },
   ru: {
     intro:
@@ -2924,7 +2924,7 @@ const urlContent: Content = {
       "Отладка ломающихся URL",
     ],
     metaExtra:
-      "Бесплатный URL-кодер и декодер — процентное кодирование URL и query-строк, UTF-8, в браузере.",
+      "Бесплатный URL-кодер и декодер: кодирование отдельного параметра или всей ссылки и обратное преобразование, корректно с пробелами и кириллицей.",
   },
 };
 
@@ -2974,7 +2974,7 @@ const uuidContent: Content = {
       "Anyone needing a quick unique identifier",
     ],
     metaExtra:
-      "Free UUID generator — create random UUID v4 identifiers in bulk, copy one or all, in your browser.",
+      "Free UUID v4 generator: create up to 100 random identifiers at once, toggle hyphens and letter case, copy one or all of them. Runs in your browser.",
   },
   ru: {
     intro:
@@ -3021,7 +3021,7 @@ const uuidContent: Content = {
       "Любой быстрый уникальный идентификатор",
     ],
     metaExtra:
-      "Бесплатный генератор UUID — случайные UUID v4 списком, копирование одного или всех, в браузере.",
+      "Бесплатный генератор UUID v4: до 100 случайных идентификаторов за раз, с дефисами или без, в нужном регистре, копирование одного или всего списка.",
   },
 };
 
@@ -3070,7 +3070,7 @@ const hashContent: Content = {
       "Learning how hashing works",
     ],
     metaExtra:
-      "Free SHA hash generator — SHA-1, SHA-256, SHA-384 and SHA-512 of any text, computed in your browser.",
+      "Free SHA hash generator: get SHA-1, SHA-256, SHA-384 and SHA-512 of any text at once with the browser's Web Crypto, and copy each digest in one click.",
   },
   ru: {
     intro:
@@ -3116,7 +3116,7 @@ const hashContent: Content = {
       "Изучение принципов хеширования",
     ],
     metaExtra:
-      "Бесплатный генератор SHA-хешей — SHA-1, SHA-256, SHA-384 и SHA-512 любого текста, в браузере.",
+      "Бесплатный генератор SHA-хешей: SHA-1, SHA-256, SHA-384 и SHA-512 одновременно через Web Crypto браузера, копирование в один клик, текст не уходит.",
   },
 };
 
@@ -3165,7 +3165,7 @@ const timestampContent: Content = {
       "Debugging expiry or created-at fields",
     ],
     metaExtra:
-      "Free Unix timestamp converter — epoch to date and back, with local, UTC, ISO and relative time.",
+      "Free Unix timestamp converter: epoch to local time, UTC, ISO 8601 and relative time, and dates back to seconds or milliseconds, with a live clock.",
   },
   ru: {
     intro:
@@ -3211,7 +3211,7 @@ const timestampContent: Content = {
       "Отладка полей expiry/created-at",
     ],
     metaExtra:
-      "Бесплатный конвертер Unix-времени — epoch в дату и обратно, с локальным, UTC, ISO и относительным временем.",
+      "Бесплатный конвертер Unix-времени: из epoch в локальное время, UTC и ISO 8601 и обратно в секунды или миллисекунды, текущий timestamp всегда под рукой.",
   },
 };
 
@@ -3260,7 +3260,7 @@ const colorContent: Content = {
       "Building a palette across formats",
     ],
     metaExtra:
-      "Free color converter — HEX, RGB and HSL from any CSS color, with a picker and live swatch.",
+      "Free color converter between HEX, RGB and HSL: paste a hex code, rgb() value or CSS color name, or use the picker, then copy any format with a click.",
   },
   ru: {
     intro:
@@ -3306,7 +3306,7 @@ const colorContent: Content = {
       "Сборка палитры в разных форматах",
     ],
     metaExtra:
-      "Бесплатный конвертер цветов — HEX, RGB и HSL из любого CSS-цвета, с пипеткой и живым образцом.",
+      "Бесплатный конвертер цветов HEX, RGB и HSL: вставьте код, rgb() или название CSS-цвета или возьмите пипетку и скопируйте нужный формат в один клик.",
   },
 };
 
@@ -3356,7 +3356,7 @@ const diffContent: Content = {
       "Comparing two snippets of code without git",
     ],
     metaExtra:
-      "Free online text diff — compare two texts and highlight added and removed lines instantly, in your browser.",
+      "Free online text diff: paste two versions of code, a config or a contract and see added and removed lines highlighted. Nothing leaves your browser.",
   },
   ru: {
     intro:
@@ -3453,7 +3453,7 @@ const cronContent: Content = {
       "Verifying a CI or backup job runs when expected",
     ],
     metaExtra:
-      "Free cron expression parser — explain any cron schedule in plain English and preview the next run times.",
+      "Free cron expression parser: get a plain-English explanation of a five-field schedule, a breakdown of each field and the next run times in your timezone.",
   },
   ru: {
     intro:
@@ -3500,7 +3500,7 @@ const cronContent: Content = {
       "Проверка, что задача CI или бэкапа запустится вовремя",
     ],
     metaExtra:
-      "Бесплатный парсер cron-выражений — объясните любое cron-расписание простыми словами и посмотрите ближайшие запуски.",
+      "Бесплатный разбор cron-выражений: расписание из пяти полей простыми словами, расшифровка каждого поля и ближайшие запуски в вашем часовом поясе.",
   },
 };
 
@@ -3524,7 +3524,7 @@ const vatCalc: Content = {
       },
     ],
     useCases: ["Invoicing and quotes", "Checking a supplier's VAT line", "Pricing with tax included", "Expense and receipt maths"],
-    metaExtra: "Free VAT calculator — add or remove VAT at any rate and see net, tax and gross.",
+    metaExtra: "Free VAT calculator: add VAT to a net price or remove it from a gross one at any rate, and see the net amount, the tax and the gross total side by side.",
   },
   ru: {
     intro:
@@ -3545,7 +3545,7 @@ const vatCalc: Content = {
       },
     ],
     useCases: ["Счета и КП", "Проверка строки НДС у поставщика", "Ценообразование с налогом", "Расчёты по чекам и расходам"],
-    metaExtra: "Бесплатный калькулятор НДС — начислить или выделить НДС по любой ставке: нетто, налог, брутто.",
+    metaExtra: "Бесплатный калькулятор НДС: начислить налог на сумму или выделить его из суммы по любой ставке и сразу увидеть цену без НДС, сам налог и итог.",
   },
 };
 
@@ -3569,7 +3569,7 @@ const discountCalc: Content = {
       },
     ],
     useCases: ["Sales and promotions", "Comparing offers", "Budgeting a purchase", "Reselling and markdowns"],
-    metaExtra: "Free discount calculator — final price after a percentage off and how much you save.",
+    metaExtra: "Free discount calculator: enter the original price and percent off to get the final price and how much money you save, updated as you type.",
   },
   ru: {
     intro:
@@ -3590,7 +3590,7 @@ const discountCalc: Content = {
       },
     ],
     useCases: ["Распродажи и акции", "Сравнение предложений", "Планирование покупки", "Перепродажа и уценка"],
-    metaExtra: "Бесплатный калькулятор скидки — итоговая цена после процента и размер экономии.",
+    metaExtra: "Бесплатный калькулятор скидки: введите исходную цену и процент, чтобы увидеть итоговую стоимость и сколько денег вы экономите. Считает сразу.",
   },
 };
 
@@ -3659,7 +3659,7 @@ const marginCalc: Content = {
       },
     ],
     useCases: ["Pricing products", "Freelance and service rates", "Reselling and retail", "Checking a supplier quote"],
-    metaExtra: "Free margin calculator — profit margin and markup from cost and price, side by side.",
+    metaExtra: "Free margin calculator: enter cost and selling price to see profit in money, margin as a share of price and markup as a share of cost, updated as you type.",
   },
   ru: {
     intro:
@@ -3680,7 +3680,7 @@ const marginCalc: Content = {
       },
     ],
     useCases: ["Ценообразование товаров", "Ставки фрилансера и услуг", "Перепродажа и розница", "Проверка КП поставщика"],
-    metaExtra: "Бесплатный калькулятор маржи — маржа и наценка из себестоимости и цены рядом.",
+    metaExtra: "Калькулятор маржи и наценки: введите себестоимость и цену продажи и увидите прибыль в деньгах, маржу от цены и наценку от себестоимости. Бесплатно.",
   },
 };
 
@@ -3704,7 +3704,7 @@ const dateDiffCalc: Content = {
       },
     ],
     useCases: ["Deadlines and countdowns", "Notice periods and contracts", "Project timelines", "Counting days until an event"],
-    metaExtra: "Free date difference calculator — days, weeks and months between two dates, with a full breakdown.",
+    metaExtra: "Free date difference calculator: pick a start and end date to get the days, weeks and months between them and a years, months and days breakdown.",
   },
   ru: {
     intro:
@@ -3725,7 +3725,7 @@ const dateDiffCalc: Content = {
       },
     ],
     useCases: ["Дедлайны и обратный отсчёт", "Сроки уведомления и договоры", "Тайминг проектов", "Сколько дней до события"],
-    metaExtra: "Бесплатный калькулятор разницы дат — дни, недели и месяцы между датами с полной разбивкой.",
+    metaExtra: "Бесплатный калькулятор разницы дат: выберите начало и конец и получите число дней, недель и месяцев, а также разбивку на годы, месяцы и дни.",
   },
 };
 
@@ -3749,7 +3749,7 @@ const ageCalc: Content = {
       },
     ],
     useCases: ["Filling in forms and applications", "Checking an exact age in days", "Birthday countdowns", "Eligibility and age limits"],
-    metaExtra: "Free age calculator — your exact age in years, months and days, plus days lived and your next birthday.",
+    metaExtra: "Free age calculator: enter your date of birth to see your exact age in years, months and days, total days lived and the time to your next birthday.",
   },
   ru: {
     intro:
@@ -3770,7 +3770,7 @@ const ageCalc: Content = {
       },
     ],
     useCases: ["Заполнение форм и анкет", "Точный возраст в днях", "Отсчёт до дня рождения", "Возрастные ограничения"],
-    metaExtra: "Бесплатный калькулятор возраста — точный возраст в годах, месяцах и днях, прожитые дни и следующий день рождения.",
+    metaExtra: "Бесплатный калькулятор возраста: введите дату рождения и узнайте полные годы, месяцы и дни, сколько дней прожито и сколько до дня рождения.",
   },
 };
 
@@ -3788,7 +3788,7 @@ const wordCounterContent: Content = {
       { q: "How many words fit on a page?", a: "Roughly 250–300 words on a standard single-spaced page at 12pt with normal margins (about 500 double-spaced). It depends on font and spacing, so paste your text and read the actual count." },
     ],
     useCases: ["Essays and assignments with a limit", "Social posts and meta descriptions", "Articles and blog drafts", "Any text with a word or character cap"],
-    metaExtra: "Free word counter — live words, characters, sentences and reading time, right in your browser.",
+    metaExtra: "Free word counter: words, characters with and without spaces, sentences, paragraphs and reading time, counted live as you type. Nothing is uploaded.",
   },
   ru: {
     intro:
@@ -3803,7 +3803,7 @@ const wordCounterContent: Content = {
       { q: "Сколько слов и знаков помещается на странице A4?", a: "Ориентир: около 250–300 слов или ~1800 знаков с пробелами на страницу A4 при 14 кегле и обычных полях. Точное число зависит от шрифта и интервала — вставьте текст и посмотрите фактический счёт." },
     ],
     useCases: ["Эссе и работы с лимитом", "Посты и meta-описания", "Статьи и черновики", "Любой текст с лимитом слов/символов"],
-    metaExtra: "Бесплатный счётчик слов — слова, символы, предложения и время чтения в реальном времени в браузере.",
+    metaExtra: "Бесплатный счётчик слов: слова, знаки с пробелами и без, предложения, абзацы и время чтения по мере ввода. Текст никуда не загружается.",
   },
 };
 
@@ -3827,7 +3827,7 @@ const caseConverterContent: Content = {
       },
     ],
     useCases: ["Variable and file names", "Slugs and identifiers", "Headings and titles", "Cleaning up pasted text"],
-    metaExtra: "Free case converter — UPPERCASE, lowercase, Title, Sentence, camelCase, snake_case and kebab-case.",
+    metaExtra: "Free case converter: turn text into UPPERCASE, lowercase, Title, Sentence, camelCase, PascalCase, snake_case or kebab-case and copy the version you need.",
   },
   ru: {
     intro:
@@ -3848,7 +3848,7 @@ const caseConverterContent: Content = {
       },
     ],
     useCases: ["Имена переменных и файлов", "Слаги и идентификаторы", "Заголовки", "Чистка вставленного текста"],
-    metaExtra: "Бесплатный конвертер регистра — ВЕРХНИЙ, нижний, Title, Sentence, camelCase, snake_case и kebab-case.",
+    metaExtra: "Бесплатный конвертер регистра: ВЕРХНИЙ, нижний, заголовки, предложения, camelCase, PascalCase, snake_case и kebab-case с копированием в один клик.",
   },
 };
 
@@ -3872,7 +3872,7 @@ const loremContent: Content = {
       },
     ],
     useCases: ["UI and web mockups", "Print and layout drafts", "Typography testing", "Filling a template"],
-    metaExtra: "Free lorem ipsum generator — placeholder text by paragraphs, sentences or words, ready to copy.",
+    metaExtra: "Free lorem ipsum generator for mockups and layouts: choose paragraphs, sentences or words, set the exact number and copy the placeholder text.",
   },
   ru: {
     intro:
@@ -3893,7 +3893,7 @@ const loremContent: Content = {
       },
     ],
     useCases: ["Макеты UI и сайтов", "Черновики печати и вёрстки", "Тесты типографики", "Заполнение шаблона"],
-    metaExtra: "Бесплатный генератор Lorem Ipsum — текст-заглушка абзацами, предложениями или словами, готовый к копированию.",
+    metaExtra: "Бесплатный генератор Lorem Ipsum для макетов: абзацы, предложения или слова в нужном количестве, классическое начало и копирование в один клик.",
   },
 };
 
@@ -3917,7 +3917,7 @@ const imageSizeContent: Content = {
       },
     ],
     useCases: ["Checking upload size limits", "Prepping images for the web", "Verifying photo dimensions", "Design and print prep"],
-    metaExtra: "Free image size checker — dimensions, file size, format, aspect ratio and megapixels, read in your browser.",
+    metaExtra: "Free image size checker: pick a JPG, PNG, WebP, GIF or SVG to see pixel dimensions, file size, format, aspect ratio and megapixels without uploading.",
   },
   ru: {
     intro:
@@ -3938,7 +3938,7 @@ const imageSizeContent: Content = {
       },
     ],
     useCases: ["Проверка лимитов загрузки", "Подготовка картинок для веба", "Проверка размеров фото", "Подготовка к печати"],
-    metaExtra: "Бесплатная проверка размера изображения — размеры, вес, формат, соотношение сторон и мегапиксели в браузере.",
+    metaExtra: "Бесплатная проверка изображения: выберите JPG, PNG, WebP, GIF или SVG и узнайте размеры в пикселях, вес, формат, пропорции и мегапиксели без загрузки.",
   },
 };
 
@@ -3962,7 +3962,7 @@ const cssGradientContent: Content = {
       },
     ],
     useCases: ["Backgrounds and buttons", "Hero sections and cards", "Design prototyping", "Learning CSS gradients"],
-    metaExtra: "Free CSS gradient generator — build a linear or radial gradient with a live preview and copy the CSS.",
+    metaExtra: "Free CSS gradient generator: pick two colours, linear or radial type and an angle, watch the live preview and copy the ready background CSS.",
   },
   ru: {
     intro:
@@ -3983,7 +3983,7 @@ const cssGradientContent: Content = {
       },
     ],
     useCases: ["Фоны и кнопки", "Hero-секции и карточки", "Прототипирование дизайна", "Изучение CSS-градиентов"],
-    metaExtra: "Бесплатный генератор CSS-градиентов — линейный или радиальный градиент с живым превью и копированием CSS.",
+    metaExtra: "Бесплатный генератор CSS-градиентов: два цвета, линейный или радиальный тип и угол, живое превью и готовый CSS, который копируется в один клик.",
   },
 };
 
@@ -4007,7 +4007,7 @@ const imageFileSizeContent: Content = {
       },
     ],
     useCases: ["Estimating storage and bandwidth", "Checking upload limits before exporting", "Comparing formats and resolutions", "Learning how image size works"],
-    metaExtra: "Free image file size calculator — estimate a photo's file size from its dimensions and colour depth, with a JPEG guide.",
+    metaExtra: "Free image file size calculator: enter width, height and colour depth to get the uncompressed size, megapixels and a rough estimate of the JPEG weight.",
   },
   ru: {
     intro:
@@ -4028,7 +4028,7 @@ const imageFileSizeContent: Content = {
       },
     ],
     useCases: ["Оценка хранения и трафика", "Проверка лимитов перед экспортом", "Сравнение форматов и разрешений", "Понимание веса изображений"],
-    metaExtra: "Бесплатный калькулятор веса изображения — оценка веса файла по размерам и глубине цвета, с ориентиром JPEG.",
+    metaExtra: "Бесплатный калькулятор веса изображения: ширина, высота и глубина цвета дают размер без сжатия, мегапиксели и примерную оценку веса файла в JPEG.",
   },
 };
 
@@ -4052,7 +4052,7 @@ const aspectRatioContent: Content = {
       },
     ],
     useCases: ["Resizing images and thumbnails", "Video and screen resolutions", "Cropping to a target ratio", "Responsive design sizing"],
-    metaExtra: "Free aspect ratio calculator — resize width and height while keeping the same ratio (16:9, 4:3, and any custom).",
+    metaExtra: "Free aspect ratio calculator: set 16:9, 4:3 or any ratio, enter a new width or height and get the matching side so images and video do not stretch.",
   },
   ru: {
     intro:
@@ -4073,7 +4073,7 @@ const aspectRatioContent: Content = {
       },
     ],
     useCases: ["Ресайз картинок и превью", "Разрешения видео и экранов", "Кадрирование под нужное соотношение", "Размеры в адаптивной вёрстке"],
-    metaExtra: "Бесплатный калькулятор пропорций — меняйте ширину и высоту с сохранением соотношения (16:9, 4:3 и любое).",
+    metaExtra: "Бесплатный калькулятор пропорций: задайте 16:9, 4:3 или своё соотношение, введите ширину или высоту и получите вторую сторону без искажений.",
   },
 };
 
@@ -4097,7 +4097,7 @@ const breakEvenContent: Content = {
       },
     ],
     useCases: ["Pricing a product or service", "Planning a launch or campaign", "Deciding a sales target", "Checking if a business idea works"],
-    metaExtra: "Free break-even calculator with a chart — units and revenue to break even from fixed costs, price and variable cost.",
+    metaExtra: "Free break-even calculator: fixed costs, price and variable cost per unit give the break-even units and revenue, margin per unit and a revenue chart.",
   },
   ru: {
     intro:
@@ -4142,7 +4142,7 @@ const pwdStrengthContent: Content = {
       },
     ],
     useCases: ["Checking a password before using it", "Teaching good password habits", "Comparing two passwords", "Deciding if a password needs replacing"],
-    metaExtra: "Free password strength checker — entropy, crack-time estimate and character sets, computed in your browser.",
+    metaExtra: "Free password strength checker: entropy in bits, a rough crack time and the character types used. The password is checked in your browser and not sent.",
   },
   ru: {
     intro:
@@ -4163,7 +4163,7 @@ const pwdStrengthContent: Content = {
       },
     ],
     useCases: ["Проверка пароля перед использованием", "Обучение хорошим привычкам", "Сравнение двух паролей", "Решение, пора ли менять пароль"],
-    metaExtra: "Бесплатная проверка надёжности пароля — энтропия, оценка времени взлома и наборы символов, прямо в браузере.",
+    metaExtra: "Бесплатная проверка надёжности пароля: энтропия в битах, примерное время взлома и использованные типы символов. Пароль не отправляется на сервер.",
   },
 };
 
@@ -4187,7 +4187,7 @@ const jsonCsvContent: Content = {
       },
     ],
     useCases: ["Exporting API data to a spreadsheet", "Importing a spreadsheet into code", "Quick data reshaping", "Cleaning up exports"],
-    metaExtra: "Free JSON to CSV converter (and CSV to JSON) — reshape data in your browser, RFC 4180 quoting, one-click copy.",
+    metaExtra: "Free JSON to CSV converter that also turns CSV back into JSON, handles quoted fields and commas per RFC 4180 and runs entirely in your browser.",
   },
   ru: {
     intro:
@@ -4465,7 +4465,7 @@ const mpCommContent: Content = {
       note: "Проценты показаны только там, где прочитаны на официальной странице. Тарифы других стран здесь не приведены.",
     },
     useCases: ["Быстро найти нужную официальную страницу тарифов", "Проверить приём платежа и доставку Яндекс Маркета", "Поставить цену, которая переживёт комиссию", "Сверить отчёт о выплате"],
-    metaExtra: "Официальные страницы тарифов Ozon, Wildberries и Яндекс Маркета и проверенные комиссии Яндекс Маркета с датой проверки.",
+    metaExtra: "Комиссии маркетплейсов: официальные страницы тарифов Ozon, Wildberries и Яндекс Маркета и проверенные ставки Яндекс Маркета с датой проверки.",
   },
 };
 
@@ -4525,7 +4525,7 @@ const yamlJsonContent: Content = {
       },
     ],
     useCases: ["Turning a config file into JSON", "Converting an API payload to YAML", "Reading a Docker or CI YAML as JSON", "Quick format switching"],
-    metaExtra: "Free YAML to JSON converter (and JSON to YAML) — standard YAML 1.2, pretty output, one-click copy, all in your browser.",
+    metaExtra: "Free YAML to JSON and JSON to YAML converter with standard YAML 1.2 parsing, pretty output and one-click copy. Your data is not uploaded anywhere.",
   },
   ru: {
     intro:
@@ -5013,7 +5013,7 @@ const xmlFormatterContent: Content = {
       { q: "Is my XML uploaded?", a: "No. Everything runs in your browser." },
     ],
     useCases: ["Cleaning API or config XML", "Debugging malformed payloads", "Preparing readable samples for docs", "Shrinking XML before embedding"],
-    metaExtra: "Free XML formatter — beautify or minify XML in your browser, with DOMParser validation and clear parse errors.",
+    metaExtra: "Free XML formatter: beautify with 2 or 4 spaces or tabs, minify, and validate with clear parse errors. Parsing happens on your device, nothing is uploaded.",
   },
   ru: {
     intro:
@@ -5040,7 +5040,7 @@ const xmlFormatterContent: Content = {
       { q: "XML куда-то уходит?", a: "Нет. Всё выполняется в браузере." },
     ],
     useCases: ["Чистка XML из API и конфигов", "Отладка битых payload", "Читаемые примеры для документации", "Сжатие XML перед встраиванием"],
-    metaExtra: "Бесплатный форматтер XML — beautify или minify в браузере, валидация DOMParser и понятные ошибки разбора.",
+    metaExtra: "Бесплатный форматтер XML: отступы 2 или 4 пробела либо табы, минификация и проверка с понятными ошибками разбора. Файлы остаются на устройстве.",
   },
 };
 
@@ -5070,7 +5070,7 @@ const minifyBeautifyContent: Content = {
       { q: "Can I choose indent size?", a: "Beautify uses a 2-space indent by default — enough for readable output without extra controls." },
     ],
     useCases: ["Cleaning pasted frontend snippets", "Preparing demos and gists", "Shrinking inline CSS/JS", "Quick format before code review"],
-    metaExtra: "Free HTML/CSS/JS beautifier and minifier — js-beautify and Terser in your browser, with before/after size stats.",
+    metaExtra: "Free HTML, CSS and JavaScript beautifier and minifier using js-beautify and Terser in your browser, with file size before and after each run.",
   },
   ru: {
     intro:
@@ -5097,7 +5097,7 @@ const minifyBeautifyContent: Content = {
       { q: "Можно выбрать размер отступа?", a: "Форматирование по умолчанию с отступом в 2 пробела — достаточно для читаемого результата без лишних настроек." },
     ],
     useCases: ["Чистка вставленных фронтенд-фрагментов", "Подготовка демо и gist", "Сжатие inline CSS/JS", "Быстрый формат перед ревью"],
-    metaExtra: "Бесплатный beautify/minify HTML, CSS и JS — js-beautify и Terser в браузере, со статистикой размера до и после.",
+    metaExtra: "Бесплатное форматирование и минификация HTML, CSS и JavaScript через js-beautify и Terser прямо в браузере, с размером кода до и после обработки.",
   },
 };
 
@@ -5127,7 +5127,7 @@ const cronBuilderContent: Content = {
       { q: "Is anything uploaded?", a: "No. Building and previewing run entirely in your browser." },
     ],
     useCases: ["Writing crontab entries", "CI and backup schedules", "Explaining a schedule to teammates", "Quick daily / weekly job templates"],
-    metaExtra: "Free cron expression builder — presets and five fields, plain-language summary and next runs. Runs in your browser.",
+    metaExtra: "Free cron expression builder: start from hourly, daily, weekly or monthly presets or edit five fields, read the summary and preview the next runs.",
   },
   ru: {
     intro:
@@ -5154,7 +5154,7 @@ const cronBuilderContent: Content = {
       { q: "Что-то загружается?", a: "Нет. Сборка и превью полностью в браузере." },
     ],
     useCases: ["Записи в crontab", "Расписания CI и бэкапов", "Объяснить расписание команде", "Шаблоны ежедневных / еженедельных задач"],
-    metaExtra: "Бесплатный конструктор cron — пресеты и пять полей, описание простыми словами и ближайшие запуски. В браузере.",
+    metaExtra: "Бесплатный конструктор cron: пресеты от каждой минуты до раза в месяц или ручная настройка пяти полей, описание расписания и пять ближайших запусков.",
   },
 };
 

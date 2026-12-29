@@ -405,7 +405,7 @@ const passwordGuide: Guide = {
     ru: {
       title: "Как придумать надёжный пароль",
       description:
-        "Что на самом деле делает пароль надёжным — длина, случайность и энтропия — плюс частые ошибки и бесплатный генератор.",
+        "Что на самом деле делает пароль надёжным: длина, случайность и энтропия. Разбираем частые ошибки и даём бесплатный генератор паролей.",
       intro:
         "Большинство «надёжных» паролей на деле слабые. Важны не столько символы и заглавные буквы, сколько длина и настоящая случайность. Ниже — как надёжность пароля работает на самом деле и как сделать пароль, устойчивый к подбору и перебору.",
       sections: [
@@ -723,7 +723,7 @@ const jwtGuide: Guide = {
     en: {
       title: "What is a JWT? A plain-English guide",
       description:
-        "What a JSON Web Token is, how its three parts work, when to use one, and a free decoder to inspect any token.",
+        "What a JSON Web Token is, how header, payload and signature work, when to use a JWT, and a free decoder to inspect the contents of any token.",
       intro:
         "A JWT (JSON Web Token) is a compact, self-contained way to carry claims — like who a user is — between two parties, signed so it can't be tampered with. Here's how it's built and what each part does, with a free decoder to look inside any token.",
       sections: [
@@ -1669,7 +1669,7 @@ const vatGuide: Guide = {
     en: {
       title: "How to calculate VAT (add and remove)",
       description:
-        "How VAT works, how to add VAT to a net price and remove it from a gross one, the formulas, and a free VAT calculator.",
+        "How VAT works, how to add VAT to a net price and remove it from a gross one, the formulas with examples, and a free VAT calculator to check them.",
       intro:
         "VAT (value-added tax) is a percentage added to most goods and services. The two everyday tasks are adding VAT to a net price and pulling it back out of a gross one. Here are both, the simple formulas, and a free calculator.",
       sections: [
@@ -1847,7 +1847,7 @@ const unilateralNdaGuide: Guide = {
     ru: {
       title: "Что такое одностороннее NDA?",
       description:
-        "Одностороннее NDA простыми словами — что это, как работает, когда применять, имеет ли силу и как создать бесплатно.",
+        "Одностороннее NDA простыми словами: что это, как работает, когда его применять, имеет ли оно силу и как бесплатно составить соглашение.",
       intro:
         "Одностороннее NDA (соглашение о неразглашении) — договор, где одна сторона раскрывает конфиденциальную информацию, а другая обязуется её защищать. Раскрывает только одна сторона. Ниже — что это значит, когда применять и как [создать одностороннее NDA бесплатно](tools/nda).",
       sections: [

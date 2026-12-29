@@ -8,6 +8,7 @@ import { CONTACT_EMAIL } from "@/lib/seo/site";
 const COPY = {
   en: {
     title: "Affiliate Disclosure",
+    meta: "How iznkit earns money: which links are affiliate links, what the Sponsored blocks are, and why a commission does not change the price you pay.",
     intro:
       "Some links on iznkit are affiliate or partner links — including the “You may like” suggestions under our tools.",
     paras: [
@@ -22,6 +23,7 @@ const COPY = {
   },
   ru: {
     title: "Партнёрское раскрытие",
+    meta: "Как зарабатывает iznkit: какие ссылки партнёрские, что такое блоки Sponsored и почему комиссия не меняет цену, которую вы платите на сайте партнёра.",
     intro:
       "Некоторые ссылки на iznkit — партнёрские, включая рекомендации в блоке «Вам может пригодиться» под инструментами.",
     paras: [
@@ -44,7 +46,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const c = COPY[locale];
-  return pageMetadata({ locale, path: "disclosure", title: c.title, description: c.intro });
+  return pageMetadata({ locale, path: "disclosure", title: c.title, description: c.meta });
 }
 
 export default async function DisclosurePage({
