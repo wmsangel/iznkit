@@ -59,7 +59,7 @@ export const MARKETPLACE_COMMISSIONS: MarketplaceCommission[] = [
   {
     id: "wildberries",
     name: "Wildberries",
-    asOf: { en: "not read on 10 Dec 2026", ru: "не прочитано 10.12.2026" },
+    asOf: { en: "checked 28 Dec 2026: seller sign-in required", ru: "проверено 28.12.2026: нужен вход продавца" },
     officialUrl: "https://seller.wildberries.ru/dynamic-product-categories/commission",
     headers: H,
     structure: {
@@ -68,8 +68,8 @@ export const MARKETPLACE_COMMISSIONS: MarketplaceCommission[] = [
     },
     rows: [],
     note: {
-      en: "The official page refused automated access on 10 December 2026 (HTTP 418), so no Wildberries percentages are shown. Look up your item type on the official page or in the seller account (the page asks you to sign in to the seller account).",
-      ru: "10.12.2026 официальная страница отказала автоматическому доступу (HTTP 418), поэтому процентов Wildberries здесь нет. Свой предмет смотрите на официальной странице или в кабинете продавца (страница просит войти в кабинет).",
+      en: "No Wildberries percentages are shown, because the official page is behind the seller sign-in. Look up your item type on the official page or in the seller account.",
+      ru: "Процентов Wildberries здесь нет: официальная страница открывается только после входа продавца. Свой предмет смотрите на официальной странице или в кабинете продавца.",
     },
   },
   {
