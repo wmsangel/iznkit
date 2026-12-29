@@ -15,6 +15,7 @@ import { DesignPicker } from "./design-picker";
 import { getThemeAccent } from "@/lib/design/themes";
 import { Actions } from "./hourly-tool";
 
+import { BusinessProfileBar } from "./business-profile-bar";
 const SKU = "tool:inspection";
 const STORAGE_KEY = "izn.tools:inspection:draft";
 const MAX_PHOTOS = 10;
@@ -190,6 +191,14 @@ export function InspectionTool({ locale }: { locale: Locale }) {
     <div className="grid lg:grid-cols-2 gap-8">
       {/* Form */}
       <div className="space-y-6">
+        <BusinessProfileBar
+          locale={locale}
+          tool="inspection-report"
+          ready={hydrated}
+          name={data.inspector}
+          details={data.inspectorDetails}
+          onApply={(p) => setData((d) => ({ ...d, inspector: p.name, inspectorDetails: p.details }))}
+        />
         <div className="flex justify-end -mb-2">
           <button
             type="button"

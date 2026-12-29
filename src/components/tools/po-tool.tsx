@@ -10,6 +10,7 @@ import { Actions } from "./hourly-tool";
 import { DesignPicker } from "./design-picker";
 import { getThemeAccent } from "@/lib/design/themes";
 
+import { BusinessProfileBar } from "./business-profile-bar";
 const SKU = "tool:purchase-order";
 const STORAGE_KEY = "izn.tools:po:draft";
 const MAX_LOGO_BYTES = 1024 * 1024;
@@ -124,6 +125,15 @@ export function PoTool({ locale }: { locale: Locale }) {
   return (
     <div className="grid lg:grid-cols-2 gap-8">
       <div className="space-y-6">
+        <BusinessProfileBar
+          locale={locale}
+          tool="purchase-order"
+          ready={hydrated}
+          name={data.buyerName}
+          details={data.buyerDetails}
+          logo={data.logo}
+          onApply={(p) => setData((d) => ({ ...d, buyerName: p.name, buyerDetails: p.details, logo: p.logo ?? d.logo }))}
+        />
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-3">
             {data.logo ? (

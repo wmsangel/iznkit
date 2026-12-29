@@ -45,6 +45,7 @@ const invoice: Content = {
     intro:
       "Create a professional invoice online and download it as a clean PDF in under a minute. This free invoice generator is built for freelancers, contractors, and small businesses who need a good-looking, ready-to-send invoice without signing up or installing anything. Fill in your details, add line items, set a tax rate, and watch the live preview update instantly.",
     benefits: [
+      "Save your business details once: they fill in across invoice, quote, purchase order, receipt and inspection report, and stay in this browser",
       "No sign-up, no account — start typing and download",
       "Add your own logo and pick from multiple currencies",
       "Automatic subtotal, tax, and total calculation",
@@ -96,6 +97,7 @@ const invoice: Content = {
     intro:
       "Создайте профессиональный счёт (инвойс) онлайн и скачайте его чистым PDF меньше чем за минуту. Этот бесплатный генератор счетов сделан для фрилансеров, самозанятых и малого бизнеса, которым нужен аккуратный, готовый к отправке счёт без регистрации и установки программ. Заполните реквизиты, добавьте позиции, укажите ставку налога — и следите за живым превью, которое обновляется мгновенно.",
     benefits: [
+      "Реквизиты сохраняются один раз и подставляются в счёт, смету/КП, заказ поставщику, квитанцию и акт осмотра; хранятся в этом браузере",
       "Без регистрации и аккаунта — просто заполняйте и скачивайте",
       "Свой логотип и выбор из нескольких валют",
       "Автоматический расчёт подытога, налога и итоговой суммы",
@@ -360,6 +362,7 @@ const inspection: Content = {
     intro:
       "Write a clean inspection report on the spot. Add what you checked with a status, snap or upload photos with captions, and get a consistent, professional PDF — ideal for property handovers, vehicle checks, equipment audits and site visits. Everything stays on your device until you download.",
     benefits: [
+      "Save your business details once: they fill in across invoice, quote, purchase order, receipt and inspection report, and stay in this browser",
       "Checklist with OK / Issue / N/A statuses",
       "Attach photos with captions, resized automatically",
       "Object, inspector, date and report number filled in",
@@ -407,6 +410,7 @@ const inspection: Content = {
     intro:
       "Составьте аккуратный акт осмотра прямо на месте. Добавьте, что проверяли, со статусом, приложите фото с подписями — и получите единый профессиональный PDF. Идеально для приёмки жилья, осмотра авто, проверки оборудования и выездов на объект. Всё остаётся на вашем устройстве до момента скачивания.",
     benefits: [
+      "Реквизиты сохраняются один раз и подставляются в счёт, смету/КП, заказ поставщику, квитанцию и акт осмотра; хранятся в этом браузере",
       "Чек-лист со статусами Норма / Замечание / Н/П",
       "Фото с подписями, автоматически уменьшаются",
       "Объект, осматривающий, дата и номер акта — в шапке",
@@ -651,6 +655,7 @@ const receipt: Content = {
     intro:
       "Give your customer a clean receipt the moment they pay. This receipt generator turns a few details — who paid, for what, how, and how much — into a tidy, branded PDF with a clear PAID mark. No sign-up, no spreadsheet; just fill in and download.",
     benefits: [
+      "Save your business details once: they fill in across invoice, quote, purchase order, receipt and inspection report, and stay in this browser",
       "A clear PAID proof-of-payment your customer trusts",
       "Cash, card or bank transfer — your payment method shown",
       "Add your logo and pick from multiple currencies",
@@ -698,6 +703,7 @@ const receipt: Content = {
     intro:
       "Выдайте клиенту аккуратную квитанцию сразу после оплаты. Генератор превращает несколько полей — кто платил, за что, как и сколько — в опрятный брендированный PDF с пометкой «ОПЛАЧЕНО». Без регистрации и таблиц: заполните и скачайте.",
     benefits: [
+      "Реквизиты сохраняются один раз и подставляются в счёт, смету/КП, заказ поставщику, квитанцию и акт осмотра; хранятся в этом браузере",
       "Понятное подтверждение оплаты с пометкой «ОПЛАЧЕНО»",
       "Наличные, карта или перевод — способ оплаты в чеке",
       "Свой логотип и выбор из нескольких валют",
@@ -845,6 +851,7 @@ const quote: Content = {
     intro:
       "Win the work with a quote that looks the part. This quote and estimate generator turns your scope, line items and price into a clean, branded PDF with a clear total and a valid-until date — the kind of proposal clients say yes to. Free to build, a small fee to download.",
     benefits: [
+      "Save your business details once: they fill in across invoice, quote, purchase order, receipt and inspection report, and stay in this browser",
       "Professional, branded PDF quote in minutes",
       "Line items with automatic totals and optional tax",
       "A valid-until date that nudges a decision",
@@ -892,6 +899,7 @@ const quote: Content = {
     intro:
       "Выигрывайте заказы с КП, которое выглядит солидно. Генератор сметы и КП превращает объём работ, позиции и цену в аккуратный брендированный PDF с понятным итогом и сроком действия — предложение, на которое легко ответить «да». Собрать бесплатно, скачать — за небольшую плату.",
     benefits: [
+      "Реквизиты сохраняются один раз и подставляются в счёт, смету/КП, заказ поставщику, квитанцию и акт осмотра; хранятся в этом браузере",
       "Профессиональное брендированное КП за минуты",
       "Позиции с авторасчётом и налогом по желанию",
       "Срок действия предложения подталкивает к решению",
@@ -1321,6 +1329,7 @@ const po: Content = {
     intro:
       "Order from a supplier without the back-and-forth. This purchase order generator turns your buyer and supplier details, line items and a delivery date into a clean, numbered PO you can send and reference. Free to build, a small fee to download the clean PDF.",
     benefits: [
+      "Save your business details once: they fill in across invoice, quote, purchase order, receipt and inspection report, and stay in this browser",
       "A numbered PO your supplier can act on",
       "Buyer and supplier details, delivery date and terms",
       "Line items with automatic totals and optional tax",
@@ -1368,6 +1377,7 @@ const po: Content = {
     intro:
       "Заказывайте у поставщика без лишней переписки. Генератор превращает данные покупателя и поставщика, позиции и дату поставки в аккуратный пронумерованный заказ, который можно отправить и на который удобно ссылаться. Собрать бесплатно, скачать чистый PDF — за небольшую плату.",
     benefits: [
+      "Реквизиты сохраняются один раз и подставляются в счёт, смету/КП, заказ поставщику, квитанцию и акт осмотра; хранятся в этом браузере",
       "Пронумерованный заказ, понятный поставщику",
       "Данные сторон, дата поставки и условия",
       "Позиции с авторасчётом и налогом по желанию",
