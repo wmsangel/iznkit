@@ -7,7 +7,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { useToolUsed } from "@/lib/tools/use-tool-used";
 import { useHydrateFromUrl, numParam } from "@/lib/tools/share";
 import { ShareLink } from "./share-link";
-import { MarketplacePreset } from "./marketplace-preset";
+import { OzonPicker } from "./ozon-picker";
 import { priceForMargin, unitResult } from "@/lib/tools/marketplace-math";
 
 function fmt(n: number): string {
@@ -59,7 +59,18 @@ export function MarketplacePriceTool({ locale }: { locale: Locale }) {
   return (
     <div onInput={markUsed} className="grid lg:grid-cols-2 gap-8">
       <div className="space-y-4 self-start">
-        <MarketplacePreset locale={locale} tool="marketplace-price" price={price} commissionPct={commissionPct} onPick={setCommissionPct} />
+        <OzonPicker
+          locale={locale}
+          tool="marketplace-price"
+          price={price}
+          current={{ commissionPct, logistics, returnLogistics }}
+          onApply={(v) => {
+            setCommissionPct(v.commissionPct);
+            if (v.logistics !== undefined) setLogistics(v.logistics);
+            if (v.returnLogistics !== undefined) setReturnLogistics(v.returnLogistics);
+            markUsed();
+          }}
+        />
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className={labelCls}>{t.cost}</label>

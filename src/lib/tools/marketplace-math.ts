@@ -45,18 +45,3 @@ export function priceForMargin(marginPct: number, c: SellerCosts): number {
   const denom = 1 - (c.commissionPct + c.acquiringPct + marginPct) / 100;
   return denom > 1e-9 ? (c.cost + logisticsPerSale(c) + c.otherFees) / denom : NaN;
 }
-
-/**
- * Only rates read on the marketplace's own page. Ozon: special rates for cheap
- * goods, "most categories", FBO / FBO Fresh / FBS, in force from 16.12.2026,
- * read 29.12.2026. Sellers in Russia.
- */
-export const COMMISSION_PRESETS = [
-  { id: "ozon-100", pct: 17, min: 0, max: 100 },
-  { id: "ozon-300", pct: 23, min: 101, max: 300 },
-] as const;
-
-export type PresetId = (typeof COMMISSION_PRESETS)[number]["id"];
-
-export const OZON_TARIFF_URL =
-  "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions";

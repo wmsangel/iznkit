@@ -2,8 +2,8 @@
  * Marketplace seller commissions (Ozon / Wildberries / Yandex Market).
  *
  * Only figures read on the marketplace's own official page are published, each with
- * its page and the check date. Ozon: read in a normal browser on 2026-12-29 (category
- * tables are downloadable files and are not copied). Wildberries asks for a seller
+ * its page and the check date. Ozon: read on 2026-12-29 (the full tables
+ * live in public/data/ozon and feed the calculators). Wildberries asks for a seller
  * sign-in, so no percentages are shown. Category tables from seller blogs were removed:
  * they contradicted the official Yandex page.
  */
@@ -52,8 +52,8 @@ export const MARKETPLACE_COMMISSIONS: MarketplaceCommission[] = [
       { cat: { en: "FBS shipment handling at a partner point, or at a sorting centre with trusted or per-piece acceptance (from 29 September 2026)", ru: "Обработка отправления FBS в партнёрском пункте или в сортцентре при доверительной и поштучной приёмке (с 29 сентября 2026)" }, rate: "10 ₽" },
     ],
     note: {
-      en: "Rates for the other categories and logistics tariffs are published as downloadable tables on the same page; we do not copy them. Acquiring is set by the bank that processes the payment. Some partner points charge a different handling fee. Read 29 December 2026.",
-      ru: "Ставки по остальным категориям и тарифы логистики опубликованы на той же странице скачиваемыми таблицами, мы их не копируем. Тариф эквайринга устанавливает банк, принявший платёж. В отдельных пунктах приёма плата за обработку другая. Прочитано 29.12.2026.",
+      en: "Rates for every product type and the logistics tariffs are searchable in our payout and price calculators. Acquiring is set by the bank that processes the payment. Some partner points charge a different handling fee. Read 29 December 2026.",
+      ru: "Ставки по всем типам товаров и тарифы логистики можно найти в наших калькуляторах выплаты и цены. Тариф эквайринга устанавливает банк, принявший платёж. В отдельных пунктах приёма плата за обработку другая. Прочитано 29.12.2026.",
     },
   },
   {

@@ -4294,9 +4294,10 @@ const mpPayoutContent: Content = {
   en: {
     intro:
       "Work out exactly what a marketplace keeps from a sale and what reaches your payout. Enter the sell price, the category commission, per-order logistics and any other fees, and the calculator shows the commission amount, total deductions, your payout and the effective take rate. Everything runs in your browser.",
-    benefits: ["Acquiring, buyout rate and return logistics; break-even price", "See your payout after commission and fees", "Effective take rate as a single percentage", "Works for Ozon, Wildberries, Yandex Market and others", "Any category commission and logistics cost", "Share the result with a link"],
+    benefits: ["Ozon commission by product type and logistics by volume and cluster (Russia)", "Acquiring, buyout rate and return logistics; break-even price", "See your payout after commission and fees", "Effective take rate as a single percentage", "Works for Ozon, Wildberries, Yandex Market and others", "Any category commission and logistics cost", "Share the result with a link"],
     steps: ["Enter the sell price.", "Add the category commission percentage.", "Add per-order logistics and any other fees.", "Read your payout and effective take rate."],
     faq: [
+      { q: "Where do the Ozon figures come from?", a: "From Ozon's own commission and logistics tables, linked on its seller help page. Press \"Fill in Ozon tariffs\", find your product type, pick the scheme, volume and clusters. The logistics figure is the ceiling tariff: Ozon may charge less after its reduction coefficient." },
       { q: "How are returns and buyout rate counted?", a: "To sell one unit you ship 100 ÷ buyout orders. Each order that is not bought is charged forward and back, so logistics per sale = forward + (100 ÷ buyout − 1) × (forward + return). At a 100% buyout it is just the forward cost." },
       { q: "What is the break-even price?", a: "The sell price at which profit is zero: (cost + logistics per sale + other fees) ÷ (1 − commission% − acquiring%)." },
       { q: "What is the marketplace take rate?", a: "It's the share of the sell price the marketplace keeps once commission, logistics and other fees are added up — total deductions ÷ sell price. It's the quickest way to compare how much different platforms or categories cost you." },
@@ -4312,8 +4313,8 @@ const mpPayoutContent: Content = {
       title: "Official sources",
       country: "Country: Russia",
       checked: "checked 29 December 2026",
-      links: [{ label: "Ozon: commissions and tariffs (seller help) — the 17% and 23% presets for goods up to 300 ₽", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" }],
-      note: "Every other figure is your own input. Sellers outside Russia should use the tariffs of their own country.",
+      links: [{ label: "Ozon: commissions and tariffs (seller help) — commission table in force from 7 October 2026, logistics table from 24 December 2026", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" }],
+      note: "Cost, acquiring, buyout and Wildberries or Yandex rates are your own input. Sellers outside Russia should use the tariffs of their own country.",
     },
     useCases: ["Comparing payout across marketplaces", "Checking a category's take rate before listing", "Sanity-checking a payout report", "Deciding whether a platform is worth it"],
     metaExtra: "Free marketplace payout calculator — commission, fees and your real payout with the effective take rate. For Ozon, Wildberries, Yandex Market and more.",
@@ -4321,9 +4322,10 @@ const mpPayoutContent: Content = {
   ru: {
     intro:
       "Посчитайте, сколько маркетплейс удержит с продажи и что дойдёт до вашей выплаты. Введите цену продажи, комиссию категории, логистику на заказ и прочие сборы — калькулятор покажет сумму комиссии, все удержания, вашу выплату и эффективный процент удержания. Всё работает в браузере.",
-    benefits: ["Эквайринг, процент выкупа и обратная логистика; цена безубыточности", "Выплата после комиссии и сборов", "Эффективное удержание одним процентом", "Подходит для Ozon, Wildberries, Яндекс Маркета и других", "Любая комиссия категории и стоимость логистики", "Ссылка для передачи результата"],
+    benefits: ["Комиссия Ozon по типу товара и логистика по объёму и кластерам (Россия)", "Эквайринг, процент выкупа и обратная логистика; цена безубыточности", "Выплата после комиссии и сборов", "Эффективное удержание одним процентом", "Подходит для Ozon, Wildberries, Яндекс Маркета и других", "Любая комиссия категории и стоимость логистики", "Ссылка для передачи результата"],
     steps: ["Введите цену продажи.", "Добавьте процент комиссии категории.", "Добавьте логистику на заказ и прочие сборы.", "Смотрите выплату и эффективное удержание."],
     faq: [
+      { q: "Откуда цифры Ozon?", a: "Из таблиц комиссий и логистики самого Ozon, на них ведёт страница справки продавца. Нажмите «Подставить тарифы Ozon», найдите свой тип товара, выберите схему, объём и кластеры. Логистика — предельный тариф: после коэффициента снижения Ozon может взять меньше." },
       { q: "Как учитываются возвраты и процент выкупа?", a: "Чтобы продать одну единицу, отправляют 100 ÷ процент выкупа заказов. Невыкупленный заказ оплачивается в обе стороны, поэтому логистика на продажу = прямая + (100 ÷ выкуп − 1) × (прямая + обратная). При выкупе 100% это просто прямая логистика." },
       { q: "Что такое цена безубыточности?", a: "Цена, при которой прибыль равна нулю: (себестоимость + логистика на продажу + прочие сборы) ÷ (1 − комиссия% − эквайринг%)." },
       { q: "Что такое эффективное удержание маркетплейса?", a: "Это доля цены продажи, которую маркетплейс оставляет себе после суммы комиссии, логистики и прочих сборов — все удержания ÷ цену продажи. Самый быстрый способ сравнить, во сколько обходятся разные площадки или категории." },
@@ -4339,8 +4341,8 @@ const mpPayoutContent: Content = {
       title: "Официальные источники",
       country: "Страна: Россия",
       checked: "проверено 29 декабря 2026",
-      links: [{ label: "Ozon: комиссии и тарифы (справка продавца) — ставки 17% и 23% для товаров до 300 ₽", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" }],
-      note: "Остальные цифры вы вводите сами. Продавцам из других стран нужны тарифы своей страны.",
+      links: [{ label: "Ozon: комиссии и тарифы (справка продавца) — таблица комиссий действует с 07.10.2026, таблица логистики с 24.12.2026", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" }],
+      note: "Себестоимость, эквайринг, выкуп и ставки Wildberries и Яндекс Маркета вы вводите сами. Продавцам из других стран нужны тарифы своей страны.",
     },
     useCases: ["Сравнение выплаты по маркетплейсам", "Проверка удержания категории до листинга", "Сверка отчёта о выплате", "Решение, стоит ли выходить на площадку"],
     metaExtra: "Бесплатный калькулятор выплаты маркетплейса — комиссия, сборы и реальная выплата с эффективным удержанием. Для Ozon, Wildberries, Яндекс Маркета и других.",
@@ -4351,9 +4353,10 @@ const mpPriceContent: Content = {
   en: {
     intro:
       "Set the price by starting from the profit you want. Enter your cost of goods, the category commission, per-order logistics and the margin you're aiming for, and the calculator returns the sell price that leaves exactly that margin once the marketplace takes its cut. Everything runs in your browser.",
-    benefits: ["Acquiring, buyout rate and return logistics; break-even price", "Price backwards from a target margin", "Accounts for commission and per-order logistics", "Warns when a margin is unreachable", "Works for Ozon, Wildberries, Yandex Market and others", "Share the result with a link"],
+    benefits: ["Ozon commission by product type and logistics by volume and cluster (Russia)", "Acquiring, buyout rate and return logistics; break-even price", "Price backwards from a target margin", "Accounts for commission and per-order logistics", "Warns when a margin is unreachable", "Works for Ozon, Wildberries, Yandex Market and others", "Share the result with a link"],
     steps: ["Enter your cost of goods.", "Add the category commission and logistics per order.", "Set the margin you want.", "Read the sell price to list at."],
     faq: [
+      { q: "Where do the Ozon figures come from?", a: "From Ozon's own commission and logistics tables, linked on its seller help page. Press \"Fill in Ozon tariffs\", find your product type, pick the scheme, volume and clusters. The logistics figure is the ceiling tariff: Ozon may charge less after its reduction coefficient." },
       { q: "How are returns and buyout rate counted?", a: "To sell one unit you ship 100 ÷ buyout orders. Each order that is not bought is charged forward and back, so logistics per sale = forward + (100 ÷ buyout − 1) × (forward + return). At a 100% buyout it is just the forward cost." },
       { q: "What is the break-even price?", a: "The sell price at which profit is zero: (cost + logistics per sale + other fees) ÷ (1 − commission% − acquiring%)." },
       { q: "How is the price calculated?", a: "Margin here is profit ÷ sell price. Solving for price gives P = (cost + logistics) ÷ (1 − commission% − margin%). The calculator does this and also shows the resulting profit, commission and markup." },
@@ -4369,8 +4372,8 @@ const mpPriceContent: Content = {
       title: "Official sources",
       country: "Country: Russia",
       checked: "checked 29 December 2026",
-      links: [{ label: "Ozon: commissions and tariffs (seller help) — the 17% and 23% presets for goods up to 300 ₽", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" }],
-      note: "Every other figure is your own input. Sellers outside Russia should use the tariffs of their own country.",
+      links: [{ label: "Ozon: commissions and tariffs (seller help) — commission table in force from 7 October 2026, logistics table from 24 December 2026", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" }],
+      note: "Cost, acquiring, buyout and Wildberries or Yandex rates are your own input. Sellers outside Russia should use the tariffs of their own country.",
     },
     useCases: ["Setting a launch price on a marketplace", "Repricing to protect a target margin", "Checking if a category can hit your margin at all", "Planning a discount floor"],
     metaExtra: "Free marketplace price calculator — the sell price that hits your target margin after commission and logistics. For Ozon, Wildberries, Yandex Market and more.",
@@ -4378,9 +4381,10 @@ const mpPriceContent: Content = {
   ru: {
     intro:
       "Задайте цену, отталкиваясь от нужной прибыли. Введите себестоимость, комиссию категории, логистику на заказ и целевую маржу — калькулятор вернёт цену продажи, при которой после удержаний маркетплейса остаётся ровно эта маржа. Всё работает в браузере.",
-    benefits: ["Эквайринг, процент выкупа и обратная логистика; цена безубыточности", "Цена от целевой маржи", "Учитывает комиссию и логистику на заказ", "Предупреждает, когда маржа недостижима", "Подходит для Ozon, Wildberries, Яндекс Маркета и других", "Ссылка для передачи результата"],
+    benefits: ["Комиссия Ozon по типу товара и логистика по объёму и кластерам (Россия)", "Эквайринг, процент выкупа и обратная логистика; цена безубыточности", "Цена от целевой маржи", "Учитывает комиссию и логистику на заказ", "Предупреждает, когда маржа недостижима", "Подходит для Ozon, Wildberries, Яндекс Маркета и других", "Ссылка для передачи результата"],
     steps: ["Введите себестоимость.", "Добавьте комиссию категории и логистику на заказ.", "Задайте нужную маржу.", "Смотрите цену, по которой выставлять товар."],
     faq: [
+      { q: "Откуда цифры Ozon?", a: "Из таблиц комиссий и логистики самого Ozon, на них ведёт страница справки продавца. Нажмите «Подставить тарифы Ozon», найдите свой тип товара, выберите схему, объём и кластеры. Логистика — предельный тариф: после коэффициента снижения Ozon может взять меньше." },
       { q: "Как учитываются возвраты и процент выкупа?", a: "Чтобы продать одну единицу, отправляют 100 ÷ процент выкупа заказов. Невыкупленный заказ оплачивается в обе стороны, поэтому логистика на продажу = прямая + (100 ÷ выкуп − 1) × (прямая + обратная). При выкупе 100% это просто прямая логистика." },
       { q: "Что такое цена безубыточности?", a: "Цена, при которой прибыль равна нулю: (себестоимость + логистика на продажу + прочие сборы) ÷ (1 − комиссия% − эквайринг%)." },
       { q: "Как считается цена?", a: "Маржа здесь — прибыль ÷ цену продажи. Решая относительно цены, получаем P = (себестоимость + логистика) ÷ (1 − комиссия% − маржа%). Калькулятор делает это и показывает прибыль, комиссию и наценку." },
@@ -4396,8 +4400,8 @@ const mpPriceContent: Content = {
       title: "Официальные источники",
       country: "Страна: Россия",
       checked: "проверено 29 декабря 2026",
-      links: [{ label: "Ozon: комиссии и тарифы (справка продавца) — ставки 17% и 23% для товаров до 300 ₽", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" }],
-      note: "Остальные цифры вы вводите сами. Продавцам из других стран нужны тарифы своей страны.",
+      links: [{ label: "Ozon: комиссии и тарифы (справка продавца) — таблица комиссий действует с 07.10.2026, таблица логистики с 24.12.2026", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" }],
+      note: "Себестоимость, эквайринг, выкуп и ставки Wildberries и Яндекс Маркета вы вводите сами. Продавцам из других стран нужны тарифы своей страны.",
     },
     useCases: ["Стартовая цена при выходе на маркетплейс", "Переоценка под защиту целевой маржи", "Проверка, тянет ли категория вашу маржу вообще", "Планирование нижней границы скидки"],
     metaExtra: "Калькулятор цены для Wildberries, Ozon и Яндекс Маркета: по себестоимости, комиссии, логистике и марже. Какую цену ставить. Бесплатно.",
@@ -4407,12 +4411,12 @@ const mpPriceContent: Content = {
 const mpCommContent: Content = {
   en: {
     intro:
-      "Where to find what Ozon, Wildberries and Yandex Market actually charge sellers. This page links the official tariff page of each marketplace and shows the figures we could read there: Ozon commission for goods up to 300 ₽, and Yandex Market payment acceptance by payout schedule, delivery to the buyer and the special low-price tariff, each with the date we checked. Ozon category tables are downloadable files and Wildberries asks for a seller sign-in, so for those look up your category or item type on the official page. Then put your rate into a calculator to see the profit per order.",
+      "Where to find what Ozon, Wildberries and Yandex Market actually charge sellers. This page links the official tariff page of each marketplace and shows the figures we could read there: Ozon commission for goods up to 300 ₽, and Yandex Market payment acceptance by payout schedule, delivery to the buyer and the special low-price tariff, each with the date we checked. Ozon rates for every product type are built into the payout and price calculators; Wildberries asks for a seller sign-in, so look up your item type there. Then put your rate into a calculator to see the profit per order.",
     benefits: ["Official tariff page of all three marketplaces in one place", "Yandex Market payment, delivery and special-tariff figures with a check date", "Honest about what could not be verified instead of guessing", "One click to the payout, price and unit-economics calculators"],
     steps: ["Open the official page of your marketplace.", "Find your category (Ozon), item type (Wildberries) or placement category (Yandex Market).", "Write down the rate and the date you read it.", "Put the rate into a calculator to price the product."],
     faq: [
       { q: "Where are the commission tables by category?", a: "On the marketplaces' own pages, linked in each block. We removed the category ranges that came from seller blogs because they could not be matched to an official source and contradicted the official Yandex Market page." },
-      { q: "Why are most Ozon and all Wildberries percentages missing?", a: "Ozon publishes category rates as downloadable tables and the Wildberries page asks for a seller sign-in. We publish only figures we have read on the official page: for Ozon those are the rates for goods up to 300 ₽." },
+      { q: "Where are the Ozon and Wildberries percentages by category?", a: "Ozon's rates by product type are too many for one table here (about 9,300 types), so they are searchable inside the payout and price calculators. The Wildberries page asks for a seller sign-in, so no Wildberries percentages are shown." },
       { q: "Which Yandex Market fees are shown?", a: "Payment acceptance by payout schedule (1.6%, 2.3%, 2.8%, 3.3%), 0.12 ₽ per distinct SKU, delivery to the buyer at 5% of the price up to 1000 ₽, and the 42% special tariff for items up to 300 ₽ and 5 l valid until 16 January 2027. Source: the official Yandex Market rates pages, read 28 December 2026." },
       { q: "How do I turn a commission into profit?", a: "Put the rate into the marketplace payout, price or unit-economics calculators. They add logistics, storage and your cost of goods to show the real profit per order." },
       {
@@ -4436,12 +4440,12 @@ const mpCommContent: Content = {
   },
   ru: {
     intro:
-      "Где посмотреть, сколько на самом деле берут с продавцов Ozon, Wildberries и Яндекс Маркет. Здесь собраны ссылки на официальные страницы тарифов каждой площадки и цифры, которые удалось прочитать: комиссия Ozon для товаров до 300 ₽ и сборы Яндекс Маркета — приём платежа по графику выплат, доставка покупателю и специальный тариф для дешёвых товаров, у каждой цифры дата проверки. Ставки Ozon по категориям лежат в скачиваемых таблицах, а Wildberries просит войти в кабинет продавца, поэтому свою категорию или предмет смотрите на официальной странице. Затем подставьте ставку в калькулятор и узнайте прибыль с заказа.",
+      "Где посмотреть, сколько на самом деле берут с продавцов Ozon, Wildberries и Яндекс Маркет. Здесь собраны ссылки на официальные страницы тарифов каждой площадки и цифры, которые удалось прочитать: комиссия Ozon для товаров до 300 ₽ и сборы Яндекс Маркета — приём платежа по графику выплат, доставка покупателю и специальный тариф для дешёвых товаров, у каждой цифры дата проверки. Ставки Ozon по всем типам товаров встроены в калькуляторы выплаты и цены; Wildberries просит войти в кабинет продавца, поэтому свой предмет смотрите там. Затем подставьте ставку в калькулятор и узнайте прибыль с заказа.",
     benefits: ["Официальные страницы тарифов трёх площадок в одном месте", "Приём платежа, доставка и специальный тариф Яндекс Маркета с датой проверки", "Честно сказано, что проверить не удалось, вместо догадок", "В один клик к калькуляторам выплаты, цены и юнит-экономики"],
     steps: ["Откройте официальную страницу своей площадки.", "Найдите свою категорию (Ozon), предмет (Wildberries) или категорию размещения (Яндекс Маркет).", "Запишите ставку и дату, когда вы её прочитали.", "Подставьте ставку в калькулятор, чтобы посчитать цену товара."],
     faq: [
       { q: "Где таблицы комиссий по категориям?", a: "На страницах самих площадок, ссылки в каждом блоке. Диапазоны по категориям из блогов продавцов мы убрали: их нельзя было привязать к официальному источнику, а на Яндекс Маркете они расходились с официальной страницей." },
-      { q: "Почему нет большинства ставок Ozon и ставок Wildberries?", a: "Ozon публикует ставки по категориям скачиваемыми таблицами, а Wildberries просит войти в кабинет продавца. Мы публикуем только цифры, прочитанные на официальной странице, поэтому в этих двух блоках только ссылка." },
+      { q: "Где проценты Ozon и Wildberries по категориям?", a: "Типов товаров у Ozon около 9300, для одной таблицы это слишком много, поэтому они ищутся прямо в калькуляторах выплаты и цены. Страница Wildberries открывается только после входа продавца, поэтому процентов Wildberries здесь нет." },
       { q: "Какие комиссии Яндекс Маркета показаны?", a: "Приём платежа по графику выплат (1,6%, 2,3%, 2,8%, 3,3%), 0,12 ₽ за каждый уникальный SKU, доставка покупателю 5% от цены, не более 1000 ₽, и специальный тариф 42% для товаров до 300 ₽ и до 5 л, действует до 16 января 2027 года. Источник: официальные страницы тарифов Яндекс Маркета, прочитано 28.12.2026." },
       { q: "Как из комиссии получить прибыль?", a: "Подставьте ставку в калькуляторы выплаты, цены или юнит-экономики: они добавят логистику, хранение и себестоимость и покажут реальную прибыль с заказа." },
       {
