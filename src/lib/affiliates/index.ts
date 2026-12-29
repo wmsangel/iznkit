@@ -64,8 +64,8 @@ export const AFFILIATES: Record<string, Offer[]> = {
       url: "https://dhwnh.com/g/xc497owldv330d4f803ca9584d7a68/",
       net: "admitad",
       blurb: {
-        en: "Block ads and trackers everywhere — plus a fast, private VPN.",
-        ru: "Блокировка рекламы и трекеров везде — плюс быстрый приватный VPN.",
+        en: "Fast private VPN from the makers of the AdGuard ad blocker.",
+        ru: "Быстрый приватный VPN от создателей блокировщика рекламы AdGuard.",
       },
     },
     {
@@ -131,18 +131,9 @@ export const AFFILIATES: Record<string, Offer[]> = {
         ru: "Безлимит шаблонов, шрифтов, фото, видео и музыки — одна подписка.",
       },
     },
-    {
-      id: "wps-office",
-      name: "WPS Office",
-      // LIVE affiliate link (Indoleads, CPS 30% + CPI, source=iznkit). First-time
-      // subscriptions only; traffic from IN/JP/CN is prohibited by the offer.
-      url: "https://z03o.xyz/6ad7745b5a953",
-      net: "indoleads",
-      blurb: {
-        en: "Free office suite with ready-made Writer, Spreadsheet and Presentation templates.",
-        ru: "Бесплатный офисный пакет с готовыми шаблонами документов, таблиц и презентаций.",
-      },
-    },
+    // WPS Office (Indoleads, z03o.xyz) DISABLED 2026-12-29: clicks from live pages
+    // landed on aliexpress.ru and then on a Partnerize "Invalid Link" (HTTP 400).
+    // Re-add only with a destination verified in a browser.
   ],
   "pdf-tools": [
     {
@@ -156,18 +147,7 @@ export const AFFILIATES: Record<string, Offer[]> = {
         ru: "Редактируйте, конвертируйте, заполняйте и подписывайте PDF на любом устройстве — лёгкая замена Acrobat.",
       },
     },
-    {
-      id: "wps-office-pdf",
-      name: "WPS Office",
-      // LIVE affiliate link (Indoleads, CPS 30% + CPI, source=iznkit). First-time
-      // subscriptions only; traffic from IN/JP/CN is prohibited by the offer.
-      url: "https://z03o.xyz/6ad7745b5a953",
-      net: "indoleads",
-      blurb: {
-        en: "Free office suite — open, edit and convert Word, Excel, PowerPoint and PDF on any device.",
-        ru: "Бесплатный офисный пакет — открывайте, редактируйте и конвертируйте Word, Excel, PowerPoint и PDF на любом устройстве.",
-      },
-    },
+    // WPS Office removed here too — same link, see creative-assets.
   ],
 };
 
