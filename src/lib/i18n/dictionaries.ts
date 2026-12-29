@@ -1090,7 +1090,7 @@ const en = {
     working: "Preparing…",
     reset: "Reset",
     error: "Could not generate the PDF. Try again.",
-    disclaimer: "This produces a счёт-фактура in the official (Постановление 1137) layout for you to check, sign and issue. Traceability columns (12–14) are filled separately for traceable goods. Not tax advice — verify against the current form.",
+    disclaimer: "This produces a счёт-фактура in a layout following Постановление 1137 for you to check, sign and issue. Traceability columns (12–14) are filled separately for traceable goods. Not tax advice — verify against the current form.",
     free: "Free · no sign-up",
   },
   upd: {

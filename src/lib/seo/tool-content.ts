@@ -4650,7 +4650,7 @@ const mpTaxContent: Content = {
 const schetFakturaContent: Content = {
   en: {
     intro:
-      "Create a Russian счёт-фактура (VAT invoice) in the official Постановление 1137 layout — fill in the seller and buyer with their ИНН/КПП, add line items with their VAT rate, and download a ready PDF to check, sign and issue. Per-line VAT and totals are worked out for you. Everything runs in your browser; the data is only sent to generate the PDF and is not stored. Free, no sign-up.",
+      "Create a Russian счёт-фактура (VAT invoice) in a layout following Постановление 1137 — fill in the seller and buyer with their ИНН/КПП, add line items with their VAT rate, and download a ready PDF to check, sign and issue. Per-line VAT and totals are worked out for you. Everything runs in your browser; the data is only sent to generate the PDF and is not stored. Free, no sign-up.",
     benefits: ["1137 column layout (graphs 1–11, lines 5а and 5б)", "Per-line VAT at 22% / 20% (shipments before 2026) / 10% / 0% / exempt", "Seller and buyer with ИНН/КПП, consignor/consignee", "Totals: ex-VAT, VAT and total payable", "Sole-trader mode with ОГРНИП", "Free PDF — no sign-up"],
     steps: ["Fill in the seller and buyer details.", "Add line items with quantity, price and VAT rate.", "Add the document number, date and currency.", "Download the счёт-фактура PDF."],
     faq: [
@@ -4671,7 +4671,7 @@ const schetFakturaContent: Content = {
       note: "The form has line 5а (shipping document) and line 5б (advance invoice). Columns 1б and 12–14 are not filled by this generator.",
     },
     useCases: ["Issuing a счёт-фактура as a VAT payer", "A one-off invoice without accounting software", "A template to fill and sign by hand", "Checking the 1137 column layout"],
-    metaExtra: "Free счёт-фактура generator — a Russian VAT invoice PDF in the official Постановление 1137 layout, with per-line VAT and ИНН/КПП. Runs in your browser.",
+    metaExtra: "Free счёт-фактура generator — a Russian VAT invoice PDF in a layout following Постановление 1137, with per-line VAT and ИНН/КПП. Runs in your browser.",
   },
   ru: {
     intro:
