@@ -5,6 +5,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { SigTool } from "@/components/tools/sig-tool";
 import { ToolContent } from "@/components/tool-content";
+import { ToolAnswer, ToolSample } from "@/components/tool-answer";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getToolContent } from "@/lib/seo/tool-content";
 import { getTool } from "@/lib/tools/registry";
@@ -49,7 +50,9 @@ export default async function SigPage({
       </div>
       <p className="mt-2 text-lg text-[var(--muted)] max-w-2xl">{dict.sig.subtitle}</p>
       <div className="mt-10">
+        <ToolAnswer locale={locale} slug={SLUG} />
         <SigTool locale={locale} />
+        <ToolSample locale={locale} slug={SLUG} />
       </div>
       {entry ? (
         <ToolContent locale={locale} slug={SLUG} toolTitle={dict.sig.title} toolBlurb={entry.tool.blurb[locale]} priceCents={entry.tool.priceCents} />

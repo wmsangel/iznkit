@@ -5161,7 +5161,7 @@ const cronBuilderContent: Content = {
 const colorPaletteContent: Content = {
   en: {
     intro:
-      "Generate a color palette from any base color — tints (lighter), shades (darker), plus complementary, analogous and triad harmonies. Click any swatch to copy its hex. Pure HSL math in your browser; nothing is uploaded. Built for “color palette generator”, “color shades” and “tints and shades” searches alongside our color converter. Free, no sign-up.",
+      "Generate a color palette from any base color — tints (lighter), shades (darker), plus complementary, analogous and triad harmonies. Click any swatch to copy its hex. Pure HSL math in your browser; nothing is uploaded. Free, no sign-up.",
     benefits: [
       "Tints and shades in stepped scales",
       "Complementary, analogous and triad harmonies",
@@ -5188,7 +5188,7 @@ const colorPaletteContent: Content = {
   },
   ru: {
     intro:
-      "Сгенерируйте палитру из любого базового цвета — оттенки светлее (tints) и темнее (shades), плюс комплементарная, аналоговые и триадная гармонии. Клик по свотчу копирует hex. Чистая HSL-математика в браузере; ничего не загружается. Рядом с нашим конвертером цветов — под запросы «color palette generator», «color shades», «tints and shades». Бесплатно, без регистрации.",
+      "Сгенерируйте палитру из любого базового цвета — оттенки светлее (tints) и темнее (shades), плюс комплементарная, аналоговые и триадная гармонии. Клик по свотчу копирует hex. Чистая HSL-математика в браузере; ничего не загружается. Бесплатно, без регистрации.",
     benefits: [
       "Светлее и темнее ступенями",
       "Комплементарная, аналоговые и триадная гармонии",

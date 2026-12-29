@@ -5,6 +5,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { ColorPaletteTool } from "@/components/tools/color-palette-tool";
 import { ToolContent } from "@/components/tool-content";
+import { ToolAnswer, ToolSample } from "@/components/tool-answer";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getToolContent } from "@/lib/seo/tool-content";
 import { getTool } from "@/lib/tools/registry";
@@ -36,7 +37,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <span className="text-xs font-semibold rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-3 py-1">{dict.colorPalette.free}</span>
       </div>
       <p className="mt-2 text-lg text-[var(--muted)] max-w-2xl">{dict.colorPalette.subtitle}</p>
+      <ToolAnswer locale={locale} slug={SLUG} />
       <div className="mt-10"><ColorPaletteTool locale={locale} /></div>
+      <ToolSample locale={locale} slug={SLUG} />
       {entry ? <ToolContent locale={locale} slug={SLUG} toolTitle={dict.colorPalette.title} toolBlurb={entry.tool.blurb[locale]} priceCents={entry.tool.priceCents} /> : null}
     </div>
   );
