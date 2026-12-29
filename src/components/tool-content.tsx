@@ -210,6 +210,25 @@ export function ToolContent({
             </div>
           ) : null}
 
+          {content.sources ? (
+            <div id="sources" className="mt-12 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-sm">
+              <h2 className="text-base font-semibold">{content.sources.title}</h2>
+              <p className="mt-1 text-[var(--muted)]">
+                {content.sources.country} · {content.sources.checked}
+              </p>
+              <ul className="mt-2 list-disc pl-5 space-y-1">
+                {content.sources.links.map((l) => (
+                  <li key={l.url}>
+                    <a href={l.url} target="_blank" rel="noopener nofollow" className="underline text-[var(--muted)]">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-[var(--muted)]">{content.sources.note}</p>
+            </div>
+          ) : null}
+
           <h2 className="mt-12 text-xl font-semibold">{dict.content.faq}</h2>
           <div className="mt-4 divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {content.faq.map((f) => (

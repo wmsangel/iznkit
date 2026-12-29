@@ -45,6 +45,10 @@ export interface SfData {
   consignee: string;
   /** 5 — к платёжно-расчётному документу */
   paymentDoc: string;
+  /** 5а — документ об отгрузке: наименование, №, дата */
+  shipDoc: string;
+  /** 5б — авансовый счёт-фактура (№, дата, исправления), с 01.04.2026 */
+  advanceDoc: string;
   /** 6 / 6а / 6б — покупатель */
   buyerName: string;
   buyerAddress: string;
@@ -127,6 +131,8 @@ export function emptySf(): SfData {
     number: "1",
     date: today,
     correction: "",
+    shipDoc: "",
+    advanceDoc: "",
     sellerName: "",
     sellerAddress: "",
     sellerInn: "",

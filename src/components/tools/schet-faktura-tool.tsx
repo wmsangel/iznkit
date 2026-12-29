@@ -144,6 +144,8 @@ export function SchetFakturaTool({ locale }: { locale: Locale }) {
         {field("number", t.number)}
         {field("date", t.date)}
         {field("paymentDoc", t.paymentDoc)}
+        {field("shipDoc", t.shipDoc)}
+        {field("advanceDoc", t.advanceDoc)}
         {field("govContract", t.govContract)}
         {field("currencyName", t.currencyName)}
         {field("currencyCode", t.currencyCode)}

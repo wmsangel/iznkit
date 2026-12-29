@@ -126,6 +126,8 @@ export function SchetFakturaDocument({ data, brand }: { data: SfData; brand: str
         <Field label="Грузоотправитель и его адрес" value={data.shipper} />
         <Field label="Грузополучатель и его адрес" value={data.consignee} />
         <Field label="К платёжно-расчётному документу №" value={data.paymentDoc} />
+        <Field label="Документ об отгрузке: наименование, №, дата" value={data.shipDoc} />
+        <Field label="Счёт-фактура на аванс №, дата" value={data.advanceDoc} />
         <Field label="Покупатель" value={data.buyerName} />
         <Field label="Адрес" value={data.buyerAddress} />
         <Field label="ИНН / КПП покупателя" value={buyerInnKpp} />
@@ -239,8 +241,8 @@ export function SchetFakturaDocument({ data, brand }: { data: SfData; brand: str
         </View>
 
         <Text style={s.note}>
-          Документ сформирован по форме счёта-фактуры (Постановление Правительства РФ № 1137).
-          Графы прослеживаемости (12, 12а, 13, 14) заполняются отдельно для прослеживаемых товаров.
+          Документ сформирован по форме счёта-фактуры (Постановление Правительства РФ № 1137 в ред. постановления от 23.01.2026 № 26).
+          Графы 1б (код вида товара) и 12–14 (прослеживаемость) не заполняются: они нужны для экспорта в ЕАЭС и прослеживаемых товаров.
           Перед применением сверьте реквизиты с действующей редакцией формы.
         </Text>
 

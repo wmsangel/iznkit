@@ -8,7 +8,7 @@ import verified from "./verified-sources.json";
  * here until it is checked by hand and added to tests/verified-sources.json.
  */
 const FILES = ["src/lib/llc/states.ts", "src/lib/tools/marketplace-commissions.ts", "src/lib/seo/tool-content.ts"];
-const PATTERN = /(?:formation|periodic|fixedTax|expedite|publication|officialUrl|sourceUrl):\s*"(https?:\/\/[^"]+)"/g;
+const PATTERN = /(?:formation|periodic|fixedTax|expedite|publication|officialUrl|sourceUrl|url):\s*"(https?:\/\/[^"]+)"/g;
 
 describe("source links are on the verified list", () => {
   const used = FILES.flatMap((f) => [...readFileSync(f, "utf8").matchAll(PATTERN)].map((m) => m[1]));

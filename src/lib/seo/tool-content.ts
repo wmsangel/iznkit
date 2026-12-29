@@ -19,6 +19,14 @@ export interface ToolContent {
   useCases: string[];
   /** Extra keyword-rich sentence for meta description fallback. */
   metaExtra: string;
+  /** Official sources shown on the page, with the country and the date they were checked. */
+  sources?: {
+    title: string;
+    country: string;
+    checked: string;
+    links: { label: string; url: string }[];
+    note: string;
+  };
   /** Optional platform how-to with an official source and the date it was checked. */
   guide?: {
     title: string;
@@ -4358,32 +4366,54 @@ const mpCommContent: Content = {
     steps: ["Open the official page of your marketplace.", "Find your category (Ozon), item type (Wildberries) or placement category (Yandex Market).", "Write down the rate and the date you read it.", "Put the rate into a calculator to price the product."],
     faq: [
       { q: "Where are the commission tables by category?", a: "On the marketplaces' own pages, linked in each block. We removed the category ranges that came from seller blogs because they could not be matched to an official source and contradicted the official Yandex Market page." },
-      { q: "Why are there no Ozon and Wildberries percentages?", a: "On 10 December 2026 the official Ozon page redirected endlessly and the Wildberries page refused automated access. We publish only figures we have read on the official page, so those two blocks only link to it." },
-      { q: "Which Yandex Market fees are shown?", a: "Payment acceptance by payout schedule (1.6%, 2.3%, 2.8%, 3.3%), 0.12 ₽ per distinct SKU, delivery to the buyer at 5% of the price up to 1000 ₽, and the 42% special tariff for items up to 300 ₽ and 5 l valid until the end of 2026. Source: the official Yandex Market rates pages, read 10 December 2026." },
+      { q: "Why are there no Ozon and Wildberries percentages?", a: "The Ozon page cannot be read automatically and the Wildberries page asks for a seller sign-in. We publish only figures we have read on the official page, so those two blocks only link to it." },
+      { q: "Which Yandex Market fees are shown?", a: "Payment acceptance by payout schedule (1.6%, 2.3%, 2.8%, 3.3%), 0.12 ₽ per distinct SKU, delivery to the buyer at 5% of the price up to 1000 ₽, and the 42% special tariff for items up to 300 ₽ and 5 l valid until 16 January 2027. Source: the official Yandex Market rates pages, read 28 December 2026." },
       { q: "How do I turn a commission into profit?", a: "Put the rate into the marketplace payout, price or unit-economics calculators. They add logistics, storage and your cost of goods to show the real profit per order." },
       {
         q: "Why do commissions differ between categories?",
         a: "Marketplaces set rates per product type and sometimes by sales model, so the same price can give a different payout. Take the rate for your exact item from the official page or your seller account.",
       },
     ],
+    sources: {
+      title: "Official sources",
+      country: "Country: Russia",
+      checked: "checked 29 December 2026",
+      links: [
+        { label: "Ozon: commissions and tariffs (seller help)", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" },
+        { label: "Wildberries: commission page (seller sign-in required)", url: "https://seller.wildberries.ru/dynamic-product-categories/commission" },
+        { label: "Yandex Market: tariffs (seller help); figures below read on 28 December 2026", url: "https://yandex.ru/support/marketplace/ru/introduction/rates" },
+      ],
+      note: "Percentages are shown only where they were read on the official page. Rates for other countries are not covered.",
+    },
     useCases: ["Finding the right official tariff page quickly", "Checking Yandex Market payment and delivery fees", "Setting a price that survives the commission", "Sanity-checking a payout report"],
     metaExtra: "Official tariff pages of Ozon, Wildberries and Yandex Market sellers, plus verified Yandex Market fees with the check date.",
   },
   ru: {
     intro:
-      "Где посмотреть, сколько на самом деле берут с продавцов Ozon, Wildberries и Яндекс Маркет. Здесь собраны ссылки на официальные страницы тарифов каждой площадки и комиссии Яндекс Маркета, которые удалось прочитать на ней: приём платежа по графику выплат, доставка покупателю и специальный тариф для дешёвых товаров, у каждой цифры дата проверки. Страницы Ozon и Wildberries 10.12.2026 не открылись автоматически, поэтому процентов по ним нет: откройте официальную страницу и найдите свою категорию или предмет. Затем подставьте ставку в калькулятор и узнайте прибыль с заказа.",
+      "Где посмотреть, сколько на самом деле берут с продавцов Ozon, Wildberries и Яндекс Маркет. Здесь собраны ссылки на официальные страницы тарифов каждой площадки и комиссии Яндекс Маркета, которые удалось прочитать на ней: приём платежа по графику выплат, доставка покупателю и специальный тариф для дешёвых товаров, у каждой цифры дата проверки. Страницы Ozon и Wildberries нельзя прочитать без входа или автоматически, поэтому процентов по ним нет: откройте официальную страницу и найдите свою категорию или предмет. Затем подставьте ставку в калькулятор и узнайте прибыль с заказа.",
     benefits: ["Официальные страницы тарифов трёх площадок в одном месте", "Приём платежа, доставка и специальный тариф Яндекс Маркета с датой проверки", "Честно сказано, что проверить не удалось, вместо догадок", "В один клик к калькуляторам выплаты, цены и юнит-экономики"],
     steps: ["Откройте официальную страницу своей площадки.", "Найдите свою категорию (Ozon), предмет (Wildberries) или категорию размещения (Яндекс Маркет).", "Запишите ставку и дату, когда вы её прочитали.", "Подставьте ставку в калькулятор, чтобы посчитать цену товара."],
     faq: [
       { q: "Где таблицы комиссий по категориям?", a: "На страницах самих площадок, ссылки в каждом блоке. Диапазоны по категориям из блогов продавцов мы убрали: их нельзя было привязать к официальному источнику, а на Яндекс Маркете они расходились с официальной страницей." },
-      { q: "Почему нет процентов Ozon и Wildberries?", a: "10.12.2026 официальная страница Ozon бесконечно перенаправляла, а Wildberries отказал автоматическому доступу. Мы публикуем только цифры, прочитанные на официальной странице, поэтому в этих двух блоках только ссылка." },
-      { q: "Какие комиссии Яндекс Маркета показаны?", a: "Приём платежа по графику выплат (1,6%, 2,3%, 2,8%, 3,3%), 0,12 ₽ за каждый уникальный SKU, доставка покупателю 5% от цены, не более 1000 ₽, и специальный тариф 42% для товаров до 300 ₽ и до 5 л, действует до конца 2026 года. Источник: официальные страницы тарифов Яндекс Маркета, прочитано 10.12.2026." },
+      { q: "Почему нет процентов Ozon и Wildberries?", a: "Страницу Ozon нельзя прочитать автоматически, а Wildberries просит войти в кабинет продавца. Мы публикуем только цифры, прочитанные на официальной странице, поэтому в этих двух блоках только ссылка." },
+      { q: "Какие комиссии Яндекс Маркета показаны?", a: "Приём платежа по графику выплат (1,6%, 2,3%, 2,8%, 3,3%), 0,12 ₽ за каждый уникальный SKU, доставка покупателю 5% от цены, не более 1000 ₽, и специальный тариф 42% для товаров до 300 ₽ и до 5 л, действует до 16 января 2027 года. Источник: официальные страницы тарифов Яндекс Маркета, прочитано 28.12.2026." },
       { q: "Как из комиссии получить прибыль?", a: "Подставьте ставку в калькуляторы выплаты, цены или юнит-экономики: они добавят логистику, хранение и себестоимость и покажут реальную прибыль с заказа." },
       {
         q: "Почему комиссии различаются по категориям?",
         a: "Маркетплейсы назначают ставки по типу товара, а иногда и по модели продаж, поэтому при одной цене выплата разная. Берите ставку для своего товара на официальной странице или в кабинете продавца.",
       },
     ],
+    sources: {
+      title: "Официальные источники",
+      country: "Страна: Россия",
+      checked: "проверено 29 декабря 2026",
+      links: [
+        { label: "Ozon: комиссии и тарифы (справка продавца)", url: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions" },
+        { label: "Wildberries: страница комиссий (нужен вход в кабинет продавца)", url: "https://seller.wildberries.ru/dynamic-product-categories/commission" },
+        { label: "Яндекс Маркет: тарифы (справка продавца); цифры ниже прочитаны 28.12.2026", url: "https://yandex.ru/support/marketplace/ru/introduction/rates" },
+      ],
+      note: "Проценты показаны только там, где прочитаны на официальной странице. Тарифы других стран здесь не приведены.",
+    },
     useCases: ["Быстро найти нужную официальную страницу тарифов", "Проверить приём платежа и доставку Яндекс Маркета", "Поставить цену, которая переживёт комиссию", "Сверить отчёт о выплате"],
     metaExtra: "Официальные страницы тарифов Ozon, Wildberries и Яндекс Маркета и проверенные комиссии Яндекс Маркета с датой проверки.",
   },
@@ -4621,34 +4651,52 @@ const schetFakturaContent: Content = {
   en: {
     intro:
       "Create a Russian счёт-фактура (VAT invoice) in the official Постановление 1137 layout — fill in the seller and buyer with their ИНН/КПП, add line items with their VAT rate, and download a ready PDF to check, sign and issue. Per-line VAT and totals are worked out for you. Everything runs in your browser; the data is only sent to generate the PDF and is not stored. Free, no sign-up.",
-    benefits: ["Official 1137 column layout (graphs 1–11)", "Per-line VAT at 22% / 20% (shipments before 2026) / 10% / 0% / exempt", "Seller and buyer with ИНН/КПП, consignor/consignee", "Totals: ex-VAT, VAT and total payable", "Sole-trader mode with ОГРНИП", "Free PDF — no sign-up"],
+    benefits: ["1137 column layout (graphs 1–11, lines 5а and 5б)", "Per-line VAT at 22% / 20% (shipments before 2026) / 10% / 0% / exempt", "Seller and buyer with ИНН/КПП, consignor/consignee", "Totals: ex-VAT, VAT and total payable", "Sole-trader mode with ОГРНИП", "Free PDF — no sign-up"],
     steps: ["Fill in the seller and buyer details.", "Add line items with quantity, price and VAT rate.", "Add the document number, date and currency.", "Download the счёт-фактура PDF."],
     faq: [
       { q: "Which VAT rate should I choose in 2026?", a: "The standard VAT rate is 22% for goods, works and services shipped from 1 January 2026 (Federal Law of 28.11.2025 No. 425-FZ); the reduced 10% rate for listed goods stays. Shipments made before 2026 keep 20%, whatever the payment date. Source: nalog.gov.ru, Federal Tax Service explanations on the 22% rate, checked 9 December 2026. Confirm your own case with an accountant." },
       { q: "What is a счёт-фактура?", a: "It's the Russian VAT invoice — the tax document a VAT payer issues so the buyer can claim an input-VAT deduction. Its form and mandatory fields are set by Постановление 1137 and article 169 of the Tax Code." },
       { q: "Which fields does it fill?", a: "Seller and buyer (name, address, ИНН/КПП), consignor and consignee, payment document, currency, and the line-item table with unit, quantity, ex-VAT price, VAT rate and amount, country of origin and customs declaration / РНПТ." },
-      { q: "What about traceability columns 12–14?", a: "Those apply only to traceable goods and are filled separately. The generator produces the standard columns 1–11 that the vast majority of invoices use, and notes this on the document." },
+      { q: "What about traceability columns 12–14?", a: "Those apply only to traceable goods and are filled separately. The generator produces columns 1–11, leaves out 1б and 12–14, and notes this on the document." },
       { q: "Is it legally exact?", a: "It follows the official layout, but the form is amended periodically. Treat the output as a template to check against the current редакция before you issue it — this is not tax advice." },
       { q: "Is my data uploaded or stored?", a: "The data is sent once to render the PDF and is not stored. Your draft is kept only in your browser's local storage." },
     ],
+    sources: {
+      title: "Official sources",
+      country: "Country: Russia",
+      checked: "checked 29 December 2026",
+      links: [
+        { label: "Government Decree No. 1137 form, as amended by Decree No. 26 of 23 January 2026 (in force from 1 April 2026) — publication.pravo.gov.ru", url: "http://publication.pravo.gov.ru/document/0001202601230017" },
+      ],
+      note: "The form has line 5а (shipping document) and line 5б (advance invoice). Columns 1б and 12–14 are not filled by this generator.",
+    },
     useCases: ["Issuing a счёт-фактура as a VAT payer", "A one-off invoice without accounting software", "A template to fill and sign by hand", "Checking the 1137 column layout"],
     metaExtra: "Free счёт-фактура generator — a Russian VAT invoice PDF in the official Постановление 1137 layout, with per-line VAT and ИНН/КПП. Runs in your browser.",
   },
   ru: {
     intro:
-      "Составьте счёт-фактуру по официальной форме (Постановление 1137): заполните продавца и покупателя с ИНН/КПП, добавьте позиции со ставкой НДС — и скачайте готовый PDF, чтобы проверить, подписать и выставить. НДС по строкам и итоги считаются автоматически. Всё работает в браузере; данные отправляются только для формирования PDF и не сохраняются. Бесплатно, без регистрации.",
-    benefits: ["Официальная форма 1137 (графы 1–11)", "НДС по строке: 22% / 20% (отгрузка до 2026) / 10% / 0% / без НДС", "Продавец и покупатель с ИНН/КПП, грузоотправитель/получатель", "Итоги: без НДС, НДС и всего к оплате", "Режим ИП с ОГРНИП", "Бесплатный PDF — без регистрации"],
+      "Составьте счёт-фактуру по форме постановления № 1137: заполните продавца и покупателя с ИНН/КПП, добавьте позиции со ставкой НДС — и скачайте готовый PDF, чтобы проверить, подписать и выставить. НДС по строкам и итоги считаются автоматически. Всё работает в браузере; данные отправляются только для формирования PDF и не сохраняются. Бесплатно, без регистрации.",
+    benefits: ["Форма 1137 (графы 1–11, строки 5а и 5б)", "НДС по строке: 22% / 20% (отгрузка до 2026) / 10% / 0% / без НДС", "Продавец и покупатель с ИНН/КПП, грузоотправитель/получатель", "Итоги: без НДС, НДС и всего к оплате", "Режим ИП с ОГРНИП", "Бесплатный PDF — без регистрации"],
     steps: ["Заполните реквизиты продавца и покупателя.", "Добавьте позиции: количество, цену и ставку НДС.", "Укажите номер, дату и валюту.", "Скачайте счёт-фактуру в PDF."],
     faq: [
       { q: "Какую ставку НДС выбрать в 2026 году?", a: "Основная ставка НДС — 22% для товаров, работ и услуг, отгруженных с 1 января 2026 года (Федеральный закон от 28.11.2025 № 425-ФЗ); пониженная 10% на перечисленные товары сохраняется. Отгрузки до 2026 года остаются по ставке 20% независимо от даты оплаты. Источник: nalog.gov.ru, разъяснения ФНС России о ставке НДС 22%, проверено 09.12.2026. Свой случай уточните у бухгалтера." },
       { q: "Что такое счёт-фактура?", a: "Это налоговый документ по НДС: его выставляет плательщик НДС, чтобы покупатель мог принять входной налог к вычету. Форма и обязательные реквизиты закреплены Постановлением 1137 и статьёй 169 НК РФ." },
       { q: "Какие реквизиты заполняются?", a: "Продавец и покупатель (наименование, адрес, ИНН/КПП), грузоотправитель и грузополучатель, платёжный документ, валюта и таблица позиций: единица, количество, цена без НДС, ставка и сумма НДС, страна происхождения и № ГТД / РНПТ." },
-      { q: "А графы прослеживаемости 12–14?", a: "Они нужны только для прослеживаемых товаров и заполняются отдельно. Генератор формирует стандартные графы 1–11, которые используются в подавляющем большинстве счетов-фактур, и указывает это в документе." },
+      { q: "А графы прослеживаемости 12–14?", a: "Они нужны только для прослеживаемых товаров и заполняются отдельно. Генератор формирует графы 1–11, не заполняет 1б и 12–14 и указывает это в документе." },
       { q: "Форма юридически точная?", a: "Соответствует официальной форме, но её периодически обновляют. Воспринимайте результат как шаблон для сверки с действующей редакцией перед выставлением — это не налоговая консультация." },
       { q: "Мои данные загружаются или сохраняются?", a: "Данные отправляются один раз для формирования PDF и не сохраняются. Черновик хранится только в локальном хранилище вашего браузера." },
     ],
+    sources: {
+      title: "Официальные источники",
+      country: "Страна: Россия",
+      checked: "проверено 29 декабря 2026",
+      links: [
+        { label: "Изменения в форму счёта-фактуры: постановление Правительства РФ от 23.01.2026 № 26 (действует с 1 апреля 2026) — publication.pravo.gov.ru", url: "http://publication.pravo.gov.ru/document/0001202601230017" },
+      ],
+      note: "В форме есть строка 5а (документ об отгрузке) и строка 5б (авансовый счёт-фактура). Графы 1б и 12–14 генератор не заполняет.",
+    },
     useCases: ["Выставить счёт-фактуру как плательщик НДС", "Разовый документ без бухгалтерской программы", "Шаблон для заполнения и подписи", "Проверить расположение граф формы 1137"],
-    metaExtra: "Бесплатный генератор счёта-фактуры — PDF по официальной форме Постановления 1137, с НДС по строкам и ИНН/КПП. Работает в браузере.",
+    metaExtra: "Бесплатный генератор счёта-фактуры — PDF по форме постановления № 1137, с НДС по строкам и ИНН/КПП. Работает в браузере.",
   },
 };
 
@@ -4695,7 +4743,7 @@ const updContent: Content = {
   en: {
     intro:
       "Create a Russian УПД (universal transfer document) in the form recommended by the Federal Tax Service (letter ММВ-20-3/96@). It combines a счёт-фактура (graphs 1–11) with the primary transfer document — an invoice or act — in one page. Pick status 1 (it doubles as a VAT invoice) or status 2 (transfer only), fill in the parties and line items, add who handed over and who received, and download a ready PDF. Everything runs in your browser. Free, no sign-up.",
-    benefits: ["Status 1 (VAT invoice + transfer) or status 2 (transfer only)", "Official column layout: графы 1–11 + VAT", "Handed-over / received blocks with position, name and dates", "Seller and buyer with ИНН/КПП, sole-trader mode", "Free PDF — no sign-up"],
+    benefits: ["Status 1 (VAT invoice + transfer) or status 2 (transfer only)", "Column layout: графы 1–11 + VAT", "Handed-over / received blocks with position, name and dates", "Seller and buyer with ИНН/КПП, sole-trader mode", "Free PDF — no sign-up"],
     steps: ["Choose the status (1 or 2).", "Fill in the seller, buyer and line items.", "Add the basis, and who handed over / received.", "Download the УПД PDF."],
     faq: [
       { q: "What is a УПД?", a: "The universal transfer document combines a счёт-фактура and the primary document (invoice/act) in one form, recommended by the Federal Tax Service. It cuts paperwork: one document instead of two." },
@@ -4704,13 +4752,23 @@ const updContent: Content = {
       { q: "Is it legally exact?", a: "It follows the recommended form, which is amended over time. Treat the output as a template to check against the current редакция before you issue it — this is not tax advice." },
       { q: "Is my data uploaded?", a: "The data is sent once to render the PDF and is not stored. Your draft is kept only in your browser's local storage." },
     ],
+    sources: {
+      title: "Official sources",
+      country: "Country: Russia",
+      checked: "checked 29 December 2026",
+      links: [
+        { label: "Federal Tax Service letter ММВ-20-3/96@ of 21 October 2013 (recommended UPD form) — nalog.gov.ru", url: "https://www.nalog.gov.ru/rn77/about_fts/about_nalog/4319219/" },
+        { label: "Invoice part: Decree No. 1137 as amended by Decree No. 26 of 23 January 2026", url: "http://publication.pravo.gov.ru/document/0001202601230017" },
+      ],
+      note: "The UPD form is recommended, not mandatory. Check the current wording with your accountant before issuing.",
+    },
     useCases: ["Issuing one УПД instead of invoice + счёт-фактура", "A transfer act for services (status 2)", "Shipping goods with a combined document", "A template to fill and sign by hand"],
     metaExtra: "Free УПД generator — a Russian universal transfer document PDF (ФНС form ММВ-20-3/96@), status 1 or 2, графы 1–11 with VAT. Runs in your browser.",
   },
   ru: {
     intro:
       "Составьте УПД (универсальный передаточный документ) по форме, рекомендованной ФНС (письмо ММВ-20-3/96@). Он объединяет счёт-фактуру (графы 1–11) и первичный передаточный документ — накладную или акт — на одной странице. Выберите статус 1 (заменяет и счёт-фактуру) или статус 2 (только передаточный), заполните стороны и позиции, укажите, кто передал и кто принял, и скачайте готовый PDF. Всё работает в браузере. Бесплатно, без регистрации.",
-    benefits: ["Статус 1 (счёт-фактура + передаточный) или статус 2 (только передаточный)", "Официальные графы 1–11 + НДС", "Блоки «передал» / «принял» с должностью, Ф. И. О. и датами", "Продавец и покупатель с ИНН/КПП, режим ИП", "Бесплатный PDF — без регистрации"],
+    benefits: ["Статус 1 (счёт-фактура + передаточный) или статус 2 (только передаточный)", "Графы 1–11 + НДС", "Блоки «передал» / «принял» с должностью, Ф. И. О. и датами", "Продавец и покупатель с ИНН/КПП, режим ИП", "Бесплатный PDF — без регистрации"],
     steps: ["Выберите статус (1 или 2).", "Заполните продавца, покупателя и позиции.", "Укажите основание и кто передал / принял.", "Скачайте УПД в PDF."],
     faq: [
       { q: "Что такое УПД?", a: "Универсальный передаточный документ объединяет счёт-фактуру и первичку (накладную/акт) в одной форме, рекомендованной ФНС. Экономит бумагу: один документ вместо двух." },
@@ -4719,6 +4777,16 @@ const updContent: Content = {
       { q: "Форма юридически точная?", a: "Соответствует рекомендованной форме, которую со временем обновляют. Воспринимайте результат как шаблон для сверки с действующей редакцией перед выставлением — это не налоговая консультация." },
       { q: "Мои данные загружаются?", a: "Данные отправляются один раз для формирования PDF и не сохраняются. Черновик хранится только в локальном хранилище браузера." },
     ],
+    sources: {
+      title: "Официальные источники",
+      country: "Страна: Россия",
+      checked: "проверено 29 декабря 2026",
+      links: [
+        { label: "Письмо ФНС России от 21.10.2013 № ММВ-20-3/96@ (рекомендуемая форма УПД) — nalog.gov.ru", url: "https://www.nalog.gov.ru/rn77/about_fts/about_nalog/4319219/" },
+        { label: "Часть счёта-фактуры: постановление № 1137 в ред. постановления от 23.01.2026 № 26", url: "http://publication.pravo.gov.ru/document/0001202601230017" },
+      ],
+      note: "Форма УПД рекомендуемая, не обязательная. Перед выставлением сверьте действующую редакцию с бухгалтером.",
+    },
     useCases: ["Выставить один УПД вместо накладной + счёта-фактуры", "Акт передачи по услугам (статус 2)", "Отгрузка товара единым документом", "Шаблон для заполнения и подписи"],
     metaExtra: "Бесплатный генератор УПД — универсальный передаточный документ в PDF (форма ФНС ММВ-20-3/96@), статус 1 или 2, графы 1–11 с НДС. Работает в браузере.",
   },
@@ -4738,6 +4806,16 @@ const torg12Content: Content = {
       { q: "Is it legally exact?", a: "It follows the unified form, which can be amended. Treat the output as a template to check against the current редакция before you issue it — this is not legal or tax advice." },
       { q: "Is my data uploaded?", a: "The data is sent once to render the PDF and is not stored. Your draft is kept only in your browser's local storage." },
     ],
+    sources: {
+      title: "Official sources",
+      country: "Country: Russia",
+      checked: "checked 29 December 2026",
+      links: [
+        { label: "Goskomstat Decree No. 132 of 25 December 1998 (TORG-12 form) — ConsultantPlus", url: "https://www.consultant.ru/document/cons_doc_LAW_21722/" },
+        { label: "Article 9 of Federal Law 402-FZ: an organisation's head approves the primary-document forms — ConsultantPlus", url: "https://www.consultant.ru/document/cons_doc_LAW_122855/b24121ba7152f33673608559f2ca844ef5b6a74c/" },
+      ],
+      note: "Using TORG-12 is a choice: the organisation may approve its own form with the mandatory details.",
+    },
     useCases: ["Shipping goods with a standard consignment note", "A primary document for a sale of goods", "Confirming handover and receipt with signatures", "A template to fill and sign by hand"],
     metaExtra: "Free ТОРГ-12 generator — a Russian goods consignment note PDF in the unified Goskomstat form № 132, graphs 1–15 with VAT. Runs in your browser.",
   },
@@ -4754,6 +4832,16 @@ const torg12Content: Content = {
       { q: "Форма юридически точная?", a: "Соответствует унифицированной форме, которую могут обновлять. Воспринимайте результат как шаблон для сверки с действующей редакцией перед выставлением — это не юридическая и не налоговая консультация." },
       { q: "Мои данные загружаются?", a: "Данные отправляются один раз для формирования PDF и не сохраняются. Черновик хранится только в локальном хранилище браузера." },
     ],
+    sources: {
+      title: "Официальные источники",
+      country: "Страна: Россия",
+      checked: "проверено 29 декабря 2026",
+      links: [
+        { label: "Постановление Госкомстата РФ от 25.12.1998 № 132 (форма ТОРГ-12) — КонсультантПлюс", url: "https://www.consultant.ru/document/cons_doc_LAW_21722/" },
+        { label: "Статья 9 Федерального закона № 402-ФЗ: формы первичных документов определяет руководитель — КонсультантПлюс", url: "https://www.consultant.ru/document/cons_doc_LAW_122855/b24121ba7152f33673608559f2ca844ef5b6a74c/" },
+      ],
+      note: "ТОРГ-12 применяется по выбору: организация может утвердить свою форму с обязательными реквизитами.",
+    },
     useCases: ["Отгрузка товара стандартной накладной", "Первичный документ на продажу товара", "Подтверждение передачи и приёмки подписями", "Шаблон для заполнения и подписи"],
     metaExtra: "Бесплатный генератор ТОРГ-12 — товарная накладная в PDF по унифицированной форме Госкомстата № 132, графы 1–15 с НДС. Работает в браузере.",
   },
