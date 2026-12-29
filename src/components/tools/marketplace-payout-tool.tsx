@@ -7,6 +7,8 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { useToolUsed } from "@/lib/tools/use-tool-used";
 import { useHydrateFromUrl, numParam } from "@/lib/tools/share";
 import { ShareLink } from "./share-link";
+import { MarketplacePreset } from "./marketplace-preset";
+import { priceForMargin, unitResult } from "@/lib/tools/marketplace-math";
 
 function fmt(n: number): string {
   if (!Number.isFinite(n)) return "—";
@@ -25,18 +27,26 @@ export function MarketplacePayoutTool({ locale }: { locale: Locale }) {
   const [commissionPct, setCommissionPct] = useState(17);
   const [logistics, setLogistics] = useState(250);
   const [otherFees, setOtherFees] = useState(0);
+  const [cost, setCost] = useState(900);
+  const [acquiringPct, setAcquiringPct] = useState(0);
+  const [returnLogistics, setReturnLogistics] = useState(0);
+  const [buyoutPct, setBuyoutPct] = useState(100);
 
   useHydrateFromUrl((sp) => {
     setPrice(numParam(sp, "price", price));
     setCommissionPct(numParam(sp, "com", commissionPct));
     setLogistics(numParam(sp, "log", logistics));
     setOtherFees(numParam(sp, "fee", otherFees));
+    setCost(numParam(sp, "cost", cost));
+    setAcquiringPct(numParam(sp, "acq", acquiringPct));
+    setReturnLogistics(numParam(sp, "ret", returnLogistics));
+    setBuyoutPct(numParam(sp, "buy", buyoutPct));
   });
 
-  const commission = price * (commissionPct / 100);
-  const deductions = commission + logistics + otherFees;
-  const payout = price - deductions;
-  const takeRate = price !== 0 ? (deductions / price) * 100 : NaN;
+  const costs = { cost, commissionPct, acquiringPct, logistics, returnLogistics, buyoutPct, otherFees };
+  const r = unitResult(price, costs);
+  const { commission, deductions, payout, takeRate } = r;
+  const breakEven = priceForMargin(0, costs);
   const good = payout >= 0;
 
   const num = (v: string) => (v === "" ? 0 : Number(v));
@@ -47,7 +57,12 @@ export function MarketplacePayoutTool({ locale }: { locale: Locale }) {
   return (
     <div onInput={markUsed} className="grid lg:grid-cols-2 gap-8">
       <div className="space-y-4 self-start">
+        <MarketplacePreset locale={locale} tool="marketplace-payout" price={price} commissionPct={commissionPct} onPick={setCommissionPct} />
         <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className={labelCls}>{t.cost}</label>
+            <input type="number" step="10" min="0" className={inputCls} value={cost} onChange={(e) => setCost(num(e.target.value))} />
+          </div>
           <div>
             <label className={labelCls}>{t.price}</label>
             <input type="number" step="10" className={inputCls} value={price} onChange={(e) => setPrice(num(e.target.value))} />
@@ -63,6 +78,18 @@ export function MarketplacePayoutTool({ locale }: { locale: Locale }) {
           <div>
             <label className={labelCls}>{t.otherFees}</label>
             <input type="number" step="10" className={inputCls} value={otherFees} onChange={(e) => setOtherFees(num(e.target.value))} />
+          </div>
+          <div>
+            <label className={labelCls}>{t.acquiringPct} (%)</label>
+            <input type="number" step="0.1" min="0" className={inputCls} value={acquiringPct} onChange={(e) => setAcquiringPct(num(e.target.value))} />
+          </div>
+          <div>
+            <label className={labelCls}>{t.buyoutPct} (%)</label>
+            <input type="number" step="1" min="0" className={inputCls} value={buyoutPct} onChange={(e) => setBuyoutPct(num(e.target.value))} />
+          </div>
+          <div>
+            <label className={labelCls}>{t.returnLogistics}</label>
+            <input type="number" step="10" min="0" className={inputCls} value={returnLogistics} onChange={(e) => setReturnLogistics(num(e.target.value))} />
           </div>
         </div>
         <p className="text-xs text-[var(--muted)] leading-relaxed">{t.note}</p>
@@ -91,8 +118,12 @@ export function MarketplacePayoutTool({ locale }: { locale: Locale }) {
             <span className="tabular-nums font-medium">{fmt(commission)}</span>
           </div>
           <div className="flex justify-between py-2">
+            <span className="text-[var(--muted)]">{t.acquiringPct}</span>
+            <span className="tabular-nums font-medium">{fmt(r.acquiring)}</span>
+          </div>
+          <div className="flex justify-between py-2">
             <span className="text-[var(--muted)]">{t.logistics}</span>
-            <span className="tabular-nums font-medium">{fmt(logistics)}</span>
+            <span className="tabular-nums font-medium">{fmt(r.logistics)}</span>
           </div>
           <div className="flex justify-between py-2">
             <span className="text-[var(--muted)]">{t.otherFees}</span>
@@ -103,7 +134,23 @@ export function MarketplacePayoutTool({ locale }: { locale: Locale }) {
             <span className="tabular-nums">{fmt(deductions)}</span>
           </div>
         </div>
-        <ShareLink slug="marketplace-payout" values={{ price, com: commissionPct, log: logistics, fee: otherFees }} locale={locale} />
+        <div className="grid grid-cols-3 gap-3 text-center">
+          {[
+            [t.profit, fmt(r.profit)],
+            [t.margin, pct(r.marginPct)],
+            [t.breakEven, fmt(breakEven)],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
+              <div className="text-[10px] uppercase tracking-wide text-[var(--muted)]">{label}</div>
+              <div className="mt-1 text-lg font-bold tabular-nums">{value}</div>
+            </div>
+          ))}
+        </div>
+        <ShareLink
+          slug="marketplace-payout"
+          values={{ price, com: commissionPct, log: logistics, fee: otherFees, cost, acq: acquiringPct, ret: returnLogistics, buy: buyoutPct }}
+          locale={locale}
+        />
       </div>
     </div>
   );

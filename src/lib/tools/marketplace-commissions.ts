@@ -2,10 +2,10 @@
  * Marketplace seller commissions (Ozon / Wildberries / Yandex Market).
  *
  * Only figures read on the marketplace's own official page are published, each with
- * its page and the check date. Ozon and Wildberries pages could not be read by an
- * automated check on 2026-12-10 (redirect loop / HTTP 418), so no percentages are
- * shown for them — only the link to the official tariff page. Category tables from
- * seller blogs were removed: they contradicted the official Yandex page.
+ * its page and the check date. Ozon: read in a normal browser on 2026-12-29 (category
+ * tables are downloadable files and are not copied). Wildberries asks for a seller
+ * sign-in, so no percentages are shown. Category tables from seller blogs were removed:
+ * they contradicted the official Yandex page.
  */
 export interface Bi {
   en: string;
@@ -27,7 +27,7 @@ export interface MarketplaceCommission {
   note: Bi;
 }
 
-export const COMMISSION_UPDATED = "2026-12-28";
+export const COMMISSION_UPDATED = "2026-12-29";
 
 const H = {
   cat: { en: "Item", ru: "Позиция" },
@@ -39,17 +39,21 @@ export const MARKETPLACE_COMMISSIONS: MarketplaceCommission[] = [
   {
     id: "ozon",
     name: "Ozon",
-    asOf: { en: "not read on 10 Dec 2026", ru: "не прочитано 10.12.2026" },
+    asOf: { en: "checked 29 Dec 2026", ru: "проверено 29.12.2026" },
     officialUrl: "https://seller-edu.ozon.ru/commissions-tariffs/legal-information/full-actual-commissions",
     headers: H,
     structure: {
       en: "Ozon publishes the full current commission table by category on its seller education site.",
       ru: "Полную актуальную таблицу комиссий по категориям Ozon публикует на сайте обучения продавцов.",
     },
-    rows: [],
+    rows: [
+      { cat: { en: "Sales commission, goods up to 100 ₽ (FBO, FBO Fresh, FBS; most categories; from 16 December 2026)", ru: "Вознаграждение за продажу, товар до 100 ₽ (FBO, FBO Fresh, FBS; большинство категорий; с 16 декабря 2026)" }, rate: "17%" },
+      { cat: { en: "Sales commission, goods 101–300 ₽ (same schemes, from 16 December 2026)", ru: "Вознаграждение за продажу, товар 101–300 ₽ (те же схемы, с 16 декабря 2026)" }, rate: "23%" },
+      { cat: { en: "FBS shipment handling at a partner point, or at a sorting centre with trusted or per-piece acceptance (from 29 September 2026)", ru: "Обработка отправления FBS в партнёрском пункте или в сортцентре при доверительной и поштучной приёмке (с 29 сентября 2026)" }, rate: "10 ₽" },
+    ],
     note: {
-      en: "We could not read this page automatically on 10 December 2026, so no Ozon percentages are shown. Open the official page for the rate of your category.",
-      ru: "10.12.2026 страницу не удалось прочитать автоматически, поэтому процентов Ozon здесь нет. Ставку своей категории смотрите на официальной странице.",
+      en: "Rates for the other categories and logistics tariffs are published as downloadable tables on the same page; we do not copy them. Acquiring is set by the bank that processes the payment. Some partner points charge a different handling fee. Read 29 December 2026.",
+      ru: "Ставки по остальным категориям и тарифы логистики опубликованы на той же странице скачиваемыми таблицами, мы их не копируем. Тариф эквайринга устанавливает банк, принявший платёж. В отдельных пунктах приёма плата за обработку другая. Прочитано 29.12.2026.",
     },
   },
   {

@@ -7,6 +7,8 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { useToolUsed } from "@/lib/tools/use-tool-used";
 import { useHydrateFromUrl, numParam } from "@/lib/tools/share";
 import { ShareLink } from "./share-link";
+import { MarketplacePreset } from "./marketplace-preset";
+import { priceForMargin, unitResult } from "@/lib/tools/marketplace-math";
 
 function fmt(n: number): string {
   if (!Number.isFinite(n)) return "—";
@@ -25,22 +27,28 @@ export function MarketplacePriceTool({ locale }: { locale: Locale }) {
   const [commissionPct, setCommissionPct] = useState(17);
   const [logistics, setLogistics] = useState(250);
   const [targetMargin, setTargetMargin] = useState(20);
+  const [otherFees, setOtherFees] = useState(0);
+  const [acquiringPct, setAcquiringPct] = useState(0);
+  const [returnLogistics, setReturnLogistics] = useState(0);
+  const [buyoutPct, setBuyoutPct] = useState(100);
 
   useHydrateFromUrl((sp) => {
     setCost(numParam(sp, "cost", cost));
     setCommissionPct(numParam(sp, "com", commissionPct));
     setLogistics(numParam(sp, "log", logistics));
     setTargetMargin(numParam(sp, "mrg", targetMargin));
+    setOtherFees(numParam(sp, "fee", otherFees));
+    setAcquiringPct(numParam(sp, "acq", acquiringPct));
+    setReturnLogistics(numParam(sp, "ret", returnLogistics));
+    setBuyoutPct(numParam(sp, "buy", buyoutPct));
   });
 
-  const c = commissionPct / 100;
-  const m = targetMargin / 100;
-  // Solve P − COGS − P·c − logistics = m·P  →  P = (COGS + logistics) / (1 − c − m)
-  const denom = 1 - c - m;
-  const reachable = denom > 0;
-  const price = reachable ? (cost + logistics) / denom : NaN;
-  const commission = reachable ? price * c : NaN;
-  const profit = reachable ? price * m : NaN;
+  const costs = { cost, commissionPct, acquiringPct, logistics, returnLogistics, buyoutPct, otherFees };
+  const price = priceForMargin(targetMargin, costs);
+  const reachable = Number.isFinite(price);
+  const r = unitResult(price, costs);
+  const { commission, profit } = r;
+  const breakEven = priceForMargin(0, costs);
   const markupPct = reachable && cost !== 0 ? (profit / cost) * 100 : NaN;
 
   const num = (v: string) => (v === "" ? 0 : Number(v));
@@ -51,6 +59,7 @@ export function MarketplacePriceTool({ locale }: { locale: Locale }) {
   return (
     <div onInput={markUsed} className="grid lg:grid-cols-2 gap-8">
       <div className="space-y-4 self-start">
+        <MarketplacePreset locale={locale} tool="marketplace-price" price={price} commissionPct={commissionPct} onPick={setCommissionPct} />
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className={labelCls}>{t.cost}</label>
@@ -67,6 +76,22 @@ export function MarketplacePriceTool({ locale }: { locale: Locale }) {
           <div>
             <label className={labelCls}>{t.targetMargin} (%)</label>
             <input type="number" step="1" className={inputCls} value={targetMargin} onChange={(e) => setTargetMargin(num(e.target.value))} />
+          </div>
+          <div>
+            <label className={labelCls}>{t.acquiringPct} (%)</label>
+            <input type="number" step="0.1" min="0" className={inputCls} value={acquiringPct} onChange={(e) => setAcquiringPct(num(e.target.value))} />
+          </div>
+          <div>
+            <label className={labelCls}>{t.buyoutPct} (%)</label>
+            <input type="number" step="1" min="0" className={inputCls} value={buyoutPct} onChange={(e) => setBuyoutPct(num(e.target.value))} />
+          </div>
+          <div>
+            <label className={labelCls}>{t.returnLogistics}</label>
+            <input type="number" step="10" min="0" className={inputCls} value={returnLogistics} onChange={(e) => setReturnLogistics(num(e.target.value))} />
+          </div>
+          <div>
+            <label className={labelCls}>{t.otherFees}</label>
+            <input type="number" step="10" min="0" className={inputCls} value={otherFees} onChange={(e) => setOtherFees(num(e.target.value))} />
           </div>
         </div>
         <p className="text-xs text-[var(--muted)] leading-relaxed">{t.note}</p>
@@ -101,7 +126,15 @@ export function MarketplacePriceTool({ locale }: { locale: Locale }) {
                 <div className="mt-1 text-lg font-bold tabular-nums">{pct(markupPct)}</div>
               </div>
             </div>
-            <ShareLink slug="marketplace-price" values={{ cost, com: commissionPct, log: logistics, mrg: targetMargin }} locale={locale} />
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-sm flex justify-between">
+              <span className="text-[var(--muted)]">{t.breakEven}</span>
+              <span className="tabular-nums font-semibold">{fmt(breakEven)}</span>
+            </div>
+            <ShareLink
+              slug="marketplace-price"
+              values={{ cost, com: commissionPct, log: logistics, mrg: targetMargin, fee: otherFees, acq: acquiringPct, ret: returnLogistics, buy: buyoutPct }}
+              locale={locale}
+            />
           </>
         ) : (
           <div className="rounded-xl border border-red-500/60 bg-[var(--card)] p-5 text-sm text-red-500 leading-relaxed">

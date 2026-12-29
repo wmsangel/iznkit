@@ -4,7 +4,7 @@ import { emptySf } from "@/lib/tools/schet-faktura/model";
 
 /** Owner decision 28.12.2026: RF documents and tariffs show country, check date and official source. */
 describe("Russia-specific tools show their source", () => {
-  it.each(["schet-faktura", "upd", "torg12", "marketplace-commissions"])("%s has a dated source block", (slug) => {
+  it.each(["schet-faktura", "upd", "torg12", "marketplace-commissions", "marketplace-payout", "marketplace-price"])("%s has a dated source block", (slug) => {
     for (const l of ["en", "ru"] as const) {
       const s = getToolContent(slug, l)!.sources!;
       expect(s.country).toMatch(/Russia|Россия/);
