@@ -95,8 +95,9 @@ function normalize(event: string, p: Params): { event: string; params: Params } 
       out.placement = `download_button_${str(p.mode) ?? "free"}`;
       return { event: "cta_click", params: out };
     default:
-      // Already a convention event — pass through, keeping item if present.
-      return { event, params: p };
+      // Already a convention event — pass through. GA4 has `item` registered as
+      // the dimension, not `tool`, so copy it or reports show "(not set)".
+      return { event, params: p.tool && !p.item ? { ...p, item: p.tool } : p };
   }
 }
 

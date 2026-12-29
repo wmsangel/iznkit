@@ -55,4 +55,10 @@ describe("analytics normalize via track", () => {
     // vitest node env: window undefined
     expect(() => track("tool_use", { tool: "x", action: "download" })).not.toThrow();
   });
+
+  it("copies tool into item for events sent under their wire names", () => {
+    const { gtag } = stubClient();
+    track("tool_opened", { tool: "invoice" });
+    expect(gtag).toHaveBeenCalledWith("event", "tool_opened", { tool: "invoice", item: "invoice" });
+  });
 });
