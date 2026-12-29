@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseFood, perServing, searchFoods, sumRecipe, type RawFood } from "@/lib/nutrition/fdc";
+import { parseFood, perServing, searchFoods, sumRecipe, type RawFood, per100gOfRecipe } from "@/lib/nutrition/fdc";
 
 // Test fixtures: hand-written shapes of the FDC search response, not real foods.
 const a: RawFood = {
@@ -55,5 +55,15 @@ describe("FDC data layer", () => {
     expect(seenKey).toBe("k123");
     expect(seenUrl).not.toContain("k123");
     await expect(searchFoods("oats", "", fake)).rejects.toThrow();
+  });
+});
+
+describe("per 100 g of a recipe", () => {
+  it("rescales totals and keeps unknown nutrients unknown", () => {
+    const food = parseFood({ fdcId: 1, description: "x", dataType: "SR Legacy", foodNutrients: [{ nutrientId: 1003, value: 10 }] });
+    const r = per100gOfRecipe(sumRecipe([{ food, grams: 250 }]));
+    expect(r.protein).toBeCloseTo(10);
+    expect(r.fat).toBeNull();
+    expect(() => per100gOfRecipe(sumRecipe([]))).toThrow();
   });
 });

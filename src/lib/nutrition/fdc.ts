@@ -120,3 +120,11 @@ export function perServing(t: Totals, servings: number): NutrientValues {
   for (const k of KEYS) out[k] = t.values[k] === null ? null : t.values[k]! / servings;
   return out;
 }
+
+/** The same totals per 100 g of the raw ingredients (cooking loss is not modelled). */
+export function per100gOfRecipe(t: Totals): NutrientValues {
+  if (!(t.grams > 0)) throw new Error("recipe has no weight");
+  const out = {} as NutrientValues;
+  for (const k of KEYS) out[k] = t.values[k] === null ? null : (t.values[k]! * 100) / t.grams;
+  return out;
+}
